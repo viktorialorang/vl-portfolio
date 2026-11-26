@@ -1,0 +1,132 @@
+// Зразки для сторінки «Токени». Значень тут немає: тільки класи з @theme.
+// Назви класів записані повністю, щоб Tailwind їх знайшов.
+import type { ReactNode } from "react";
+
+function Panel({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-6 rounded-card border border-line bg-canvas p-6 font-sans text-body text-ink">
+      {children}
+    </div>
+  );
+}
+
+function Sample({ name, note, children }: { name: string; note: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-caption text-ink-muted">
+        {name} · {note}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+const textStyles = [
+  { name: "text-caption", note: "мітки в картках", className: "text-caption", sample: "UX/UI · Mobile app · Team project" },
+  { name: "text-body", note: "основний текст і описи", className: "text-body", sample: "Trip planning for groups: book, vote on stays and discuss in one app." },
+  { name: "text-control", note: "кнопки й посилання", className: "text-control", sample: "View my work →" },
+  { name: "text-lead", note: "підзаголовок", className: "text-lead", sample: "Eight years in visual communication, now designing digital products." },
+  { name: "text-heading", note: "назви в картках і лого", className: "text-heading", sample: "Plan & Travel" },
+  { name: "text-section", note: "заголовки секцій", className: "text-section text-highlight", sample: "Selected UX/UI work" },
+  { name: "text-display", note: "головний заголовок", className: "text-display", sample: "I start with the user’s problem" },
+  { name: "text-accent-word", note: "тільки слово-акцент", className: "font-accent text-accent-word italic text-highlight", sample: "explains" },
+];
+
+export function TextStyleSamples() {
+  return (
+    <Panel>
+      {textStyles.map((style) => (
+        <Sample key={style.name} name={style.name} note={style.note}>
+          <p className={style.className}>{style.sample}</p>
+        </Sample>
+      ))}
+    </Panel>
+  );
+}
+
+export function LanguageSample() {
+  return (
+    <Panel>
+      <Sample name="font-sans" note="англійська, шведські літери та кирилиця">
+        <p className="text-lead">Hello · Hej, så här börjar jag: å ä ö · Привіт, ґ є і ї</p>
+      </Sample>
+    </Panel>
+  );
+}
+
+const spacingSteps = [
+  { name: "1", className: "size-1" },
+  { name: "2", className: "size-2" },
+  { name: "3", className: "size-3" },
+  { name: "4", className: "size-4" },
+  { name: "6", className: "size-6" },
+  { name: "8", className: "size-8" },
+  { name: "12", className: "size-12" },
+  { name: "16", className: "size-16" },
+];
+
+export function SpacingSamples() {
+  return (
+    <Panel>
+      <div className="flex flex-wrap items-end gap-6">
+        {spacingSteps.map((step) => (
+          <div key={step.name} className="flex flex-col items-center gap-2">
+            <div className={`bg-accent ${step.className}`} />
+            <p className="text-caption text-ink-muted">{step.name}</p>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+export function ContentWidthSample() {
+  return (
+    <Panel>
+      <Sample name="max-w-content" note="ширина контенту; на вузькому екрані стискається">
+        <div className="mx-auto h-8 w-full max-w-content rounded-control bg-accent-soft" />
+      </Sample>
+    </Panel>
+  );
+}
+
+const radii = [
+  { name: "rounded-control", note: "кнопки, поля", className: "rounded-control" },
+  { name: "rounded-card", note: "картки", className: "rounded-card" },
+  { name: "rounded-media", note: "ілюстрація", className: "rounded-media" },
+  { name: "rounded-pill", note: "перемикач мов", className: "rounded-pill" },
+];
+
+export function RadiusSamples() {
+  return (
+    <Panel>
+      <div className="grid grid-cols-2 gap-6">
+        {radii.map((radius) => (
+          <Sample key={radius.name} name={radius.name} note={radius.note}>
+            <div className={`h-16 w-full border border-ink-muted bg-surface ${radius.className}`} />
+          </Sample>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+const ratios = [
+  { name: "aspect-portrait", note: "ілюстрація", className: "aspect-portrait" },
+  { name: "aspect-cover", note: "обкладинка UX/UI", className: "aspect-cover" },
+  { name: "aspect-cover-compact", note: "обкладинка графічного дизайну", className: "aspect-cover-compact" },
+];
+
+export function AspectSamples() {
+  return (
+    <Panel>
+      <div className="grid grid-cols-3 items-start gap-6">
+        {ratios.map((ratio) => (
+          <Sample key={ratio.name} name={ratio.name} note={ratio.note}>
+            <div className={`w-full rounded-control bg-accent-soft ${ratio.className}`} />
+          </Sample>
+        ))}
+      </div>
+    </Panel>
+  );
+}

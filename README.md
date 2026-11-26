@@ -12,3 +12,13 @@ npm run dev
 ```
 
 Сайт відкриється на http://localhost:3000.
+
+## Storybook
+
+Токени й компоненти дизайн-системи окремо від сайту:
+
+```bash
+npm run storybook
+```
+
+Відкриється на http://localhost:6006.
