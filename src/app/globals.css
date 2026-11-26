@@ -1,1 +1,101 @@
 @import "tailwindcss";
+
+/*
+  Токени дизайн-системи: єдине місце, де задані значення.
+  Рядки з "initial" вимикають стандартні набори Tailwind, щоб працювали тільки токени проєкту.
+  "static" залишає всі змінні в CSS, навіть ще не використані (потрібно для сторінки токенів).
+*/
+@theme static {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #fbf9ff;
+  --color-surface: #ffffff;
+  --color-line: #e6e0f5;
+  --color-accent: #5b3fd1;
+  --color-accent-soft: #ede8fb;
+  --color-highlight: #e5533d; /* тільки великий текст: контраст на canvas 3,57:1 */
+  --color-ink: #1e1433;
+  --color-ink-muted: #52476b;
+  --color-danger: #b3144d;
+
+  /* Розміри тексту: розмір, висота рядка, жирність, трекінг */
+  --text-*: initial;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.0625rem;
+  --text-caption--font-weight: 500;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.45;
+  --text-body--font-weight: 400;
+
+  --text-control: 1rem;
+  --text-control--line-height: 1.3125rem;
+  --text-control--font-weight: 600;
+
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.5;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.8125rem;
+  --text-heading--font-weight: 600;
+  --text-heading--letter-spacing: -0.01em;
+
+  --text-section: 1.5rem;
+  --text-section--line-height: 1.9375rem;
+  --text-section--font-weight: 600;
+  --text-section--letter-spacing: -0.01em;
+
+  --text-display: 3.375rem;
+  --text-display--line-height: 1.05;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-accent-word: 4rem;
+  --text-accent-word--line-height: 1.05;
+  --text-accent-word--font-weight: 400;
+  --text-accent-word--letter-spacing: -0.02em;
+
+  /* Відступи: 4, 8, 12, 16, 24, 32, 48, 64 px (0 лишається, щоб прибирати відступ) */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* Ширина контенту сторінки (960 px) */
+  --container-*: initial;
+  --container-content: 60rem;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-media: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Пропорції картинок */
+  --aspect-*: initial;
+  --aspect-portrait: 4 / 5;
+  --aspect-cover: 5 / 2;
+  --aspect-cover-compact: 11 / 6;
+}
+
+/* Шрифти: змінні --font-geist і --font-instrument-serif задає src/app/fonts.ts */
+@theme static inline {
+  --font-*: initial;
+  --font-sans: var(--font-geist), sans-serif;
+  --font-accent: var(--font-instrument-serif), serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-body text-ink;
+  }
+}
