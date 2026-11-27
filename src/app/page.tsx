@@ -16,8 +16,12 @@ export default function Home() {
 
       <main>
         <section aria-labelledby="hero-title" className="px-4 pt-12">
-          <div className={`flex flex-col gap-12 md:flex-row md:items-center md:gap-16 ${container}`}>
-            <div className="flex flex-col items-start gap-8 md:flex-1 md:gap-12">
+          {/*
+            Порядок у коді такий, як на телефоні: текст, картинка, кнопки.
+            На ширшому екрані текст і кнопки стоять ліворуч (11/16), картинка праворуч (5/16 = 300 px).
+          */}
+          <div className={`grid gap-8 md:grid-cols-16 md:gap-x-0 md:gap-y-12 ${container}`}>
+            <div className="flex flex-col items-start gap-8 md:col-span-11 md:gap-12 md:pr-16">
               <p className="text-body font-medium text-ink-muted">UX/UI designer · Graphic designer</p>
               <h1 id="hero-title" className="text-display">
                 I start with the user’s problem and end with an interface that{" "}
@@ -26,24 +30,23 @@ export default function Home() {
               <p className="text-lead text-ink-muted">
                 Eight years in visual communication, now designing digital products.
               </p>
-              <div className="flex flex-wrap items-start gap-6">
-                <Button href="/work" arrow>
-                  View my work
-                </Button>
-                {/* Файлу CV ще немає. Коли з'явиться: прибрати disabled і додати href та download. */}
-                <Button variant="secondary" arrow disabled disabledReason="CV is coming soon.">
-                  Download CV
-                </Button>
-              </div>
             </div>
             <Image
               src={heroIllustration}
               alt=""
               preload
               sizes="(min-width: 768px) 33vw, 100vw"
-              // 5/16 ширини контенту дають 300 px, як у макеті.
-              className="aspect-portrait h-auto w-full rounded-media object-cover md:w-5/16"
+              className="aspect-portrait h-auto w-full rounded-media object-cover md:col-span-5 md:col-start-12 md:row-span-2 md:row-start-1 md:self-center"
             />
+            <div className="flex flex-wrap items-start gap-6 md:col-span-11 md:col-start-1 md:pr-16">
+              <Button href="/work" arrow>
+                View my work
+              </Button>
+              {/* Файлу CV ще немає. Коли з'явиться: прибрати disabled і додати href та download. */}
+              <Button variant="secondary" arrow disabled disabledReason="CV is coming soon.">
+                Download CV
+              </Button>
+            </div>
           </div>
         </section>
 

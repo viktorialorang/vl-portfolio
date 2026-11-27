@@ -28,7 +28,7 @@ const defaultItems: NavigationItem[] = [
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const toggleStyles =
-  "inline-flex cursor-pointer items-center gap-2 rounded-control border border-ink-muted px-4 py-3 text-control text-ink transition-colors hover:border-ink hover:bg-accent-soft md:hidden";
+  "inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-3 text-control text-ink transition-colors hover:bg-accent-soft md:hidden";
 
 // Класи max-md: діють лише на вузькому екрані: там список стає панеллю поверх контенту.
 const listStyles = {

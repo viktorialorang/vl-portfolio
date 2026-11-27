@@ -31,6 +31,12 @@ const linkStyles = {
   base: "after:absolute after:inset-0 focus-visible:outline-hidden",
 };
 
+// Обкладинка плавно збільшується при наведенні та фокусі. motion-safe: не рухаємо її,
+// якщо в налаштуваннях пристрою ввімкнено зменшення руху.
+const coverStyles = {
+  base: "w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105",
+};
+
 const coverSizes = {
   default: "aspect-cover",
   compact: "aspect-cover-compact",
@@ -53,12 +59,15 @@ export function WorkCard({
   return (
     <article className={cardStyles.base}>
       {cover ? (
-        <Image
-          src={cover}
-          alt={coverAlt}
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className={`w-full object-cover ${coverSizes[coverSize]}`}
-        />
+        // Рамка обрізає збільшену картинку, щоб вона не заходила на текст.
+        <div className="overflow-hidden">
+          <Image
+            src={cover}
+            alt={coverAlt}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className={`${coverStyles.base} ${coverSizes[coverSize]}`}
+          />
+        </div>
       ) : (
         <div aria-hidden="true" className={`w-full bg-accent-soft ${coverSizes[coverSize]}`} />
       )}
