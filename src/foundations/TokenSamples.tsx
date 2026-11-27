@@ -143,8 +143,8 @@ export function RadiusSamples() {
 
 const ratios = [
   { name: "aspect-portrait", note: "ілюстрація", className: "aspect-portrait" },
-  { name: "aspect-cover", note: "обкладинка UX/UI", className: "aspect-cover" },
-  { name: "aspect-cover-compact", note: "обкладинка графічного дизайну", className: "aspect-cover-compact" },
+  { name: "aspect-cover", note: "обкладинка картки роботи", className: "aspect-cover" },
+  { name: "aspect-cover-compact", note: "для вузьких карток", className: "aspect-cover-compact" },
 ];
 
 export function AspectSamples() {

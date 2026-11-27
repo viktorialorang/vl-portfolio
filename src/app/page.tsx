@@ -74,9 +74,9 @@ export default function Home() {
               </h2>
               <TextLink href="/work">All graphic design</TextLink>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 md:grid-cols-3">
               {graphicProjects.map(({ slug, ...project }) => (
-                <WorkCard key={slug} {...project} href={projectHref({ slug, ...project })} coverSize="compact" />
+                <WorkCard key={slug} {...project} href={projectHref({ slug, ...project })} />
               ))}
             </div>
           </div>

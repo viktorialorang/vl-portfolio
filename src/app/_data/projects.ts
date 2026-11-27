@@ -40,12 +40,8 @@ export const graphicProjects: Project[] = [
     tags: "Graphic design · Packaging",
     description: "Label design for packaging.",
   },
-  {
-    slug: "cava-branding",
-    title: "Cava branding",
-    tags: "Graphic design · Branding",
-    description: "Brand identity and visual style for Cava.",
-  },
+  // Cava branding тимчасово прибрано з сайту. Щоб повернути, додай тут запис
+  // зі slug "cava-branding": попередній текст є в історії Git.
   {
     slug: "car-dealership",
     title: "Car dealership",

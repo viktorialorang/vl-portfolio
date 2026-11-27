@@ -25,7 +25,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Переходи: `transition-colors` і `transition-transform` беруть тривалість і криву з `--default-transition-duration` та `--default-transition-timing-function` в `@theme`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-media` (ілюстрація), `rounded-pill` (перемикач мов).
 - Розміри тексту: `text-caption`, `text-body`, `text-control`, `text-lead`, `text-heading`, `text-section`, `text-display`, `text-accent-word`, а для телефона `text-display-sm`, `text-accent-word-sm`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
-- Пропорції картинок: `aspect-portrait` (ілюстрація), `aspect-cover` (обкладинка UX/UI), `aspect-cover-compact` (обкладинка графічного дизайну).
+- Пропорції картинок: `aspect-portrait` (ілюстрація), `aspect-cover` (обкладинка картки роботи), `aspect-cover-compact` (для вузьких карток).
 - Відступи: тільки 4, 8, 12, 16, 24, 32, 48, 64 px, тобто числа 1, 2, 3, 4, 6, 8, 12, 16 у класах (`p-2`, `gap-4`), і 0.
 - Ширина контенту: `max-w-content`.
 
