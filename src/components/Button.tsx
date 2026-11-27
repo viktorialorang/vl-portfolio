@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { useId, type MouseEvent, type MouseEventHandler, type ReactNode } from "react";
+
+export type ButtonProps = {
+  /** Напис. Стрілку не додавай у текст: для неї є `arrow`. */
+  children: ReactNode;
+  /** `primary`: головна дія на кольорі accent. `secondary`: без заливки, з межею. */
+  variant?: "primary" | "secondary";
+  /** `md`: звичайний. `lg`: великий. */
+  size?: "md" | "lg";
+  /** Дія недоступна. Кнопка лишається у фокусі (`aria-disabled`), але не спрацьовує. */
+  disabled?: boolean;
+  /** Пояснення під вимкненою кнопкою, чому дія недоступна. Передавай разом із `disabled`. */
+  disabledReason?: string;
+  /** Стрілка після напису. */
+  arrow?: boolean;
+  /** Куди веде. Якщо задано, це посилання, інакше кнопка. */
+  href?: string;
+  /** Завантажити файл за `href` замість переходу (наприклад, CV). */
+  download?: boolean;
+  /** Тип кнопки без `href`. */
+  type?: "button" | "submit";
+  /** Обробник натискання. У вимкненому стані не викликається. */
+  onClick?: MouseEventHandler<HTMLElement>;
+};
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-control border text-control transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+const sizes = {
+  md: "px-6 py-3",
+  lg: "px-8 py-4",
+};
+
+const enabledStyles = {
+  primary: "cursor-pointer border-accent bg-accent text-surface hover:border-accent-hover hover:bg-accent-hover",
+  secondary: "cursor-pointer border-ink-muted text-accent hover:border-accent hover:bg-accent-soft",
+};
+
+const disabledStyles = {
+  primary: "cursor-not-allowed border-accent-soft bg-accent-soft text-ink-muted",
+  secondary: "cursor-not-allowed border-line text-ink-muted",
+};
+
+/** Кнопка або посилання, оформлене як кнопка. */
+export function Button({
+  children,
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  disabledReason,
+  arrow = false,
+  href,
+  download = false,
+  type = "button",
+  onClick,
+}: ButtonProps) {
+  const reasonId = useId();
+  const showReason = disabled && Boolean(disabledReason);
+  const className = `${base} ${sizes[size]} ${disabled ? disabledStyles[variant] : enabledStyles[variant]}`;
+  const content = (
+    <>
+      {children}
+      {arrow && <span aria-hidden="true">→</span>}
+    </>
+  );
+
+  // Атрибут disabled не ставимо, тому натискання (також Enter і пробіл) зупиняємо тут.
+  function handleClick(event: MouseEvent<HTMLElement>) {
+    if (disabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    onClick?.(event);
+  }
+
+  let control: ReactNode;
+
+  if (href && !disabled) {
+    // Файли віддаємо звичайним посиланням: next/link потрібен лише для переходів між сторінками.
+    control = download ? (
+      <a href={href} download className={className} onClick={handleClick}>
+        {content}
+      </a>
+    ) : (
+      <Link href={href} className={className} onClick={handleClick}>
+        {content}
+      </Link>
+    );
+  } else {
+    control = (
+      <button
+        type={type}
+        aria-disabled={disabled || undefined}
+        aria-describedby={showReason ? reasonId : undefined}
+        className={className}
+        onClick={handleClick}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  // Обгортка є завжди: коли disabled змінюється, кнопка не створюється заново й не губить фокус.
+  return (
+    <span className="inline-flex flex-col items-start gap-2">
+      {control}
+      {showReason && (
+        <span id={reasonId} className="text-caption text-ink-muted">
+          {disabledReason}
+        </span>
+      )}
+    </span>
+  );
+}

@@ -1,0 +1,107 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Button } from "./Button";
+
+const description = `
+Кнопка для дій на сайті. З адресою \`href\` це посилання, яке виглядає як кнопка.
+
+### Параметри
+
+| Параметр | За замовчуванням | Що робить |
+| --- | --- | --- |
+| \`children\` | обовʼязковий | напис |
+| \`variant\` | \`primary\` | \`primary\` або \`secondary\` |
+| \`size\` | \`md\` | \`md\` (звичайний) або \`lg\` (великий) |
+| \`disabled\` | \`false\` | дія недоступна |
+| \`disabledReason\` | немає | пояснення під вимкненою кнопкою; передавай разом із \`disabled\` |
+| \`arrow\` | \`false\` | стрілка після напису; екранні читачі її пропускають |
+| \`href\` | немає | з ним це посилання, без нього кнопка |
+| \`download\` | \`false\` | завантажує файл за \`href\` |
+| \`type\` | \`button\` | \`button\` або \`submit\`, лише без \`href\` |
+| \`onClick\` | немає | обробник натискання; передається тільки з клієнтського компонента |
+
+### Варіанти і стани
+
+- \`primary\`: на кольорі \`accent\`, напис \`surface\`.
+- \`secondary\`: без заливки, межа \`ink-muted\`, напис \`accent\`.
+- default: звичайний вигляд.
+- hover: \`primary\` стає трохи темнішою (\`accent-hover\`);\`secondary\` отримує фон \`accent-soft\` і межу \`accent\`.
+- focus: контур \`accent\` з проміжком навколо кнопки, лише для клавіатури. Натисни Tab.
+- disabled: приглушений вигляд і \`aria-disabled\`. Кнопка лишається у фокусі, але натискання нічого не робить. Пояснення під нею зв'язане з кнопкою через \`aria-describedby\`. Вимкнене посилання показується як вимкнена кнопка.
+
+### Контраст
+
+| Пара | Контраст |
+| --- | --- |
+| \`surface\` на \`accent\` (напис \`primary\`) | 6,83:1 |
+| \`surface\` на \`accent-hover\` (\`primary\`, hover) | 8,67:1 |
+| \`accent\` на \`canvas\` / \`surface\` (напис \`secondary\`) | 6,53:1 / 6,83:1 |
+| \`accent\` на \`accent-soft\` (\`secondary\`, hover) | 5,70:1 |
+| межа \`ink-muted\` на \`canvas\` / \`surface\` | 8,13:1 / 8,49:1 |
+| контур фокусу \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
+
+Цифри пораховані для фонів \`canvas\` і \`surface\`. На інших фонах контраст перевіряй окремо.
+
+### Токени
+
+\`accent\`, \`accent-hover\`, \`accent-soft\`, \`surface\`, \`ink-muted\`, \`line\` (межа вимкненої \`secondary\`), \`text-control\`, \`text-caption\` (пояснення), \`rounded-control\`. Відступи: \`px-6\` і \`py-3\` для \`md\`, \`px-8\` і \`py-4\` для \`lg\`, \`gap-2\`.
+
+### Коли використовувати
+
+- \`primary\`: одна головна дія в блоці, наприклад «View my work».
+- \`secondary\`: другорядна дія поруч із головною, наприклад «Download CV».
+
+### Коли не використовувати
+
+- Для пунктів меню, перемикача мов і посилань усередині тексту.
+- Не став дві кнопки \`primary\` поруч.
+- Не вимикай кнопку без \`disabledReason\`.
+- У формі вимкнена кнопка не замінює перевірку полів: форма сама має не приймати неповні дані.
+
+### Як брати в код
+
+\`\`\`tsx
+import { Button } from "@/components/Button";
+
+<Button href="/work" arrow>View my work</Button>
+<Button variant="secondary" href="/cv.pdf" download>Download CV</Button>
+<Button size="lg" type="submit" disabled disabledReason="Fill in your email to send the message.">
+  Send message
+</Button>
+\`\`\`
+`;
+
+const meta = {
+  title: "Components/Button",
+  component: Button,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "centered",
+    docs: { description: { component: description } },
+  },
+  argTypes: {
+    variant: { control: "select", options: ["primary", "secondary"] },
+    size: { control: "select", options: ["md", "lg"] },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
+    arrow: { control: "boolean" },
+    children: { control: "text" },
+    // Без перемикачів: перехід за посиланням прибрав би історію з екрана.
+    href: { control: false },
+    download: { control: false },
+    type: { control: false },
+    onClick: { control: false },
+  },
+  args: {
+    children: "View my work",
+    variant: "primary",
+    size: "md",
+    disabled: false,
+    disabledReason: "This action is not available yet.",
+    arrow: true,
+  },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};

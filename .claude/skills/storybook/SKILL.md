@@ -18,7 +18,7 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля, світлий текст на `accent`), `line` (декоративні лінії й рамки карток), `accent`, `accent-soft` (світлий фон), `highlight` (кораловий, тільки великий текст), `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `text-surface`, `border-line`, `bg-accent`, `bg-accent-soft`, `text-highlight`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки й поля, світлий текст на `accent`), `line` (декоративні лінії й рамки карток), `accent`, `accent-hover` (наведення на заливку `accent`), `accent-soft` (світлий фон), `highlight` (кораловий, тільки великий текст), `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `text-surface`, `border-line`, `bg-accent`, `bg-accent-hover`, `bg-accent-soft`, `text-highlight`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Шрифти: `font-sans` (Geist, увесь інтерфейс), `font-accent` (Instrument Serif Italic, тільки слово-акцент у головному заголовку, разом з `italic`; кирилиці не має).
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-media` (ілюстрація), `rounded-pill` (перемикач мов).

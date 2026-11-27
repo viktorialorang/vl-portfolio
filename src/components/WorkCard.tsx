@@ -1,0 +1,63 @@
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import { useId } from "react";
+
+export type WorkCardProps = {
+  /** Назва роботи. */
+  title: string;
+  /** Короткий опис: одне речення. */
+  description: string;
+  /** Імпортована картинка обкладинки. */
+  cover: StaticImageData;
+  /** Опис обкладинки. Лишай порожнім, якщо вона лише прикрашає й нічого не додає до назви. */
+  coverAlt?: string;
+  /** Куди веде картка. */
+  href: string;
+  /** Рівень заголовка: залежить від місця картки на сторінці. */
+  headingLevel?: 2 | 3;
+};
+
+// Контур малюємо на всій картці, коли у фокусі посилання всередині неї.
+const cardStyles = {
+  base: "group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
+};
+
+// after: растягує клікабельну ділянку посилання на всю картку.
+const linkStyles = {
+  base: "after:absolute after:inset-0 focus-visible:outline-hidden",
+};
+
+/** Картка роботи: обкладинка, назва й короткий опис. Клікабельна вся. */
+export function WorkCard({
+  title,
+  description,
+  cover,
+  coverAlt = "",
+  href,
+  headingLevel = 3,
+}: WorkCardProps) {
+  const descriptionId = useId();
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+
+  return (
+    <article className={cardStyles.base}>
+      <Image
+        src={cover}
+        alt={coverAlt}
+        sizes="(min-width: 768px) 33vw, 100vw"
+        className="aspect-cover w-full object-cover"
+      />
+      <div className="flex flex-col gap-2 p-4">
+        <Heading className="text-heading text-ink transition-colors group-hover:text-accent">
+          {/* Назва посилання: назва роботи. Опис екранний читач читає після неї. */}
+          <Link href={href} aria-describedby={descriptionId} className={linkStyles.base}>
+            {title}
+          </Link>
+        </Heading>
+        <p id={descriptionId} className="text-body text-ink-muted">
+          {description}
+        </p>
+      </div>
+    </article>
+  );
+}

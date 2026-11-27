@@ -12,6 +12,7 @@
   --color-surface: #ffffff;
   --color-line: #e6e0f5;
   --color-accent: #5b3fd1;
+  --color-accent-hover: #4a31b8;
   --color-accent-soft: #ede8fb;
   --color-highlight: #e5533d; /* тільки великий текст: контраст на canvas 3,57:1 */
   --color-ink: #1e1433;

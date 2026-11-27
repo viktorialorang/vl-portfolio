@@ -1,0 +1,111 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import cover from "@/assets/work-cover-example.jpg";
+import { WorkCard } from "./WorkCard";
+
+const description = `
+Картка роботи: обкладинка, назва й короткий опис. Веде на сторінку роботи, клікабельна вся.
+
+### Параметри
+
+| Параметр | За замовчуванням | Що робить |
+| --- | --- | --- |
+| \`title\` | обовʼязковий | назва роботи |
+| \`description\` | обовʼязковий | одне коротке речення |
+| \`cover\` | обовʼязковий | імпортована картинка обкладинки |
+| \`coverAlt\` | порожній | опис картинки, якщо вона щось додає до назви |
+| \`href\` | обовʼязковий | сторінка роботи |
+| \`headingLevel\` | \`3\` | рівень заголовка: \`2\` або \`3\` |
+
+### Варіанти і стани
+
+Варіант один. Стани:
+
+- default: фон \`surface\`, рамка \`line\`.
+- hover: рамка й назва стають кольору \`accent\`.
+- focus: контур \`accent\` навколо всієї картки. Натисни Tab.
+
+Картка займає всю ширину свого місця. У ряду картки мають однакову висоту.
+
+### Контраст
+
+| Пара | Контраст |
+| --- | --- |
+| назва \`ink\` на \`surface\` | 17,46:1 |
+| назва в hover: \`accent\` на \`surface\` | 6,83:1 |
+| опис \`ink-muted\` на \`surface\` | 8,49:1 |
+| контур фокуса \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
+
+Рамка \`line\` декоративна: картку впізнають за обкладинкою й назвою.
+
+### Токени
+
+\`surface\`, \`line\`, \`accent\`, \`ink\`, \`ink-muted\`, \`text-heading\`, \`text-body\`, \`rounded-card\`, \`aspect-cover\`. Відступи: \`p-4\`, \`gap-2\`.
+
+### Коли використовувати
+
+- Для переліку робіт, які мають власну сторінку.
+
+### Коли не використовувати
+
+- Для блоку без переходу.
+- Не клади всередину кнопки чи інші посилання: вся картка вже є посиланням.
+- Опис не має бути довгим: він повністю читається як частина картки.
+
+### Як брати в код
+
+Картинку поклади в \`src/assets/\` та імпортуй. Файли з \`public/\` Storybook не бачить.
+
+\`\`\`tsx
+import cover from "@/assets/work-cover-example.jpg";
+import { WorkCard } from "@/components/WorkCard";
+
+<WorkCard
+  title="Plan & Travel"
+  description="Trip planning for groups: book, vote on stays and discuss in one app."
+  cover={cover}
+  href="/work/plan-and-travel"
+/>
+\`\`\`
+
+Картинка в цьому прикладі тимчасова: це ілюстрація з першого екрана, обрізана під обкладинку.
+`;
+
+const meta = {
+  title: "Components/WorkCard",
+  component: WorkCard,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "padded",
+    nextjs: { appDirectory: true },
+    docs: { description: { component: description } },
+  },
+  // Сітка показує картку в ширину однієї колонки з трьох, а на вузькому екрані на всю ширину.
+  decorators: [
+    (Story) => (
+      <div className="grid gap-6 md:grid-cols-3">
+        <Story />
+      </div>
+    ),
+  ],
+  argTypes: {
+    title: { control: "text" },
+    description: { control: "text" },
+    coverAlt: { control: "text" },
+    headingLevel: { control: "select", options: [2, 3] },
+    cover: { control: false },
+    href: { control: false },
+  },
+  args: {
+    title: "Plan & Travel",
+    description: "Trip planning for groups: book, vote on stays and discuss in one app.",
+    cover,
+    coverAlt: "",
+    href: "/work/plan-and-travel",
+    headingLevel: 3,
+  },
+} satisfies Meta<typeof WorkCard>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};

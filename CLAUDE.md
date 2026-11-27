@@ -26,6 +26,7 @@
 - `surface`: картки й поля; також світлий текст на `accent` (`text-surface`).
 - `line`: декоративні лінії й рамки карток. Не для меж полів і кнопок без заливки: там `ink-muted`.
 - `accent`: кнопки, посилання, мітки, активні елементи.
+- `accent-hover`: наведення на елементи із заливкою `accent`. Тільки для цього.
 - `accent-soft`: світлий фон (перемикач мов).
 - `highlight`: кораловий, тільки для великого тексту (від 24 px жирного): заголовки секцій і слово-акцент.
 - `ink`: основний текст.
@@ -58,7 +59,78 @@
 
 ## Компоненти
 
-Заповнимо далі.
+Компоненти лежать у `src/components/`. Перед тим як створювати новий, перевір, чи немає готового тут. Повний опис кожного є на сторінці Docs у Storybook і в його файлі історії.
+
+### Button
+
+`src/components/Button.tsx`, у Storybook `Components/Button`.
+
+- Для дій: головна й другорядна кнопка. Не для меню, перемикача мов чи посилань у тексті.
+- `variant`: `primary` (за замовчуванням, одна головна дія в блоці) або `secondary` (без заливки, з межею).
+- `size`: `md` (за замовчуванням) або `lg`.
+- `disabled`: через `aria-disabled`, кнопка лишається у фокусі. Завжди передавай разом із `disabledReason` (пояснення під кнопкою). У формі це не замінює перевірку полів.
+- `arrow`: стрілка після напису, за замовчуванням вимкнена.
+- `href`: робить із кнопки посилання; `download` завантажує файл. `type` (`button` або `submit`) діє без `href`.
+- `onClick`: передається тільки з клієнтського компонента.
+
+```tsx
+import { Button } from "@/components/Button";
+
+<Button href="/work" arrow>View my work</Button>
+<Button variant="secondary" href="/cv.pdf" download>Download CV</Button>
+```
+
+### FormField
+
+`src/components/FormField.tsx`, у Storybook `Components/FormField`.
+
+- Текстове поле з підписом над ним, для короткого значення в один рядок. Не для довгих повідомлень, списків, прапорців і паролів.
+- `label`: обовʼязковий. `placeholder` його не замінює.
+- `type`: `text` (за замовчуванням), `email`, `tel` або `url`.
+- `error` разом з `errorText` (що не так і як виправити). Без тексту помилка не показується.
+- `disabled`: поле не отримує фокус і не надсилається з формою; помилка на ньому не показується.
+- Приймає звичайні атрибути поля (`name`, `required`, `autoComplete`, `defaultValue` тощо). `value` з `onChange` передаються тільки з клієнтського компонента.
+- Фокус: одна лінія `accent` впритул до поля, без проміжку.
+
+```tsx
+import { FormField } from "@/components/FormField";
+
+<FormField label="Email" type="email" name="email" autoComplete="email" required />
+```
+
+### Navigation
+
+`src/components/Navigation.tsx`, у Storybook `Components/Navigation`.
+
+- Пункти головного меню в шапці. Логотип і перемикач мов не входять: шапка ставить їх поруч.
+- `activeHref`: адреса поточної сторінки. Сам компонент її не визначає.
+- `items`: за замовчуванням Home (`/`), Work (`/work`), Contact me (`/contact`).
+- `menuLabel` і `ariaLabel`: напис кнопки меню та назва для екранних читачів; у шведській версії передай переклад.
+- Нижче точки `md` меню згортається в кнопку, відкривається поверх контенту й закривається клавішею Escape.
+
+```tsx
+import { Navigation } from "@/components/Navigation";
+
+<Navigation activeHref="/work" />
+```
+
+### WorkCard
+
+`src/components/WorkCard.tsx`, у Storybook `Components/WorkCard`.
+
+- Картка роботи, що веде на її сторінку: обкладинка (`aspect-cover`), назва, короткий опис. Клікабельна вся, тому всередину не клади інші посилання чи кнопки.
+- Обовʼязкові: `title`, `description`, `cover`, `href`.
+- `cover`: картинка з `src/assets/`, імпортована в код (не з `public/`).
+- `coverAlt`: за замовчуванням порожній; заповнюй, якщо картинка щось додає до назви.
+- `headingLevel`: `3` (за замовчуванням) або `2`, залежно від місця на сторінці.
+- `src/assets/work-cover-example.jpg` є тимчасовим прикладом, не справжньою обкладинкою роботи.
+
+```tsx
+import cover from "@/assets/work-cover-example.jpg";
+import { WorkCard } from "@/components/WorkCard";
+
+<WorkCard title="Plan & Travel" description="Trip planning for groups." cover={cover} href="/work/plan-and-travel" />
+```
 
 ## Правила
 
