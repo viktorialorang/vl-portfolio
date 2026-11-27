@@ -1,9 +1,14 @@
 // Роботи портфоліо: з цього списку будуються картки на головній і сторінки робіт.
+import type { StaticImageData } from "next/image";
+import planAndTravelCover from "@/assets/cover-plan-and-travel.jpg";
+
 export type Project = {
   slug: string;
   title: string;
   tags: string;
   description: string;
+  /** Обкладинка картки. Поки її немає, картка показує заглушку. */
+  cover?: StaticImageData;
 };
 
 export const uxProjects: Project[] = [
@@ -12,6 +17,7 @@ export const uxProjects: Project[] = [
     title: "Plan & Travel",
     tags: "UX/UI · Mobile app · Team project",
     description: "Trip planning for groups: book, vote on stays and discuss in one app.",
+    cover: planAndTravelCover,
   },
   {
     slug: "a-kids-place",
