@@ -36,7 +36,7 @@
 **Шрифти** (`src/app/fonts.ts`):
 
 - `font-sans` (Geist): увесь інтерфейс.
-- `font-accent` (Instrument Serif Italic): тільки слово «explains» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word` і `text-highlight`. Кирилиці не має.
+- `font-accent` (Instrument Serif Italic): тільки слово «explains» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word-sm md:text-accent-word` і `text-highlight`. Кирилиці не має.
 
 **Стилі тексту** (задають розмір, висоту рядка, жирність і трекінг):
 
@@ -46,8 +46,8 @@
 - `text-lead`: підзаголовок.
 - `text-heading`: назви в картках і лого.
 - `text-section`: заголовки секцій.
-- `text-display`: головний заголовок.
-- `text-accent-word`: слово-акцент.
+- `text-display`: головний заголовок від точки `md`. На телефоні замість нього `text-display-sm`, тобто разом `text-display-sm md:text-display`.
+- `text-accent-word`: слово-акцент від точки `md`. На телефоні `text-accent-word-sm`.
 
 **Відступи:** тільки 4, 8, 12, 16, 24, 32, 48, 64 px, тобто числа 1, 2, 3, 4, 6, 8, 12, 16 (`p-4`, `gap-6`). Ще є 0.
 

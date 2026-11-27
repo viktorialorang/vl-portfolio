@@ -28,7 +28,9 @@ const textStyles = [
   { name: "text-lead", note: "підзаголовок", className: "text-lead", sample: "Eight years in visual communication, now designing digital products." },
   { name: "text-heading", note: "назви в картках і лого", className: "text-heading", sample: "Plan & Travel" },
   { name: "text-section", note: "заголовки секцій", className: "text-section text-highlight", sample: "Selected UX/UI work" },
-  { name: "text-display", note: "головний заголовок", className: "text-display", sample: "I start with the user’s problem" },
+  { name: "text-display-sm", note: "головний заголовок на телефоні", className: "text-display-sm", sample: "I start with the user’s problem" },
+  { name: "text-accent-word-sm", note: "слово-акцент на телефоні", className: "font-accent text-accent-word-sm italic text-highlight", sample: "explains" },
+  { name: "text-display", note: "головний заголовок від точки md", className: "text-display", sample: "I start with the user’s problem" },
   { name: "text-accent-word", note: "тільки слово-акцент", className: "font-accent text-accent-word italic text-highlight", sample: "explains" },
 ];
 

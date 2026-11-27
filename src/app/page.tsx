@@ -23,9 +23,9 @@ export default function Home() {
           <div className={`grid gap-8 md:grid-cols-16 md:gap-x-0 md:gap-y-12 ${container}`}>
             <div className="flex flex-col items-start gap-8 md:col-span-11 md:gap-12 md:pr-16">
               <p className="text-body font-medium text-ink-muted">UX/UI designer · Graphic designer</p>
-              <h1 id="hero-title" className="text-display">
+              <h1 id="hero-title" className="text-display-sm md:text-display">
                 I start with the user’s problem and end with an interface that{" "}
-                <span className="font-accent text-accent-word italic text-highlight">explains</span> itself.
+                <span className="font-accent text-accent-word-sm italic text-highlight md:text-accent-word">explains</span> itself.
               </h1>
               <p className="text-lead text-ink-muted">
                 Eight years in visual communication, now designing digital products.

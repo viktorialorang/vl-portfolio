@@ -53,6 +53,17 @@
   --text-display--font-weight: 600;
   --text-display--letter-spacing: -0.02em;
 
+  /* Заголовок і слово-акцент на телефоні (до точки md) */
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--font-weight: 600;
+  --text-display-sm--letter-spacing: -0.02em;
+
+  --text-accent-word-sm: 2.625rem;
+  --text-accent-word-sm--line-height: 1.1;
+  --text-accent-word-sm--font-weight: 400;
+  --text-accent-word-sm--letter-spacing: -0.02em;
+
   --text-accent-word: 4rem;
   --text-accent-word--line-height: 1.05;
   --text-accent-word--font-weight: 400;
