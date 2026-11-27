@@ -130,7 +130,7 @@ import { Navigation } from "@/components/Navigation";
 - `coverSize`: `default` (`aspect-cover`) або `compact` (`aspect-cover-compact`, вузькі картки). На головній обидва ряди мають по три картки з `default`.
 - `coverAlt`: за замовчуванням порожній; заповнюй, якщо картинка щось додає до назви.
 - `headingLevel`: `3` (за замовчуванням) або `2`, залежно від місця на сторінці.
-- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` і підключаються в `src/app/_data/projects.ts`. Поки є тільки для Plan & Travel. `src/assets/hero-illustration.jpg` — ілюстрація головного екрана; в історії картки вона лише для прикладу.
+- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` і підключаються в `src/app/_data/projects.ts`. Зараз обкладинок на сайті немає: усі картки показують заглушки. `src/assets/hero-illustration.jpg` — ілюстрація головного екрана; в історії картки вона лише для прикладу.
 
 ```tsx
 import cover from "@/assets/hero-illustration.jpg";
