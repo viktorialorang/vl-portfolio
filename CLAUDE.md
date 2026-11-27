@@ -119,17 +119,48 @@ import { Navigation } from "@/components/Navigation";
 `src/components/WorkCard.tsx`, у Storybook `Components/WorkCard`.
 
 - Картка роботи, що веде на її сторінку: обкладинка (`aspect-cover`), назва, короткий опис. Клікабельна вся, тому всередину не клади інші посилання чи кнопки.
-- Обовʼязкові: `title`, `description`, `cover`, `href`.
-- `cover`: картинка з `src/assets/`, імпортована в код (не з `public/`).
+- Обовʼязкові: `title`, `description`, `href`.
+- `tags`: мітки одним рядком над назвою.
+- `cover`: картинка з `src/assets/`, імпортована в код (не з `public/`). Без неї показується заглушка `accent-soft`.
+- `coverSize`: `default` (`aspect-cover`) або `compact` (`aspect-cover-compact`, картки графічного дизайну).
 - `coverAlt`: за замовчуванням порожній; заповнюй, якщо картинка щось додає до назви.
 - `headingLevel`: `3` (за замовчуванням) або `2`, залежно від місця на сторінці.
-- `src/assets/work-cover-example.jpg` є тимчасовим прикладом, не справжньою обкладинкою роботи.
+- Справжніх обкладинок ще немає. `src/assets/hero-illustration.jpg` — ілюстрація головного екрана; в історії картки вона лише для прикладу.
 
 ```tsx
-import cover from "@/assets/work-cover-example.jpg";
+import cover from "@/assets/hero-illustration.jpg";
 import { WorkCard } from "@/components/WorkCard";
 
 <WorkCard title="Plan & Travel" description="Trip planning for groups." cover={cover} href="/work/plan-and-travel" />
+```
+
+### TextLink
+
+`src/components/TextLink.tsx`, у Storybook `Components/TextLink`.
+
+- Текстове посилання зі стрілкою до повного переліку, наприклад «All work» біля заголовка секції.
+- Не для головної дії (там `Button`), не для пунктів меню й посилань усередині речення.
+- Обовʼязкові: `children` (напис; стрілка додається сама) і `href`.
+
+```tsx
+import { TextLink } from "@/components/TextLink";
+
+<TextLink href="/work">All work</TextLink>
+```
+
+### LanguageSwitch
+
+`src/components/LanguageSwitch.tsx`, у Storybook `Components/LanguageSwitch`.
+
+- Перемикач мов EN | SV: один раз у шапці, поруч із `Navigation`.
+- `current`: мова поточної сторінки, `en` (за замовчуванням) або `sv`.
+- `enHref`: за замовчуванням `/`. `svHref`: за замовчуванням немає.
+- Мова без адреси не натискається. Не передавай `svHref`, доки шведської сторінки не існує.
+
+```tsx
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+
+<LanguageSwitch current="en" />
 ```
 
 ## Правила

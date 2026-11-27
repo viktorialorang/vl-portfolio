@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/assets/work-cover-example.jpg";
+import cover from "@/assets/hero-illustration.jpg";
 import { WorkCard } from "./WorkCard";
 
 const description = `
@@ -11,14 +11,16 @@ const description = `
 | --- | --- | --- |
 | \`title\` | обовʼязковий | назва роботи |
 | \`description\` | обовʼязковий | одне коротке речення |
-| \`cover\` | обовʼязковий | імпортована картинка обкладинки |
+| \`tags\` | немає | мітки одним рядком над назвою |
+| \`cover\` | немає | імпортована картинка; без неї показується заглушка |
+| \`coverSize\` | \`default\` | \`default\` або \`compact\` (вужчі картки графічного дизайну) |
 | \`coverAlt\` | порожній | опис картинки, якщо вона щось додає до назви |
 | \`href\` | обовʼязковий | сторінка роботи |
 | \`headingLevel\` | \`3\` | рівень заголовка: \`2\` або \`3\` |
 
 ### Варіанти і стани
 
-Варіант один. Стани:
+Два розміри обкладинки: \`default\` і \`compact\`. Стани:
 
 - default: фон \`surface\`, рамка \`line\`.
 - hover: рамка й назва стають кольору \`accent\`.
@@ -39,7 +41,7 @@ const description = `
 
 ### Токени
 
-\`surface\`, \`line\`, \`accent\`, \`ink\`, \`ink-muted\`, \`text-heading\`, \`text-body\`, \`rounded-card\`, \`aspect-cover\`. Відступи: \`p-4\`, \`gap-2\`.
+\`surface\`, \`line\`, \`accent\`, \`accent-soft\` (заглушка), \`ink\`, \`ink-muted\`, \`text-caption\` (мітки), \`text-heading\`, \`text-body\`, \`rounded-card\`, \`aspect-cover\`, \`aspect-cover-compact\`. Відступи: \`p-4\`, \`gap-2\`.
 
 ### Коли використовувати
 
@@ -56,7 +58,7 @@ const description = `
 Картинку поклади в \`src/assets/\` та імпортуй. Файли з \`public/\` Storybook не бачить.
 
 \`\`\`tsx
-import cover from "@/assets/work-cover-example.jpg";
+import cover from "@/assets/hero-illustration.jpg";
 import { WorkCard } from "@/components/WorkCard";
 
 <WorkCard
@@ -67,7 +69,7 @@ import { WorkCard } from "@/components/WorkCard";
 />
 \`\`\`
 
-Картинка в цьому прикладі тимчасова: це ілюстрація з першого екрана, обрізана під обкладинку.
+Картинка в цьому прикладі тимчасова: це ілюстрація з першого екрана, а не обкладинка роботи.
 `;
 
 const meta = {
@@ -90,13 +92,17 @@ const meta = {
   argTypes: {
     title: { control: "text" },
     description: { control: "text" },
+    tags: { control: "text" },
+    coverSize: { control: "select", options: ["default", "compact"] },
     coverAlt: { control: "text" },
     headingLevel: { control: "select", options: [2, 3] },
-    cover: { control: false },
+    cover: { control: "select", options: ["image", "none"], mapping: { image: cover, none: undefined } },
     href: { control: false },
   },
   args: {
     title: "Plan & Travel",
+    tags: "UX/UI · Mobile app · Team project",
+    coverSize: "default",
     description: "Trip planning for groups: book, vote on stays and discuss in one app.",
     cover,
     coverAlt: "",

@@ -7,8 +7,12 @@ export type WorkCardProps = {
   title: string;
   /** Короткий опис: одне речення. */
   description: string;
-  /** Імпортована картинка обкладинки. */
-  cover: StaticImageData;
+  /** Мітки роботи одним рядком, наприклад «UX/UI · Mobile app». */
+  tags?: string;
+  /** Імпортована картинка обкладинки. Поки її немає, показується світла заглушка. */
+  cover?: StaticImageData;
+  /** `default`: пропорція `aspect-cover`. `compact`: `aspect-cover-compact` для вузьких карток. */
+  coverSize?: "default" | "compact";
   /** Опис обкладинки. Лишай порожнім, якщо вона лише прикрашає й нічого не додає до назви. */
   coverAlt?: string;
   /** Куди веде картка. */
@@ -27,11 +31,18 @@ const linkStyles = {
   base: "after:absolute after:inset-0 focus-visible:outline-hidden",
 };
 
+const coverSizes = {
+  default: "aspect-cover",
+  compact: "aspect-cover-compact",
+};
+
 /** Картка роботи: обкладинка, назва й короткий опис. Клікабельна вся. */
 export function WorkCard({
   title,
   description,
+  tags,
   cover,
+  coverSize = "default",
   coverAlt = "",
   href,
   headingLevel = 3,
@@ -41,13 +52,18 @@ export function WorkCard({
 
   return (
     <article className={cardStyles.base}>
-      <Image
-        src={cover}
-        alt={coverAlt}
-        sizes="(min-width: 768px) 33vw, 100vw"
-        className="aspect-cover w-full object-cover"
-      />
+      {cover ? (
+        <Image
+          src={cover}
+          alt={coverAlt}
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className={`w-full object-cover ${coverSizes[coverSize]}`}
+        />
+      ) : (
+        <div aria-hidden="true" className={`w-full bg-accent-soft ${coverSizes[coverSize]}`} />
+      )}
       <div className="flex flex-col gap-2 p-4">
+        {tags && <p className="text-caption text-accent">{tags}</p>}
         <Heading className="text-heading text-ink transition-colors group-hover:text-accent">
           {/* Назва посилання: назва роботи. Опис екранний читач читає після неї. */}
           <Link href={href} aria-describedby={descriptionId} className={linkStyles.base}>
