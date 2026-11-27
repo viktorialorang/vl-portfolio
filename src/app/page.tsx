@@ -1,59 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import heroIllustration from "@/assets/hero-illustration.jpg";
 import { Button } from "@/components/Button";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { Navigation } from "@/components/Navigation";
 import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
-
-const uxProjects = [
-  {
-    title: "Plan & Travel",
-    tags: "UX/UI · Mobile app · Team project",
-    description: "Trip planning for groups: book, vote on stays and discuss in one app.",
-    href: "/work/plan-and-travel",
-  },
-  {
-    title: "A Kids Place",
-    tags: "UX/UI · Website · Redesign",
-    description: "A new childcare website: clear prices, booking in two steps.",
-    href: "/work/a-kids-place",
-  },
-  {
-    title: "Workout booking",
-    tags: "UX/UI · Website · Team project",
-    description: "A site for booking workouts, adapted for tablet and mobile.",
-    href: "/work/workout-booking",
-  },
-];
-
-const graphicProjects = [
-  {
-    title: "Packaging labels",
-    tags: "Graphic design · Packaging",
-    description: "Label design for packaging.",
-    href: "/work/packaging-labels",
-  },
-  {
-    title: "Cava branding",
-    tags: "Graphic design · Branding",
-    description: "Brand identity and visual style for Cava.",
-    href: "/work/cava-branding",
-  },
-  {
-    title: "Car dealership",
-    tags: "Graphic design · Branding",
-    description: "Branding for a car and a car dealership.",
-    href: "/work/car-dealership",
-  },
-  {
-    title: "Outdoor ads",
-    tags: "Graphic design · Advertising",
-    description: "Outdoor advertising design.",
-    href: "/work/outdoor-ads",
-  },
-];
+import { SiteHeader } from "./_components/SiteHeader";
+import { graphicProjects, projectHref, uxProjects } from "./_data/projects";
 
 // Бокові поля сторінки на вузькому екрані. Усередині контент не ширший за max-w-content.
 const container = "mx-auto w-full max-w-content";
@@ -61,21 +12,7 @@ const container = "mx-auto w-full max-w-content";
 export default function Home() {
   return (
     <>
-      <header className="px-4 py-6">
-        <div className={`flex flex-wrap items-center justify-between gap-4 ${container}`}>
-          <Link
-            href="/"
-            className="rounded-control text-heading text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Viktoria Lorang
-          </Link>
-          {/* ml-auto тримає меню праворуч і після переносу: інакше відкрита панель виходить за край. */}
-          <div className="ml-auto flex items-center gap-4 md:gap-6">
-            <Navigation activeHref="/" />
-            <LanguageSwitch current="en" />
-          </div>
-        </div>
-      </header>
+      <SiteHeader activeHref="/" />
 
       <main>
         <section aria-labelledby="hero-title" className="px-4 pt-12">
@@ -119,8 +56,8 @@ export default function Home() {
               <TextLink href="/work">All work</TextLink>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
-              {uxProjects.map((project) => (
-                <WorkCard key={project.href} {...project} />
+              {uxProjects.map(({ slug, ...project }) => (
+                <WorkCard key={slug} {...project} href={projectHref({ slug, ...project })} />
               ))}
             </div>
           </div>
@@ -135,8 +72,8 @@ export default function Home() {
               <TextLink href="/work">All graphic design</TextLink>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {graphicProjects.map((project) => (
-                <WorkCard key={project.href} {...project} coverSize="compact" />
+              {graphicProjects.map(({ slug, ...project }) => (
+                <WorkCard key={slug} {...project} href={projectHref({ slug, ...project })} coverSize="compact" />
               ))}
             </div>
           </div>
