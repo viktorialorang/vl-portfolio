@@ -38,6 +38,10 @@
 - `font-sans` (Geist): увесь інтерфейс.
 - `font-accent` (Instrument Serif Italic): тільки слово «explains» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word-sm md:text-accent-word` і `text-highlight`. Кирилиці не має.
 
+**Жирності:** тільки `font-normal`, `font-medium`, `font-semibold`. Інші вимкнені.
+
+**Переходи:** `transition-colors` та `transition-transform` беруть тривалість і криву з `--default-transition-duration` та `--default-transition-timing-function`.
+
 **Стилі тексту** (задають розмір, висоту рядка, жирність і трекінг):
 
 - `text-caption`: мітки в картках.

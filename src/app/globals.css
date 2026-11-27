@@ -81,6 +81,16 @@
   --spacing-12: 3rem;
   --spacing-16: 4rem;
 
+  /* Жирності: font-normal, font-medium, font-semibold */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Плавні переходи: тривалість і крива для класів transition-* */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Ширина контенту сторінки (960 px) */
   --container-*: initial;
   --container-content: 60rem;

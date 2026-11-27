@@ -46,6 +46,34 @@ export function TextStyleSamples() {
   );
 }
 
+const weights = [
+  { name: "font-normal", className: "text-lead font-normal" },
+  { name: "font-medium", className: "text-lead font-medium" },
+  { name: "font-semibold", className: "text-lead font-semibold" },
+];
+
+export function WeightSamples() {
+  return (
+    <Panel>
+      {weights.map((weight) => (
+        <Sample key={weight.name} name={weight.name} note="жирність">
+          <p className={weight.className}>I start with the user’s problem</p>
+        </Sample>
+      ))}
+    </Panel>
+  );
+}
+
+export function TransitionSample() {
+  return (
+    <Panel>
+      <Sample name="transition-colors" note="наведи мишу: колір змінюється плавно">
+        <div className="h-16 w-full rounded-control bg-accent transition-colors hover:bg-accent-hover" />
+      </Sample>
+    </Panel>
+  );
+}
+
 export function LanguageSample() {
   return (
     <Panel>

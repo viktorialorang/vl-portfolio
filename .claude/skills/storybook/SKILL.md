@@ -21,6 +21,8 @@ Storybook показує токени й компоненти дизайн-си�
 - Кольори: `canvas` (фон сторінки), `surface` (картки й поля, світлий текст на `accent`), `line` (декоративні лінії й рамки карток), `accent`, `accent-hover` (наведення на заливку `accent`), `accent-soft` (світлий фон), `highlight` (кораловий, тільки великий текст), `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `text-surface`, `border-line`, `bg-accent`, `bg-accent-hover`, `bg-accent-soft`, `text-highlight`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Шрифти: `font-sans` (Geist, увесь інтерфейс), `font-accent` (Instrument Serif Italic, тільки слово-акцент у головному заголовку, разом з `italic`; кирилиці не має).
+- Жирності: тільки `font-normal`, `font-medium`, `font-semibold`.
+- Переходи: `transition-colors` і `transition-transform` беруть тривалість і криву з `--default-transition-duration` та `--default-transition-timing-function` в `@theme`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-media` (ілюстрація), `rounded-pill` (перемикач мов).
 - Розміри тексту: `text-caption`, `text-body`, `text-control`, `text-lead`, `text-heading`, `text-section`, `text-display`, `text-accent-word`, а для телефона `text-display-sm`, `text-accent-word-sm`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Пропорції картинок: `aspect-portrait` (ілюстрація), `aspect-cover` (обкладинка UX/UI), `aspect-cover-compact` (обкладинка графічного дизайну).
