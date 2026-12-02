@@ -1,7 +1,11 @@
+import Image from "next/image";
+import photo from "@/assets/photo.png";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
+import { ContactForm } from "./_components/ContactForm";
 import { SiteHeader } from "./_components/SiteHeader";
+import { contactEmail } from "./_data/contact";
 import { graphicProjects, projectHref, uxProjects } from "./_data/projects";
 
 // Бокові поля сторінки на вузькому екрані. Усередині контент не ширший за max-w-content.
@@ -15,24 +19,26 @@ export default function Home() {
       <main>
         <section aria-labelledby="hero-title" className="px-4 pt-12">
           {/*
-            Порядок у коді такий, як на телефоні: текст, котик, кнопки.
-            На ширшому екрані текст і кнопки стоять ліворуч (11/16), котик праворуч (5/16 = 300 px).
+            Порядок у коді такий, як на телефоні: текст, фото, кнопки.
+            На ширшому екрані текст і кнопки стоять ліворуч (11/16), фото праворуч (5/16 = 300 px).
           */}
           <div className={`grid gap-8 md:grid-cols-16 md:gap-x-0 md:gap-y-12 ${container}`}>
             <div className="flex flex-col items-start gap-8 md:col-span-11 md:gap-12 md:pr-16">
-              <p className="text-body font-medium text-ink-muted">UX/UI designer · Graphic designer</p>
+              <p className="text-body font-medium text-ink-muted">Graphic design background · 8+ years</p>
               <h1 id="hero-title" className="text-display-sm md:text-display">
-                I start with the user’s problem and end with an interface that{" "}
-                <span className="font-accent text-accent-word-sm italic text-highlight md:text-accent-word">explains</span> itself.
+                UX/UI designer for websites and apps that{" "}
+                <span className="font-accent text-accent-word-sm italic text-highlight md:text-accent-word">explain</span> themselves.
               </h1>
               <p className="text-lead text-ink-muted">
-                Eight years in visual communication, now designing digital products.
+                I help teams and businesses turn a user’s problem into a clear interface, ready to build. Open to project work and full-time roles.
               </p>
             </div>
-            {/* Заглушка під фото. Коли з'явиться файл у src/assets/: замінити div на <Image src={photo} alt="Viktoria Lorang" className="aspect-portrait rounded-media object-cover ..." />. */}
-            <div
-              aria-hidden="true"
-              className="aspect-portrait w-full rounded-media bg-accent-soft md:col-span-5 md:col-start-12 md:row-span-2 md:row-start-1 md:self-center"
+            <Image
+              src={photo}
+              alt="Viktoria Lorang"
+              priority
+              sizes="(min-width: 768px) 300px, 100vw"
+              className="aspect-portrait w-full rounded-media object-cover md:col-span-5 md:col-start-12 md:row-span-2 md:row-start-1 md:self-center"
             />
             <div className="flex flex-wrap items-start gap-6 md:col-span-11 md:col-start-1 md:pr-16">
               <Button href="/work" arrow>
@@ -78,13 +84,38 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Заготовка блоку «Про мене»: пункт меню веде сюди. Текст допишемо після відповіді про процес роботи. */}
+        {/* Блок «Про мене»: пункт меню веде сюди. Крок процесу роботи додамо після відповіді на питання 16 у плані. */}
         <section id="about" aria-labelledby="about-title" className="scroll-mt-6 px-4 pb-16">
           <div className={`flex flex-col gap-6 ${container}`}>
             <h2 id="about-title" className="text-section text-highlight">
               About
             </h2>
-            <p className="text-body text-ink-muted">Coming soon.</p>
+            <div className="flex max-w-prose flex-col gap-4 text-body text-ink">
+              <p>
+                I’m a UX/UI designer with eight years of experience in graphic design. After years of making things look
+                right, I wanted to understand why they work, so I trained as a UX/UI designer and have been designing
+                interfaces for websites and apps for a year.
+              </p>
+              <p>
+                I always start with the problem: who is this for, and what is getting in their way? Every decision in my
+                interfaces has a reason I can explain.
+              </p>
+              <p>
+                I speak Swedish (C1), English (B1) and Ukrainian. I’m looking for on-site work in Karlstad, either
+                project-based or full-time.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-6 px-4 pb-16">
+          <div className={`flex flex-col gap-8 ${container}`}>
+            <h2 id="contact-title" className="text-section text-highlight">
+              Want to get in touch?
+              <br />
+              Drop me a line
+            </h2>
+            <ContactForm email={contactEmail} />
           </div>
         </section>
       </main>

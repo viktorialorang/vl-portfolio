@@ -36,7 +36,7 @@
 **Шрифти** (`src/app/fonts.ts`):
 
 - `font-sans` (Geist): увесь інтерфейс.
-- `font-accent` (Instrument Serif Italic): тільки слово «explains» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word-sm md:text-accent-word` і `text-highlight`. Кирилиці не має.
+- `font-accent` (Instrument Serif Italic): тільки слово «explain» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word-sm md:text-accent-word` і `text-highlight`. Кирилиці не має.
 
 **Жирності:** тільки `font-normal`, `font-medium`, `font-semibold`. Інші вимкнені.
 
@@ -100,6 +100,21 @@ import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
 
 <FormField label="Email" type="email" name="email" autoComplete="email" required />
+```
+
+### Textarea
+
+`src/components/Textarea.tsx`, у Storybook `Components/Textarea`.
+
+- Багаторядкове поле з підписом над ним, для довгого тексту (повідомлення). Виглядає як `FormField`. Для короткого значення в один рядок бери `FormField`.
+- `label`: обовʼязковий. `rows`: висота в рядках (за замовчуванням 6).
+- `error` разом з `errorText`, `disabled`: так само, як у `FormField`.
+- Приймає звичайні атрибути поля (`name`, `required`, `defaultValue` тощо).
+
+```tsx
+import { Textarea } from "@/components/Textarea";
+
+<Textarea label="Message" name="message" required />
 ```
 
 ### Navigation
