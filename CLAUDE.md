@@ -108,7 +108,7 @@ import { FormField } from "@/components/FormField";
 
 - Пункти головного меню в шапці. Логотип і перемикач мов не входять: шапка ставить їх поруч.
 - `activeHref`: адреса поточної сторінки. Сам компонент її не визначає.
-- `items`: за замовчуванням Home (`/`), Work (`/work`), Contact me (`/contact`).
+- `items`: за замовчуванням Work (`/work`), About (`/#about`, блок на головній), Contact (`/contact`). Головна відкривається через лого в шапці.
 - `menuLabel` і `ariaLabel`: напис кнопки меню та назва для екранних читачів; у шведській версії передай переклад.
 - Нижче точки `md` меню згортається в кнопку, відкривається поверх контенту й закривається клавішею Escape.
 
@@ -130,7 +130,7 @@ import { Navigation } from "@/components/Navigation";
 - `coverSize`: `default` (`aspect-cover`) або `compact` (`aspect-cover-compact`, вузькі картки). На головній обидва ряди мають по три картки з `default`.
 - `coverAlt`: за замовчуванням порожній; заповнюй, якщо картинка щось додає до назви.
 - `headingLevel`: `3` (за замовчуванням) або `2`, залежно від місця на сторінці.
-- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` і підключаються в `src/app/_data/projects.ts`. Зараз обкладинок на сайті немає: усі картки показують заглушки. `src/assets/hero-illustration.jpg` — ілюстрація головного екрана; в історії картки вона лише для прикладу.
+- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` і підключаються в `src/app/_data/projects.ts`. Зараз обкладинок на сайті немає: усі картки показують заглушки. `src/assets/hero-illustration.jpg` — колишня ілюстрація головного екрана; тепер потрібна лише для прикладу в історії картки.
 
 ```tsx
 import cover from "@/assets/hero-illustration.jpg";
@@ -166,6 +166,20 @@ import { TextLink } from "@/components/TextLink";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 <LanguageSwitch current="en" />
+```
+
+### CatYarn
+
+`src/components/CatYarn.tsx`, у Storybook `Components/CatYarn`.
+
+- Інтерактивний котик на головному екрані: кидає клубок туди, куди натиснули, у межах усього екрана (кнопки, посилання й поля працюють як зазвичай). Один раз на сайті; не кнопка для дій.
+- `label` (назва для екранних читачів) і `hint` (підказка): у шведській версії передай переклад.
+- `className`: лише розташування в макеті.
+
+```tsx
+import { CatYarn } from "@/components/CatYarn";
+
+<CatYarn />
 ```
 
 ## Правила

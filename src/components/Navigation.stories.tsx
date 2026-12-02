@@ -9,7 +9,7 @@ const description = `
 | Параметр | За замовчуванням | Що робить |
 | --- | --- | --- |
 | \`activeHref\` | немає | \`href\` пункту поточної сторінки |
-| \`items\` | Home, Work, Contact me | пункти меню: \`label\` і \`href\` |
+| \`items\` | Work, About, Contact | пункти меню: \`label\` і \`href\` |
 | \`menuLabel\` | \`Menu\` | напис на кнопці меню; у шведській версії передай переклад |
 | \`ariaLabel\` | \`Main\` | назва навігації для екранних читачів |
 
@@ -76,14 +76,14 @@ const meta = {
   },
   argTypes: {
     activeHref: {
-      control: { type: "select", labels: { "/": "Home", "/work": "Work", "/contact": "Contact me" } },
-      options: ["/", "/work", "/contact"],
+      control: { type: "select", labels: { "/work": "Work", "/contact": "Contact" } },
+      options: ["/work", "/contact"],
     },
     items: { control: false },
     menuLabel: { control: false },
     ariaLabel: { control: false },
   },
-  args: { activeHref: "/" },
+  args: { activeHref: "/work" },
 } satisfies Meta<typeof Navigation>;
 
 export default meta;

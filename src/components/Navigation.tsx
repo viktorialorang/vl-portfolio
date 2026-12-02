@@ -20,15 +20,15 @@ export type NavigationProps = {
 };
 
 const defaultItems: NavigationItem[] = [
-  { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
-  { label: "Contact me", href: "/contact" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const toggleStyles =
-  "inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-3 text-control text-ink transition-colors hover:bg-accent-soft md:hidden";
+  "inline-flex cursor-pointer items-center rounded-control p-3 text-control text-ink transition-colors hover:bg-accent-soft md:hidden";
 
 // Класи max-md: діють лише на вузькому екрані: там список стає панеллю поверх контенту.
 const listStyles = {
@@ -51,7 +51,7 @@ function MenuIcon({ open }: { open: boolean }) {
       stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
-      className="size-4 shrink-0"
+      className="size-6 shrink-0"
     >
       <path d={open ? "M4 4l8 8M12 4l-8 8" : "M2 4h12M2 8h12M2 12h12"} />
     </svg>
@@ -107,11 +107,11 @@ export function Navigation({
         type="button"
         aria-expanded={open}
         aria-controls={listId}
+        aria-label={menuLabel}
         className={`${toggleStyles} ${focusRing}`}
         onClick={() => setOpen((value) => !value)}
       >
         <MenuIcon open={open} />
-        {menuLabel}
       </button>
       <ul id={listId} className={`${listStyles.base} ${open ? "" : listStyles.closed}`}>
         {items.map((item) => {

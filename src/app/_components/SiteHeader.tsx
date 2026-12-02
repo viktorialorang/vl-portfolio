@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Navigation } from "@/components/Navigation";
 
 /** Шапка сайту: імʼя, меню й перемикач мов. Складена з компонентів дизайн-системи. */
@@ -16,7 +15,7 @@ export function SiteHeader({ activeHref }: { activeHref: string }) {
         {/* ml-auto тримає меню праворуч і після переносу: інакше відкрита панель виходить за край. */}
         <div className="ml-auto flex items-center gap-4 md:gap-6">
           <Navigation activeHref={activeHref} />
-          <LanguageSwitch current="en" />
+          {/* Перемикач мов тимчасово прибрано. Щоб повернути: <LanguageSwitch current="en" /> з "@/components/LanguageSwitch". */}
         </div>
       </div>
     </header>
