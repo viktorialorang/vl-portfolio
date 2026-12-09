@@ -9,19 +9,24 @@ const description = `
 | Параметр | За замовчуванням | Що робить |
 | --- | --- | --- |
 | \`label\` | обовʼязковий | підпис, завжди над полем |
-| \`type\` | \`text\` | \`text\`, \`email\`, \`tel\` або \`url\` |
+| \`type\` | \`text\` | \`text\`, \`email\`, \`tel\` або \`url\`; не діє з \`multiline\` |
+| \`multiline\` | \`false\` | багаторядкове поле для повідомлення |
+| \`rows\` | \`6\` | висота багаторядкового поля в рядках |
+| \`id\` | згенерований | власний id поля для посилань зі зведення помилок; id помилки: \`<id>-error\` |
+| \`autoComplete\` | немає | підказка автозаповнення, наприклад \`email\` |
+| \`errorPrefix\` | \`Error:\` | візуально прихований префікс перед текстом помилки, його читають екранні читачі |
 | \`defaultValue\` | немає | початкове значення |
 | \`value\` | немає | значення керованого поля; передавай разом з \`onChange\` |
 | \`error\` | \`false\` | показати помилку |
 | \`errorText\` | немає | що не так і як виправити; без тексту помилка не показується |
 | \`disabled\` | \`false\` | поле недоступне |
-| інші атрибути поля | немає | \`name\`, \`required\`, \`autoComplete\`, \`placeholder\`, \`onChange\` тощо |
+| інші атрибути поля | немає | \`name\`, \`required\`, \`placeholder\`, \`onChange\` тощо |
 
 \`value\` з \`onChange\` передаються тільки з клієнтського компонента.
 
 ### Варіанти і стани
 
-Варіант один. Стани:
+Варіанти: один рядок (за замовчуванням) і багаторядкове поле (\`multiline\`). Стани однакові:
 
 - default: межа \`ink-muted\`.
 - hover: межа \`ink\`.
@@ -49,12 +54,12 @@ const description = `
 
 ### Коли використовувати
 
-- Для короткого значення в один рядок.
+- Для короткого значення в один рядок, а з \`multiline\` для повідомлення.
 - Підпис обовʼязковий: підказка всередині поля (\`placeholder\`) його не замінює.
 
 ### Коли не використовувати
 
-- Для довгого повідомлення, вибору зі списку, прапорців і паролів.
+- Для вибору зі списку, прапорців і паролів.
 - Не показуй помилку, поки людина ще не закінчила вводити. Після невдалого надсилання форма має перевести фокус на перше поле з помилкою.
 - Вимкнене поле не отримує фокус, а його значення не надсилається з формою.
 
@@ -65,6 +70,7 @@ import { FormField } from "@/components/FormField";
 
 <FormField label="Email" type="email" name="email" autoComplete="email" required />
 <FormField label="Email" type="email" name="email" error errorText="Enter an email like name@example.com." />
+<FormField label="Message" name="message" multiline rows={6} id="message" />
 \`\`\`
 `;
 
@@ -81,6 +87,9 @@ const meta = {
     error: { control: "boolean" },
     errorText: { control: "text" },
     disabled: { control: "boolean" },
+    multiline: { control: "boolean" },
+    rows: { control: "number" },
+    errorPrefix: { control: "text" },
     label: { control: "text" },
     type: { control: "select", options: ["text", "email", "tel", "url"] },
   },
@@ -91,6 +100,9 @@ const meta = {
     error: false,
     errorText: "Enter an email like name@example.com.",
     disabled: false,
+    multiline: false,
+    rows: 6,
+    errorPrefix: "Error:",
   },
   // key: без нього поле не оновиться, коли значення змінюють у Controls.
   render: (args) => <FormField key={args.defaultValue} {...args} />,
@@ -100,3 +112,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Message: Story = {
+  args: { label: "Message", multiline: true, errorText: "Write a message before sending." },
+};

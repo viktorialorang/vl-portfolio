@@ -1,7 +1,35 @@
-// Контакти, які показує сайт.
+// Тексти й правила форми контакту. Спільні для форми в браузері та для API-маршруту.
 
-/**
- * Адреса, на яку форма на /contact відкриває лист. Поки порожня, кнопка Send вимкнена.
- * Впиши сюди email, і форма запрацює.
- */
-export const contactEmail = "";
+export const messageMaxLength = 1000;
+
+export type ContactField = "name" | "email" | "message";
+export type ContactValues = Record<ContactField, string>;
+export type ContactErrors = Partial<Record<ContactField, string>>;
+
+export const contactErrorText = {
+  name: "Enter your name.",
+  emailEmpty: "Enter your email address.",
+  emailFormat: "Enter an email address in this format: name@example.com.",
+  messageEmpty: "Enter your message.",
+  messageTooLong: "Keep your message to 1,000 characters or fewer.",
+} as const;
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Перевіряє поля форми. Порожній результат означає, що все гаразд. */
+export function validateContact(values: ContactValues): ContactErrors {
+  const errors: ContactErrors = {};
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const message = values.message.trim();
+
+  if (!name) errors.name = contactErrorText.name;
+
+  if (!email) errors.email = contactErrorText.emailEmpty;
+  else if (!emailPattern.test(email)) errors.email = contactErrorText.emailFormat;
+
+  if (!message) errors.message = contactErrorText.messageEmpty;
+  else if (message.length > messageMaxLength) errors.message = contactErrorText.messageTooLong;
+
+  return errors;
+}

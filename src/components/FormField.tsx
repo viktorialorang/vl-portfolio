@@ -1,6 +1,12 @@
 import { useId, type ComponentPropsWithoutRef } from "react";
 
 export type FormFieldProps = Omit<ComponentPropsWithoutRef<"input">, "className" | "type" | "size"> & {
+  /** Багаторядкове поле (для повідомлення). Тоді `type` не діє. */
+  multiline?: boolean;
+  /** Висота багаторядкового поля в рядках. */
+  rows?: number;
+  /** Візуально прихований префікс перед текстом помилки, його читають екранні читачі. У шведській версії передай переклад. */
+  errorPrefix?: string;
   /** Підпис над полем. */
   label: string;
   /** Вид текстового поля: впливає на клавіатуру телефона й автозаповнення. */
@@ -42,13 +48,16 @@ function ErrorIcon() {
   );
 }
 
-/** Текстове поле з підписом і повідомленням про помилку. */
+/** Текстове поле (один рядок або багаторядкове) з підписом і повідомленням про помилку. */
 export function FormField({
   label,
   type = "text",
   error = false,
   errorText,
   disabled = false,
+  multiline = false,
+  rows = 6,
+  errorPrefix = "Error:",
   id,
   "aria-describedby": describedBy,
   ...inputProps
@@ -58,25 +67,35 @@ export function FormField({
   const errorId = `${inputId}-error`;
   // Вимкнене поле не можна виправити, тому помилку на ньому не показуємо.
   const invalid = error && Boolean(errorText) && !disabled;
+  const fieldProps = {
+    id: inputId,
+    disabled,
+    "aria-invalid": invalid || undefined,
+    "aria-describedby": [describedBy, invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined,
+    className: `${inputBase} ${multiline ? "resize-y disabled:resize-none " : ""}${invalid ? inputStates.invalid : inputStates.normal}`,
+  };
 
   return (
     <div className="flex w-full flex-col gap-2">
       <label htmlFor={inputId} className="text-body font-medium text-ink">
         {label}
       </label>
-      <input
-        {...inputProps}
-        id={inputId}
-        type={type}
-        disabled={disabled}
-        aria-invalid={invalid || undefined}
-        aria-describedby={[describedBy, invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined}
-        className={`${inputBase} ${invalid ? inputStates.invalid : inputStates.normal}`}
-      />
+      {multiline ? (
+        <textarea
+          {...(inputProps as ComponentPropsWithoutRef<"textarea">)}
+          {...fieldProps}
+          rows={rows}
+        />
+      ) : (
+        <input {...inputProps} {...fieldProps} type={type} />
+      )}
       {invalid && (
         <p id={errorId} className="flex items-start gap-2 text-caption text-danger">
           <ErrorIcon />
-          <span>{errorText}</span>
+          <span>
+            <span className="sr-only">{errorPrefix} </span>
+            {errorText}
+          </span>
         </p>
       )}
     </div>

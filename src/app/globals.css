@@ -92,7 +92,11 @@
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Ширина контенту сторінки (960 px) */
+  /* Токени розкладки: лише для розкладки сторінок, не для компонентів. */
+  /* Відстань між секціями сторінки (96 px): клас gap-section */
+  --spacing-section: 6rem;
+
+  /* Ширина контенту сторінки (960 px): клас max-w-content */
   --container-*: initial;
   --container-content: 60rem;
 
