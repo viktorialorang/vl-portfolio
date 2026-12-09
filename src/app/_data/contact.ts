@@ -9,12 +9,25 @@ export type ContactErrors = Partial<Record<ContactField, string>>;
 export const contactErrorText = {
   name: "Enter your name.",
   emailEmpty: "Enter your email address.",
-  emailFormat: "Enter an email address in this format: name@example.com.",
+  emailFormat: "Enter your email address in this format: name@example.com.",
   messageEmpty: "Enter your message.",
   messageTooLong: "Keep your message to 1,000 characters or fewer.",
 } as const;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Стан форми між викликами Server Action: що ввели, що не так і чим закінчилось. */
+export type ContactState = {
+  status: "idle" | "success" | "failed";
+  values: ContactValues;
+  errors: ContactErrors;
+};
+
+export const initialContactState: ContactState = {
+  status: "idle",
+  values: { name: "", email: "", message: "" },
+  errors: {},
+};
 
 /** Перевіряє поля форми. Порожній результат означає, що все гаразд. */
 export function validateContact(values: ContactValues): ContactErrors {
