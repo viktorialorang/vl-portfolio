@@ -8,15 +8,15 @@
 @theme static {
   /* Кольори */
   --color-*: initial;
-  --color-canvas: #fbf9ff;
+  --color-canvas: #f0f1f3;
   --color-surface: #ffffff;
-  --color-line: #e6e0f5;
-  --color-accent: #5b3fd1;
-  --color-accent-hover: #4a31b8;
-  --color-accent-soft: #ede8fb;
-  --color-highlight: #e5533d; /* тільки великий текст: контраст на canvas 3,57:1 */
-  --color-ink: #1e1433;
-  --color-ink-muted: #52476b;
+  --color-line: #d9dce1;
+  --color-accent: #1c1e22;
+  --color-accent-hover: #000000;
+  --color-accent-soft: #e2e4e8;
+  --color-highlight: #e5533d; /* тільки великий текст: контраст на canvas 3,3:1 */
+  --color-ink: #1a1c1f;
+  --color-ink-muted: #565a62;
   --color-danger: #b3144d;
 
   /* Розміри тексту: розмір, висота рядка, жирність, трекінг */
@@ -59,15 +59,15 @@
   --text-display-sm--font-weight: 600;
   --text-display-sm--letter-spacing: -0.02em;
 
-  --text-accent-word-sm: 2.625rem;
+  --text-accent-word-sm: 3.5rem;
   --text-accent-word-sm--line-height: 1.1;
   --text-accent-word-sm--font-weight: 400;
-  --text-accent-word-sm--letter-spacing: -0.02em;
+  --text-accent-word-sm--letter-spacing: 0;
 
-  --text-accent-word: 4rem;
+  --text-accent-word: 5.5rem;
   --text-accent-word--line-height: 1.05;
   --text-accent-word--font-weight: 400;
-  --text-accent-word--letter-spacing: -0.02em;
+  --text-accent-word--letter-spacing: 0;
 
   /* Відступи: 4, 8, 12, 16, 24, 32, 48, 64 px (0 лишається, щоб прибирати відступ) */
   --spacing-*: initial;
@@ -81,11 +81,12 @@
   --spacing-12: 3rem;
   --spacing-16: 4rem;
 
-  /* Жирності: font-normal, font-medium, font-semibold */
+  /* Жирності: font-normal, font-medium, font-semibold, font-bold (bold тільки для привітання на головному екрані) */
   --font-weight-*: initial;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   /* Плавні переходи: тривалість і крива для класів transition-* */
   --default-transition-duration: 150ms;
@@ -109,15 +110,193 @@
   --aspect-cover-compact: 11 / 6;
 }
 
-/* Шрифти: змінні --font-geist і --font-instrument-serif задає src/app/fonts.ts */
+/* Шрифти: змінні --font-geist і --font-script задає src/app/fonts.ts */
 @theme static inline {
   --font-*: initial;
   --font-sans: var(--font-geist), sans-serif;
-  --font-accent: var(--font-instrument-serif), serif;
+  --font-accent: var(--font-script), cursive;
 }
 
 @layer base {
   body {
     @apply bg-canvas font-sans text-body text-ink;
+  }
+}
+
+/*
+  Анімація WireToUi: каркас перетворюється на інтерфейс, курсор натискає кнопку, зʼявляється підтвердження.
+  Один цикл 8 секунд. За вимкненого руху показується готовий екран без анімації.
+*/
+.wire-to-ui-wire,
+.wire-to-ui-ui,
+.wire-to-ui-cursor,
+.wire-to-ui-toast,
+.wire-to-ui-button {
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.wire-to-ui-wire {
+  animation-name: wire-to-ui-wire;
+}
+
+.wire-to-ui-ui {
+  animation-name: wire-to-ui-ui;
+}
+
+.wire-to-ui-button {
+  animation-name: wire-to-ui-press;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wire-to-ui-toast {
+  animation-name: wire-to-ui-toast;
+}
+
+.wire-to-ui-cursor {
+  animation-name: wire-to-ui-cursor;
+}
+
+@keyframes wire-to-ui-wire {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  38%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wire-to-ui-ui {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  38%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wire-to-ui-press {
+  0%,
+  62%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  66% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes wire-to-ui-toast {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  76%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wire-to-ui-cursor {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate(268px, 408px);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(268px, 408px);
+  }
+  60%,
+  72% {
+    opacity: 1;
+    transform: translate(200px, 332px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(200px, 332px);
+  }
+}
+
+/*
+  Зірочка в лого, «поява нової ідеї»: з'являється, збільшується, ніжно мерехтить і плавно повертається.
+  Чотири промені, тож поворот на 90° у кінці цикла збігається з початком і цикл не смикається.
+*/
+.site-logo-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-highlight) 55%, transparent));
+  animation: site-logo-sparkle 4s ease-in-out infinite;
+}
+
+@keyframes site-logo-sparkle {
+  0% {
+    opacity: 0.3;
+    transform: rotate(0deg) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: rotate(40deg) scale(1.25);
+  }
+  40% {
+    opacity: 0.7;
+    transform: rotate(55deg) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(70deg) scale(1.15);
+  }
+  75% {
+    opacity: 0.75;
+    transform: rotate(90deg) scale(0.9);
+  }
+  100% {
+    opacity: 0.3;
+    transform: rotate(90deg) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo-sparkle {
+    animation: none;
+  }
+
+  .wire-to-ui-wire,
+  .wire-to-ui-ui,
+  .wire-to-ui-cursor,
+  .wire-to-ui-toast,
+  .wire-to-ui-button {
+    animation: none;
+  }
+
+  .wire-to-ui-wire,
+  .wire-to-ui-cursor,
+  .wire-to-ui-toast {
+    opacity: 0;
+  }
+
+  .wire-to-ui-ui {
+    opacity: 1;
   }
 }

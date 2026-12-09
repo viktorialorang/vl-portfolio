@@ -34,12 +34,12 @@ const description = `
 
 | Пара | Контраст |
 | --- | --- |
-| підпис \`ink\` на \`canvas\` | 16,70:1 |
-| значення \`ink\` на \`surface\` | 17,46:1 |
-| межа \`ink-muted\` на \`canvas\` / \`surface\` | 8,13:1 / 8,49:1 |
-| контур фокуса \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
-| помилка \`danger\` на \`canvas\` / \`surface\` | 6,43:1 / 6,72:1 |
-| вимкнене: \`ink-muted\` на \`accent-soft\` | 7,09:1 |
+| підпис \`ink\` на \`canvas\` | 15,11:1 |
+| значення \`ink\` на \`surface\` | 17,08:1 |
+| межа \`ink-muted\` на \`canvas\` / \`surface\` | 6,12:1 / 6,92:1 |
+| контур фокуса \`accent\` на \`canvas\` / \`surface\` | 14,77:1 / 16,69:1 |
+| помилка \`danger\` на \`canvas\` / \`surface\` | 5,95:1 / 6,72:1 |
+| вимкнене: \`ink-muted\` на \`accent-soft\` | 5,44:1 |
 
 Цифри пораховані для фонів \`canvas\` і \`surface\`.
 

@@ -26,12 +26,12 @@ const textStyles = [
   { name: "text-body", note: "основний текст і описи", className: "text-body", sample: "Trip planning for groups: book, vote on stays and discuss in one app." },
   { name: "text-control", note: "кнопки й посилання", className: "text-control", sample: "View my work →" },
   { name: "text-lead", note: "підзаголовок", className: "text-lead", sample: "Eight years in visual communication, now designing digital products." },
-  { name: "text-heading", note: "назви в картках і лого", className: "text-heading", sample: "Plan & Travel" },
+  { name: "text-heading", note: "назви в картках", className: "text-heading", sample: "Plan & Travel" },
   { name: "text-section", note: "заголовки секцій", className: "text-section text-highlight", sample: "Selected UX/UI work" },
   { name: "text-display-sm", note: "головний заголовок на телефоні", className: "text-display-sm", sample: "I start with the user’s problem" },
-  { name: "text-accent-word-sm", note: "слово-акцент на телефоні", className: "font-accent text-accent-word-sm italic text-highlight", sample: "explains" },
+  { name: "text-accent-word-sm", note: "слово-акцент на телефоні", className: "font-accent text-accent-word-sm text-highlight", sample: "explain" },
   { name: "text-display", note: "головний заголовок від точки md", className: "text-display", sample: "I start with the user’s problem" },
-  { name: "text-accent-word", note: "тільки слово-акцент", className: "font-accent text-accent-word italic text-highlight", sample: "explains" },
+  { name: "text-accent-word", note: "тільки слово-акцент", className: "font-accent text-accent-word text-highlight", sample: "explain" },
 ];
 
 export function TextStyleSamples() {
@@ -46,17 +46,18 @@ export function TextStyleSamples() {
   );
 }
 
-const weights = [
+const weights: { name: string; className: string; note?: string }[] = [
   { name: "font-normal", className: "text-lead font-normal" },
   { name: "font-medium", className: "text-lead font-medium" },
   { name: "font-semibold", className: "text-lead font-semibold" },
+  { name: "font-bold", className: "text-lead font-bold", note: "тільки привітання «Hi, I’m Viktoria.» на головному екрані" },
 ];
 
 export function WeightSamples() {
   return (
     <Panel>
       {weights.map((weight) => (
-        <Sample key={weight.name} name={weight.name} note="жирність">
+        <Sample key={weight.name} name={weight.name} note={weight.note ?? "жирність"}>
           <p className={weight.className}>I start with the user’s problem</p>
         </Sample>
       ))}

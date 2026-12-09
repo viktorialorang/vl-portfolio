@@ -34,11 +34,11 @@ const description = `
 
 | Пара | Контраст |
 | --- | --- |
-| \`ink\` на \`canvas\` / \`surface\` | 16,70:1 / 17,46:1 |
-| активний \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
-| hover: \`accent\` на \`accent-soft\` | 5,70:1 |
-| контур фокуса \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
-| напис кнопки меню \`ink\` на \`canvas\` | 16,70:1 |
+| \`ink\` на \`canvas\` / \`surface\` | 15,11:1 / 17,08:1 |
+| активний \`accent\` на \`canvas\` / \`surface\` | 14,77:1 / 16,69:1 |
+| hover: \`accent\` на \`accent-soft\` | 13,11:1 |
+| контур фокуса \`accent\` на \`canvas\` / \`surface\` | 14,77:1 / 16,69:1 |
+| напис кнопки меню \`ink\` на \`canvas\` | 15,11:1 |
 
 ### Токени
 

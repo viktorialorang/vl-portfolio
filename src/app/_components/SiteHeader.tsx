@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
+import { SiteLogo } from "./SiteLogo";
 
 /** Шапка сайту: імʼя, меню й перемикач мов. Складена з компонентів дизайн-системи. */
 export function SiteHeader({ activeHref }: { activeHref: string }) {
@@ -8,9 +9,9 @@ export function SiteHeader({ activeHref }: { activeHref: string }) {
       <div className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="rounded-control text-heading text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Viktoria Lorang
+          <SiteLogo />
         </Link>
         {/* ml-auto тримає меню праворуч і після переносу: інакше відкрита панель виходить за край. */}
         <div className="ml-auto flex items-center gap-4 md:gap-6">

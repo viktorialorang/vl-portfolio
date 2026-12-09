@@ -36,9 +36,9 @@
 **Шрифти** (`src/app/fonts.ts`):
 
 - `font-sans` (Geist): увесь інтерфейс.
-- `font-accent` (Instrument Serif Italic): тільки слово «explain» у головному заголовку (у шведській версії його відповідник), разом із `italic`, `text-accent-word-sm md:text-accent-word` і `text-highlight`. Кирилиці не має.
+- `font-accent` (Mrs Saint Delafield, рукописний, схожий на підпис у лого): тільки слово «explain» у головному заголовку (у шведській версії його відповідник), разом із `text-accent-word-sm md:text-accent-word` і `text-highlight`, без `italic`. Кирилиці не має.
 
-**Жирності:** тільки `font-normal`, `font-medium`, `font-semibold`. Інші вимкнені.
+**Жирності:** `font-normal`, `font-medium`, `font-semibold`; `font-bold` лише для привітання «Hi, I'm Viktoria.» на головному екрані. Інші вимкнені.
 
 **Переходи:** `transition-colors` та `transition-transform` беруть тривалість і криву з `--default-transition-duration` та `--default-transition-timing-function`.
 
@@ -48,7 +48,7 @@
 - `text-body`: основний текст і описи; меню, надзаголовок і перемикач мов із `font-medium` (активна мова `font-semibold`).
 - `text-control`: кнопки й посилання зі стрілкою.
 - `text-lead`: підзаголовок.
-- `text-heading`: назви в картках і лого.
+- `text-heading`: назви в картках. Лого в шапці це картинка-підпис (`src/assets/logo-signature.png`) із сердечком, що б'ється (`SiteLogo`).
 - `text-section`: заголовки секцій.
 - `text-display`: головний заголовок від точки `md`. На телефоні замість нього `text-display-sm`, тобто разом `text-display-sm md:text-display`.
 - `text-accent-word`: слово-акцент від точки `md`. На телефоні `text-accent-word-sm`.
@@ -181,6 +181,20 @@ import { TextLink } from "@/components/TextLink";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 <LanguageSwitch current="en" />
+```
+
+### WireToUi
+
+`src/components/WireToUi.tsx`, у Storybook `Components/WireToUi`.
+
+- Анімація головного екрана: каркас екрана стає готовим інтерфейсом, курсор натискає кнопку, зʼявляється підтвердження. Один раз на сайті, замінює ілюстрацію; декоративна, не кнопка.
+- `className`: лише розташування й розмір у макеті.
+- Рух задають класи `wire-to-ui-*` у `globals.css`; за вимкненого руху показується готовий екран.
+
+```tsx
+import { WireToUi } from "@/components/WireToUi";
+
+<WireToUi className="h-auto w-full" />
 ```
 
 ### CatYarn

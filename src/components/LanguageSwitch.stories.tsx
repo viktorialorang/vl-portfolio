@@ -22,8 +22,8 @@ const description = `
 
 | Пара | Контраст |
 | --- | --- |
-| \`surface\` на \`accent\` | 6,83:1 |
-| \`ink-muted\` на \`accent-soft\` | 7,09:1 |
+| \`surface\` на \`accent\` | 16,69:1 |
+| \`ink-muted\` на \`accent-soft\` | 5,44:1 |
 
 ### Токени
 

@@ -32,12 +32,12 @@ const description = `
 
 | Пара | Контраст |
 | --- | --- |
-| \`surface\` на \`accent\` (напис \`primary\`) | 6,83:1 |
-| \`surface\` на \`accent-hover\` (\`primary\`, hover) | 8,67:1 |
-| \`accent\` на \`canvas\` / \`surface\` (напис \`secondary\`) | 6,53:1 / 6,83:1 |
-| \`accent\` на \`accent-soft\` (\`secondary\`, hover) | 5,70:1 |
-| межа \`ink-muted\` на \`canvas\` / \`surface\` | 8,13:1 / 8,49:1 |
-| контур фокусу \`accent\` на \`canvas\` / \`surface\` | 6,53:1 / 6,83:1 |
+| \`surface\` на \`accent\` (напис \`primary\`) | 16,69:1 |
+| \`surface\` на \`accent-hover\` (\`primary\`, hover) | 21,00:1 |
+| \`accent\` на \`canvas\` / \`surface\` (напис \`secondary\`) | 14,77:1 / 16,69:1 |
+| \`accent\` на \`accent-soft\` (\`secondary\`, hover) | 13,11:1 |
+| межа \`ink-muted\` на \`canvas\` / \`surface\` | 6,12:1 / 6,92:1 |
+| контур фокусу \`accent\` на \`canvas\` / \`surface\` | 14,77:1 / 16,69:1 |
 
 Цифри пораховані для фонів \`canvas\` і \`surface\`. На інших фонах контраст перевіряй окремо.
 
