@@ -16,10 +16,10 @@ export function Header({ activeHref }: { activeHref: string }) {
   return (
     <header className="border-b border-line px-6 py-2 md:px-12 md:py-4 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-wrap items-start justify-between gap-4 md:items-center">
-        {/* `#top` прокручує на початок і тоді, коли головна вже відкрита (Link у цьому разі нічого не робить). */}
+        {/* Звичайне посилання, а не Link: головна відкривається наново, зверху і з порожньою формою. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
-          href="/#top"
+          href="/"
           className="rounded-control text-heading max-md:flex max-md:h-12 max-md:items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="inline-flex items-start gap-1">
