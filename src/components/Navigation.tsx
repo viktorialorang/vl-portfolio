@@ -148,16 +148,18 @@ export function Navigation({
               </li>
             );
           }
+          // Якорі — звичайним посиланням: Link не прокручує вдруге, коли адреса вже має цей якір.
+          const Tag = item.href.includes("#") ? "a" : Link;
           return (
             <li key={item.href}>
-              <Link
+              <Tag
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`${linkStyles.base} ${active ? linkStyles.active : linkStyles.idle} ${focusRing}`}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </Link>
+              </Tag>
             </li>
           );
         })}
