@@ -6,23 +6,30 @@ import { FormField } from "@/components/FormField";
 import { submitContact } from "../_actions/contact";
 import { initialContactState, messageMaxLength, type ContactField } from "../_data/contact";
 
-const fieldOrder: ContactField[] = ["name", "email", "message"];
-const labels: Record<ContactField, string> = { name: "Name", email: "Email", message: "Message" };
+const fieldOrder: ContactField[] = ["name", "email", "company", "message"];
+const labels: Record<ContactField, string> = {
+  name: "Your name",
+  email: "Email",
+  company: "Company",
+  message: "Tell me about the role",
+};
 
 /**
- * Форма контакту на Server Action. Помилки з'являються після натискання Send message:
+ * Форма контакту на Server Action. Помилки з'являються після натискання Send request:
  * зведення над формою (фокус переходить на нього) і текст біля поля. Введене не зникає.
- * Листа поки не надсилає: дія лише перевіряє поля.
+ * Лист надсилає дія на сервері; якщо не вийшло, показуємо повідомлення про збій.
  */
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialContactState);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const failedRef = useRef<HTMLParagraphElement>(null);
 
   const errorFields = fieldOrder.filter((field) => state.errors[field]);
 
-  // Новий стан приходить після кожного надсилання: якщо є помилки, фокус іде на зведення.
+  // Новий стан приходить після кожного надсилання: фокус іде на зведення помилок або на повідомлення про збій.
   useEffect(() => {
     if (errorFields.length > 0) summaryRef.current?.focus();
+    if (state.status === "failed") failedRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
@@ -40,7 +47,7 @@ export function ContactForm() {
     <div className="flex w-full flex-col gap-4">
       <div role="status">
         {state.status === "success" && (
-          <p className="text-body text-ink">Thanks for getting in touch. I’ve received your message and will reply by email.</p>
+          <p className="text-body text-ink">Thank you! Your message has been sent.</p>
         )}
       </div>
 
@@ -51,6 +58,17 @@ export function ContactForm() {
           noValidate
           className="flex w-full flex-col items-start gap-4"
         >
+          {state.status === "failed" && (
+            <p
+              ref={failedRef}
+              role="alert"
+              tabIndex={-1}
+              className="w-full rounded-control border border-danger bg-surface p-4 text-body text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Something went wrong. Please try again or email me.
+            </p>
+          )}
+
           {errorFields.length > 0 && (
             <div
               ref={summaryRef}
@@ -90,6 +108,13 @@ export function ContactForm() {
             errorText={state.errors.email}
           />
           <FormField
+            label={labels.company}
+            id="contact-company"
+            name="company"
+            autoComplete="organization"
+            defaultValue={state.values.company}
+          />
+          <FormField
             multiline
             rows={4}
             label={labels.message}
@@ -114,14 +139,10 @@ export function ContactForm() {
 
           <div className="flex w-full flex-col items-start gap-2">
             <Button type="submit" fullWidthMobile disabled={pending}>
-              {pending ? "Sending…" : "Send message"}
+              {pending ? "Sending…" : "Send request"}
             </Button>
             <p className="text-caption text-ink-muted">I’ll reply to the email address you enter.</p>
           </div>
-
-          {state.status === "failed" && (
-            <p className="text-body text-danger">Your message wasn’t sent. Your text is still here. Try again.</p>
-          )}
         </form>
       )}
     </div>

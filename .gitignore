@@ -45,3 +45,6 @@ storybook-static
 
 # built Storybook
 /public/storybook
+
+# Особисті файли, які не публікуємо (CV з адресою й телефоном)
+/private/

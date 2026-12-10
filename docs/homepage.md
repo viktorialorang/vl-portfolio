@@ -1,139 +1,228 @@
-# Homepage — Viktoria Lorang
+# Головна сторінка — Viktoria Lorang (ДЗ4)
 
-**Path in the project:** `docs/homepage.md`  
-**Scope:** the homepage of Viktoria’s portfolio for GoIT ДЗ4. Keep the existing ДЗ3 repository, `main`, deployment URL and design system. The separate portfolio plan covers other pages and the full case studies.  
-**Updated:** 10 December 2026. It describes the current design and the decisions made so far. Items marked **To do** are not built yet.
+**Оновлено:** 10 грудня 2026, за рішеннями заняття 7; тексти меню, Hero, About me і Contact оновлено пізніше того ж дня.  
+**Обсяг:** головна сторінка для GoIT ДЗ4. Репозиторій ДЗ3, `main`, адреса деплою й дизайн-система лишаються. Інші сторінки й повні кейси описує [план сайту](<../План сайту-портфоліо (чернетка).md>).  
+**Аудиторія:** рекрутери й дизайн-команди, які шукають UX/UI-дизайнера в районі Карлстада. Основна мова англійська. Порожні маршрути, мертві посилання й неперекладені заглушки не публікуються.
 
-**Audience:** recruiters and design teams hiring a UX/UI designer in the Karlstad area. English is the default language. Do not publish empty routes or untranslated placeholders.
+Тексти сайту наведено англійською й дослівно. Якщо старий план, `CLAUDE.md` або Figma суперечать цьому документу, діє документ.
 
-## 1. Page order and links
+## 1. Секції
 
-| Order | Section | HTML ID | Purpose | Status |
+| № | Назва | id | Компоненти системи | Чого бракує |
 |---|---|---|---|---|
-| 1 | Header | none (`#top` scrolls to the page start) | Name and navigation | Done |
-| 2 | Hero | `hero` | Role, location, routes to work and CV | Done |
-| 3 | UX/UI work | `work` | Three examples of UX/UI work | Heading only |
-| 4 | Graphic design | `graphic-design` | Supporting examples of visual design | Heading only |
-| 5 | About me | `about` | Design background, IKEA experience and approach to UX/UI | Done |
-| 6 | Get in touch | `contact` | Contact form | Form done, email sending to do |
-| 7 | Footer | none | Profile link and back to top | Done, Behance to do |
+| 1 | Header | не потрібен | `Navigation`, `LanguageSwitch` | місця для мов у мобільному меню |
+| 2 | Hero | `hero` | `Button` (`primary`, `text`) | повної ширини лише тоді, коли кнопки не стають у ряд |
+| 3 | UX/UI work | `work` | `WorkCard` | неклікабельного стану, пропорції 16:10 |
+| 4 | Graphic design | `graphic-design` | готового немає | прев’ю роботи без посилання, пропорції 4:3 |
+| 5 | About me | `about` | `Button` | нічого |
+| 6 | Contact | `contact` | `FormField`, `Button` | зведення помилок і повідомлень про результат як компонентів |
+| 7 | Footer | не потрібен | готового немає | стилю посилань підвалу |
 
-Use a single H1 in Hero and H2s for the content sections. ‘About me’ and ‘Contact’ are small visible labels above their H2s. Do not ship any link that leads to a 404.
+Один H1 (у Hero), H2 для змістових секцій. «About me» та «Contact» — малі видимі мітки над своїми H2.
 
-## 2. Content and responsive layout
+## 2. Спільні правила розкладки
 
-Use the existing Storybook tokens and components. Token values live only in `@theme` in `src/app/globals.css`. Match the same content width and left edge across sections: `max-w-content` (1152 px) and `gap-section` (96 px). Side padding is 24 / 48 / 64 px at 375 / 768 / 1024+. No ad hoc hex values or bracketed utility values.
+Значення токенів задані тільки в `@theme` у `src/app/globals.css`.
 
-| Section | 375 px | 768 px | 1024 px | 1440 px |
+| Ширина | 375 | 768 | 1024 | 1440 |
 |---|---|---|---|---|
-| Header | Name and menu icon. | Name left, inline nav and EN / SV right. | Same. | Same, aligned to max content width. |
-| Hero | Left-aligned stack: greeting, H1, role/location, actions. Actions wrap if needed. | H1 on two lines, larger sizes. | Larger headline. | Largest headline. |
-| UX/UI work (**To do**) | One card per row. | Two cards per row. | Three cards per row. | Three cards per row within the content width. |
-| Graphic design (**To do**) | One item per row. | Two items per row. | Two items per row, larger images. | Two items per row. |
-| About me | Stacked: label and heading, flourish, portrait, biography. | Same, one column. | Three columns: heading and flourish, portrait, biography. | Same. |
-| Get in touch | Intro above the form; fields and button full width. | Intro above the form, both three quarters of the width; button fits its text. | Two columns: intro left, form right. | Same with more space between them. |
-| Footer | Name and role, LinkedIn below; copyright and Back to top under the divider. | Name left, LinkedIn right; the same bottom row. | Same. | Same, within the content width. |
+| Бічні поля | 24 px | 48 px | 64 px | 64 px |
 
-At each width check horizontal overflow, overlap, legibility, keyboard focus and actual `innerWidth`. Use `next/image` with meaningful alt text for content images and empty alt for decorative ones. Do not add a Hero animation for this submission.
+- Ширина контенту до 1152 px (`max-w-content`), між секціями 96 px (`gap-section`).
+- На 600 px діють мобільні правила, на 900 px — планшетні. На 320 px немає горизонтального скролу.
+- Крок `xl` починається з 1280 px.
 
-### Header
+**Сітки в секціях із роботами:**
 
-- Brand: **Viktoria Lorang** as text (as in Figma, no signature logo) → `/`.
-- **Work** → `/#work`; **About** → `/#about`; **Contact** → `/#contact`.
-- Below `md` the navigation collapses behind an **icon button** (three lines; a cross when open). Its accessible name is **Menu**. The menu closes on selection, outside click or Escape.
-- **EN / SV** is shown from `md` up. SV is not clickable until the Swedish version exists.
+| Проміжок | 375 | 768 | 1024 | 1440 | Токени |
+|---|---|---|---|---|---|
+| Між картками й роботами, у рядах і колонках | 16 px | 24 px | 24 px | 32 px | `gap-4 md:gap-6 xl:gap-8` |
+| Заголовок → вступ | 12 px | 12 px | 12 px | 12 px | `gap-3` |
+| Вступ → сітка (без вступу: заголовок → сітка) | 24 px | 24 px | 32 px | 32 px | `gap-6 lg:gap-8` |
 
-### Hero — `hero`
+**Відступи, що є в коді зараз:**
 
-- Greeting: **Hi, I’m Viktoria.**
-- H1: **I design websites and apps that make the next step clear.** Keep **next step** together and in `highlight`.
-- Supporting text: **UX/UI designer based in Karlstad, Sweden.**
-- Primary action: **View my work →** → `#work`.
-- Secondary action: **Download CV ↗** (`Button`, variant `text`) → `/CV_Viktoria_Lorang_EN.pdf`.
-
-### UX/UI work — `work` (**To do**)
-
-Current H2: **UX/UI work**
-
-| Card | Label | Portfolio copy |
-|---|---|---|
-| Plan & Travel | UX/UI · Mobile app · Team project | I designed the group voting flow so friends can compare options, vote and add their choice to a shared trip. |
-| A Kids Place | UX/UI · Website · Concept redesign | I redesigned a childcare website so parents can find programme details and get to the tour booking in two steps. |
-| FitGroup Booking | UX/UI · Website · Team project | I designed the flow for finding group classes, booking a spot and paying online. |
-
-These are course projects, not shipped products or proven user outcomes. If a case page is not ready, show the card without a link. Keep this order.
-
-### Graphic design — `graphic-design` (**To do**)
-
-H2: **Graphic design**  
-Intro: **Selected work in packaging, branding and advertising.**
-
-Show the prepared assets in this order: **Packaging labels**, **Cava branding**, **Vehicle and dealership graphics**, **Outdoor advertising**. Show only assets ready to use. Do not link to unpublished case pages.
-
-### About me — `about`
-
-Small label: **About me**  
-H2: **I start with what people need, then design what they see.**  
-`highlight` on **see** only. Portrait `src/assets/portrait.png`, alt **Viktoria Lorang**. The lilac flourish is decorative.
-
-I’ve worked in graphic design for over eight years, from packaging and brand identities to vehicle graphics. That’s where I developed my eye for layout, typography and colour.
-
-Designing kitchens at IKEA taught me how to turn what a customer wants into a layout that fits their space, their budget and the way they live.
-
-I bring both experiences to UX/UI. During my UX/UI course, I designed websites and apps in Figma, from competitor research and user flows to wireframes and interactive prototypes. Before I decide how a screen should look, I want to know what someone came there to do.
-
-### Get in touch — `contact`
-
-Small label: **Contact**  
-H2: **Get in touch** (`highlight` on **touch** only)  
-Intro: **Hiring for a UX/UI role or have a design project in mind? I’d love to hear from you.**
-
-| Field or state | English UI text |
+| Місце | Токени |
 |---|---|
-| Name label | Name |
-| Email label | Email |
-| Message label | Message |
-| Message hint | Up to 1,000 characters. |
-| Submit button | Send message |
+| Header | `py-2`, від 768 `py-4`; ряд `gap-4`, права група від 768 `gap-6` |
+| Hero | зверху `pt-12`, від 768 `pt-16`, від 1280 `pt-section`; блоки `gap-6`, від 768 `gap-8`; текст `gap-4`; кнопки `gap-4`, від 768 `gap-6` |
+| UX/UI work, Graphic design | поки лише заголовок; внутрішні проміжки в таблиці сіток |
+| About me | верхня лінія й `pt-8`, від 1280 `pt-12`; блоки `gap-8`; колонки від 1024 `gap-12`; колонка заголовка `gap-4`, від 1024 `gap-6`; біографія `gap-4`, від 1024 `gap-6`; кнопки `gap-4` |
+| Contact | верхня лінія й `pt-8`; блоки `gap-8`; колонки від 1024 `gap-12`, від 1280 `gap-16`; вступ `gap-3`; форма `gap-4`; кнопка й примітка `gap-2` |
+| `WorkCard` | `p-4`, `gap-2`, `rounded-card` |
+| Footer | `mt-section`, `pt-8`, `pb-4`; блоки `gap-4`; ім’я й профіль `gap-2` нижче 768; посилання `gap-6` |
+
+## 3. Опис секцій
+
+### 1. Header
+
+**Зміст:** Viktoria Lorang → `/` з анімованою зірочкою після імені; меню **Home** → `/`, **Work** → `/#work`, **Contact me** → `/#contact`; перемикач **EN / SV**. Шапка не липка. На телефоні EN / SV стоїть у меню, від 768 px — у шапці справа. SV не натискається, доки немає шведської версії.
+
+- **375:** ім’я та кнопка **Menu**. Меню відкривається під шапкою й зсуває Hero; закривається кнопкою, вибором пункту, кліком поза ним та Escape.
+- **768:** ім’я зліва, меню справа в рядок.
+- **1024:** як на 768.
+- **1440:** як на 768, у межах ширини контенту.
+
+### 2. Hero — `hero`
+
+**Зміст:**
+- **Hi, I’m Viktoria.**
+- H1: **I design websites and apps with a clear next step.** «clear» кольором `highlight`; «next step» не розривається.
+- **UX/UI designer based in Karlstad, Sweden.**
+- **View my work →** → `#work` (основна); **Get in touch** → `#contact` (`Button`, `text`).
+
+`WireToUi` і `CatYarn` не входять у цей етап.
+
+- **375:** `text-display-sm`; якщо кнопки не стають у ряд, вони одна під одною, основна на всю ширину.
+- **768:** `text-display-md`; перенесення H1 після «apps».
+- **1024:** `text-display`; перенесення те саме; на 1024 × 768 видно початок секції робіт.
+- **1440:** `text-display-lg`; перенесення те саме; на 1440 × 900 видно початок секції робіт.
+
+### 3. UX/UI work — `work`
+
+**Зміст:** H2 **UX/UI work**. Картка: обкладинка 16:10 → мітка → назва → опис → **Case study coming soon**.
+
+Зараз жоден кейс не опублікований: картки не клікабельні, без стрілки, hover і фокуса. На `/work` та заглушки посилань немає. Обкладинки готуються під 16:10 без обрізання важливих частин інтерфейсу.
+
+Порядок і чернетки описів (факти з плану сайту; без тестування з користувачами):
+
+| Назва | Мітка | Опис |
+|---|---|---|
+| Plan & Travel | UX/UI · Mobile app · Team project | Trip planning meant searching many sites and long chats. I designed booking and group voting, so friends can choose dates and stays together and see the result. |
+| A Kids Place | UX/UI · Website · Concept redesign | An audit found six problems on a childcare website. In my solo redesign, programmes are grouped by age, prices are written as text and booking a tour takes two steps. |
+| FitGroup Booking | UX/UI · Website · Team project | Finding and booking group classes was hard. I designed filtered search, popular classes, booking, payment and reviews, adapted for tablet and mobile. |
+
+- **375:** 1 колонка; між картками 16 px; заголовок → сітка 24 px.
+- **768:** 2 колонки, третя картка зліва; між картками 24 px; заголовок → сітка 24 px.
+- **1024:** 3 колонки; між картками 24 px; заголовок → сітка 32 px.
+- **1440:** 3 колонки; між картками 32 px; заголовок → сітка 32 px.
+
+### 4. Graphic design — `graphic-design`
+
+**Зміст:** H2 **Graphic design**; вступ **Selected work in packaging, branding and advertising.**; роботи: **Packaging labels**, **Vehicle and dealership graphics**, **Outdoor advertising**. **Cava branding** стане другим, коли буде готове зображення.
+
+Підписи під прев’ю. Прев’ю 4:3 (окремий токен), зображення вписане без обрізання. Без окремих кейсів, посилань і збільшення по кліку на цьому етапі.
+
+- **375:** 1 колонка; між роботами 16 px; заголовок → вступ 12 px; вступ → сітка 24 px.
+- **768:** 2 колонки, непарна робота зліва; між роботами 24 px; 12 px; 24 px.
+- **1024:** 2 колонки; між роботами 24 px; 12 px; 32 px.
+- **1440:** 2 колонки; між роботами 32 px; 12 px; 32 px.
+
+### 5. About me — `about`
+
+**Зміст:** мітка **About me**; H2 **I start with what people need, then design what they see.** («see» кольором `highlight`); декоративний завиток; портрет `src/assets/portrait.png`, alt **Viktoria Lorang**.
+
+I design websites and apps, and redesign existing ones. Before deciding how a screen should look, I want to know what someone came there to do. I study the audience and competitors, then move through user flows and wireframes to interactive prototypes in Figma.
+
+Behind that are over eight years in graphic design, from packaging and brand identities to vehicle graphics. At PentoPak I also led the design department. At NIKO I made marketing materials for digital and print, and at IKEA graphic materials in line with the brand.
+
+Designing kitchens at IKEA taught me to turn a customer’s wishes into a layout that suits their space and budget.
+
+I use AI to draft and refine website copy, and I make the final decisions myself.
+
+Кнопки:
+- **Contact me** (`Button`, `primary`) → `#contact`.
+- **Download CV** (`Button`, `secondary`): запланована. CV поки не публікуємо: ні кнопка, ні сам файл не потрапляють на сайт, доки PDF не виправлено й не перевірено, які особисті дані лишати публічними.
+
+Колонка портрета: 1/2 на телефоні, 1/4 від 768, 3/16 від 1024; фото займає 7/8 колонки. Розміри фото нижче — заміри, а не фіксовані значення.
+
+- **375:** одна колонка: мітка й заголовок, завиток, портрет, біографія, кнопки; фото ≈143 px.
+- **768:** той самий порядок; фото ≈147 px.
+- **1024:** три колонки: заголовок із завитком і кнопками під ним, портрет, біографія; фото ≈147 px.
+- **1440:** як на 1024; фото ≈189 px.
+
+### 6. Contact — `contact`
+
+**Зміст:** мітка **Contact**; H2 **Are you hiring? Let’s talk.**  
+**I’m looking for a role as a UX/UI, product or web designer in Karlstad Municipality, on-site or hybrid. Remote also works. I can start 3 weeks after giving notice.**
+
+Під формою: **Other contacts: Email · LinkedIn**. LinkedIn → https://www.linkedin.com/in/viktoria-lorang-49057417a; Email → `mailto:viktoria.lorang@gmail.com`.
+
+| Поле або стан | Текст |
+|---|---|
+| Field 1 label | Your name |
+| Field 2 label | Email |
+| Field 3 label | Company |
+| Field 4 label (багаторядкове) | Tell me about the role |
+| Field 4 hint | Up to 1,000 characters. |
+| Submit button | Send request |
 | Note under button | I’ll reply to the email address you enter. |
 | Validation summary heading | Check the highlighted fields |
 | Missing name | Enter your name. |
 | Missing email | Enter your email address. |
 | Email format | Enter your email address in this format: name@example.com. |
-| Missing message | Enter your message. |
-| Message over limit | Keep your message to 1,000 characters or fewer. |
+| Missing field 4 | Enter your message. |
+| Field 4 over limit | Keep your message to 1,000 characters or fewer. |
 | Sending | Sending… |
-| Success | Thanks for getting in touch. I’ve received your message and will reply by email. |
-| Sending failed | Your message wasn’t sent. Your text is still here. Try again. |
+| Success | Thank you! Your message has been sent. |
+| Sending failed | Something went wrong. Please try again or email me. |
 
-**Form behaviour (done)**
-- Server action with `useActionState`; `noValidate`, no `required` attributes, no errors while typing.
-- After submit: a summary above the form that receives focus and links to each invalid field, plus the same text beside the field. The message hint is hidden while the message has an error.
-- Entered values are kept. The same checks run on the server and ignore leading and trailing spaces.
-- Honeypot hidden from view, Tab and screen readers; a filled honeypot gets the success response and nothing happens.
-- While pending, the button shows **Sending…** and a second submit is blocked. On success the form is replaced by the success text.
+**Поведінка форми**
+- Server action з `useActionState`; `noValidate`, без атрибутів `required`, без помилок під час набору.
+- Поля в одну колонку на всіх ширинах. Зведення помилок над формою отримує фокус і веде до кожного поля; помилка стоїть під своїм полем. Підказка повідомлення ховається, поки в полі помилка.
+- Сервер повторює перевірки й ігнорує пробіли з країв.
+- Пастка для ботів прихована від зору, Tab і скрінрідерів; якщо заповнена, відповідь як на успіх, але нічого не надсилається.
+- Під час надсилання кнопка показує **Sending…**, повторне надсилання заблоковане.
+- Для звичайної заявки успіх лише після підтвердженого надсилання. При збої введений текст зберігається.
 
 **To do**
-- Send the email through Resend from the server action, with the visitor’s address as Reply-To. Show success only after the send succeeds. Until then the form only validates and **no message is delivered**.
-- Keep the Resend key server-side and out of Git, screenshots and browser-exposed environment variables.
+- Відправлення через Resend із server action уже в коді (адреса відвідувача як Reply-To); лишилося перевірити доставку локально й додати `RESEND_API_KEY` у Vercel. Ключ тільки на сервері: не в Git, не на скриншотах, не в змінних, доступних браузеру.
+- Термін відповіді не обіцяємо.
 
-### Footer
+- **375:** вступ над формою; поля й кнопка на всю ширину.
+- **768:** вступ і форма до ¾ контейнера; кнопка за шириною тексту.
+- **1024:** вступ зліва, форма справа.
+- **1440:** як на 1024, з більшим проміжком.
 
-- **Viktoria Lorang**
-- **UX/UI designer · Karlstad, Sweden**
-- **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a
-- **Behance** (**To do**): add when the profile URL is confirmed.
-- **© Viktoria Lorang**
-- **Back to top ↑** → `#top`.
+### 7. Footer
 
-## 3. Open before publishing
+**Зміст:** **Viktoria Lorang**; **UX/UI designer · Karlstad, Sweden**; **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a; **Work** → `/#work`, **About** → `/#about`, **Contact** → `/#contact`; **© Viktoria Lorang**. Без Back to top. **Behance** — після підтвердження адреси.
 
-- The CV PDF contains a home address and phone number. Decide what to keep; it also has the typo “commingsoom” next to Plan & Travel.
-- The contact form must not go live as if it delivers messages while sending is not connected.
-- Decide whether EN / SV should show before the Swedish version exists.
+- **375:** профіль під ім’ям; під лінією копірайт і навігація, яка переходить під копірайт, якщо не вміщується.
+- **768:** ім’я зліва, профіль справа; під лінією копірайт зліва, навігація справа.
+- **1024:** як на 768.
+- **1440:** як на 768, у межах ширини контенту.
 
-## 4. Figma references
+## 4. Стан реалізації
 
-- [Homepage frames, all widths](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=151-437) (current source; differences are listed above)
-- [Mobile menu open](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=145-453)
-- [Selected work and graphic design reference](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=100-285)
+«Зроблено» означає зроблено в локальній робочій копії, а не опубліковано. Сайт онлайн старіший за цей документ.
+
+**Тимчасово прибрано зі сторінки:** секції UX/UI work і Graphic design, кнопка View my work. Пункт Work у меню та підвалі видно, але він неактивний. Поки їх немає, Get in touch — головна кнопка. Повернути разом із вмістом.
+
+**Зроблено:** шапка з меню; перший екран із двома кнопками; About me; контакт-форма з перевіркою на сервері, збереженням введеного й пасткою для ботів; підвал із LinkedIn і посиланнями на секції. Горизонтального скролу немає на 320, 375, 600, 768, 900, 1024, 1440 і 1920 px (перевірено локально до цього оновлення).
+
+**Виправити:**
+1. Основна кнопка Hero не стає на всю ширину, коли кнопки одна під одною.
+2. CV: кнопка Download CV вимкнена («CV is coming soon.»), PDF лежить локально в `private/` (Git ігнорує). Перед публікацією прибрати адресу й телефон та виправити «commingsoom» біля Plan & Travel.
+
+**Не реалізовано:**
+- картки й сітка UX/UI work (є лише заголовок), неклікабельний стан `WorkCard`, пропорція 16:10;
+- вступ, роботи й сітка Graphic design (є лише заголовок), токен 4:3, зображення робіт;
+- нові тексти меню: у коді поки попередні (Hero, About me й Contact вже оновлено);
+- ключ Resend і перевірка доставки листів;
+- шведська версія з перемикачем мов, посилання на Behance.
+
+## 5. Розбіжності з іншими джерелами
+
+| Джерело | Розбіжність |
+|---|---|
+| `CLAUDE.md` | на головному екрані `WireToUi` і `CatYarn` |
+| `CLAUDE.md` | обкладинка 5:2; `WorkCard` завжди посилання |
+| `CLAUDE.md` | на головній обидва ряди по три картки `WorkCard` |
+| `src/app/_data/projects.ts` | інші описи, «Workout booking» замість «FitGroup Booking», мітка «Redesign» |
+| `Navigation`, `CLAUDE.md` | меню Work / About / Contact замість Home / Work / Contact me |
+| План сайту | графічний дизайн — кейси на сторінці Work |
+| План сайту | у контактах також CV |
+| План сайту, розділ 3 | меню шапки Work / About / Contact і попередній рядок у Contact |
+
+**Відкрите:**
+- Поле Company зроблено необов’язковим, а в заголовку виділено «talk»: підтвердити.
+- Підвал лишився з Work / About / Contact, а в меню шапки вже Home / Work / Contact me.
+- Підказка, примітка під кнопкою, тексти помилок і «Sending…» лишилися з попередньої версії.
+- У плані не названо шість проблем із аудиту A Kids Place, тому опис картки не пояснює, що саме заважало батькам.
+
+## 6. Figma
+
+- [Фрейми головної, усі ширини](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=151-437)
+- [Відкрите мобільне меню](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=145-453)
+- [Роботи й графічний дизайн, референс](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=100-285)

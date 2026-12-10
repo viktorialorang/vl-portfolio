@@ -296,7 +296,7 @@
 }
 
 /*
-  Зірочка в лого, «поява нової ідеї»: з'являється, збільшується, ніжно мерехтить і плавно повертається.
+  Зірочка (шапка, завиток в About me й лого), «поява нової ідеї»: з'являється, збільшується, ніжно мерехтить і плавно повертається.
   Чотири промені, тож поворот на 90° у кінці цикла збігається з початком і цикл не смикається.
 */
 .site-logo-sparkle {
@@ -333,8 +333,38 @@
   }
 }
 
+/*
+  Лінія завитка: малюється від зірочки, тримається й тане. Цикл 4 секунди, як у зірочки, тому вони рухаються разом.
+  Потребує pathLength="1" на контурі (задано в About me).
+*/
+.flourish-line {
+  stroke-dasharray: 1;
+  animation: flourish-line 4s ease-in-out infinite;
+}
+
+@keyframes flourish-line {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .site-logo-sparkle {
+  .site-logo-sparkle,
+  .flourish-line {
     animation: none;
   }
 

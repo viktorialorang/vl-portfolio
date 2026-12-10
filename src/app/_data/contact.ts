@@ -1,8 +1,9 @@
-// Тексти й правила форми контакту. Спільні для форми в браузері та для API-маршруту.
+// Тексти й правила форми контакту. Спільні для форми в браузері та серверної дії.
 
 export const messageMaxLength = 1000;
 
-export type ContactField = "name" | "email" | "message";
+/** `company` необовʼязкове; `message` підписане на сайті як «Tell me about the role». */
+export type ContactField = "name" | "email" | "company" | "message";
 export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
@@ -25,7 +26,7 @@ export type ContactState = {
 
 export const initialContactState: ContactState = {
   status: "idle",
-  values: { name: "", email: "", message: "" },
+  values: { name: "", email: "", company: "", message: "" },
   errors: {},
 };
 

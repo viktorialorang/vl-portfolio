@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import photo from "@/assets/photo.png";
 import { Button } from "@/components/Button";
-import { SiteHeader } from "../_components/SiteHeader";
+import { Header } from "@/components/sections/Header";
 
 export const metadata: Metadata = {
   title: "About · Viktoria Lorang",
@@ -13,7 +13,7 @@ const container = "mx-auto w-full max-w-content";
 export default function AboutPage() {
   return (
     <>
-      <SiteHeader activeHref="/about" />
+      <Header activeHref="/about" />
 
       <main className="px-4 py-12">
         <div className={`flex flex-col gap-12 md:gap-16 ${container}`}>
