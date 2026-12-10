@@ -85,9 +85,9 @@ export function Button({
   let control: ReactNode;
 
   if (href && !disabled) {
-    // Файли віддаємо звичайним посиланням: next/link потрібен лише для переходів між сторінками.
-    control = download ? (
-      <a href={href} download className={className} onClick={handleClick}>
+    // Файли та якорі віддаємо звичайним посиланням: Link не прокручує вдруге, коли адреса вже має цей якір.
+    control = download || href.includes("#") ? (
+      <a href={href} download={download} className={className} onClick={handleClick}>
         {content}
       </a>
     ) : (
