@@ -37,7 +37,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="flex w-full max-w-prose flex-col gap-6">
+    <div className="flex w-full flex-col gap-4">
       <div role="status">
         {state.status === "success" && (
           <p className="text-body text-ink">Thanks for getting in touch. I’ve received your message and will reply by email.</p>
@@ -49,7 +49,7 @@ export function ContactForm() {
           action={formAction}
           onSubmit={handleSubmit}
           noValidate
-          className="flex w-full flex-col items-start gap-6"
+          className="flex w-full flex-col items-start gap-4"
         >
           {errorFields.length > 0 && (
             <div
@@ -91,6 +91,7 @@ export function ContactForm() {
           />
           <FormField
             multiline
+            rows={4}
             label={labels.message}
             id="contact-message"
             name="message"
@@ -100,7 +101,7 @@ export function ContactForm() {
             aria-describedby={state.errors.message ? undefined : "contact-message-hint"}
           />
           {!state.errors.message && (
-            <p id="contact-message-hint" className="-mt-4 text-caption text-ink-muted">
+            <p id="contact-message-hint" className="-mt-2 text-caption text-ink-muted">
               Up to {messageMaxLength.toLocaleString("en-US")} characters.
             </p>
           )}
@@ -111,8 +112,8 @@ export function ContactForm() {
             <input id="contact-reference-code" name="reference_code" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div className="flex flex-col items-start gap-2">
-            <Button type="submit" arrow disabled={pending}>
+          <div className="flex w-full flex-col items-start gap-2">
+            <Button type="submit" fullWidthMobile disabled={pending}>
               {pending ? "Sending…" : "Send message"}
             </Button>
             <p className="text-caption text-ink-muted">I’ll reply to the email address you enter.</p>

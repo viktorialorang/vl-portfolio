@@ -36,7 +36,7 @@
 **Шрифти** (`src/app/fonts.ts`):
 
 - `font-sans` (Geist): увесь інтерфейс.
-- `font-accent` (Mrs Saint Delafield, рукописний, схожий на підпис у лого): тільки слово «explain» у головному заголовку (у шведській версії його відповідник), разом із `text-accent-word-sm md:text-accent-word` і `text-highlight`, без `italic`. Кирилиці не має.
+- `font-accent` (Mrs Saint Delafield, рукописний, схожий на підпис у лого): зараз на сайті не використовується (за макетом акцент «next step» набраний `font-sans` з `text-highlight`). Кирилиці не має.
 
 **Жирності:** `font-normal`, `font-medium`, `font-semibold`; `font-bold` лише для привітання «Hi, I'm Viktoria.» на головному екрані. Інші вимкнені.
 
@@ -48,16 +48,20 @@
 - `text-body`: основний текст і описи; меню, надзаголовок і перемикач мов із `font-medium` (активна мова `font-semibold`).
 - `text-control`: кнопки й посилання зі стрілкою.
 - `text-lead`: підзаголовок.
-- `text-heading`: назви в картках. Лого в шапці це картинка-підпис (`src/assets/logo-signature.png`) із сердечком, що б'ється (`SiteLogo`).
+- `text-heading`: назви в картках. Лого в шапці й підвалі: текст «Viktoria Lorang» з `text-heading`, як у макеті.
 - `text-section`: заголовки секцій.
-- `text-display`: головний заголовок від точки `md`. На телефоні замість нього `text-display-sm`, тобто разом `text-display-sm md:text-display`.
+- `text-display`: заголовки. Головний заголовок за макетом: `text-display-sm md:text-display-md lg:text-display xl:text-display-lg`.
+- `text-copy`: абзаци секцій головної (16 px).
+- Привітання: `text-greeting-sm md:text-greeting-md lg:text-greeting xl:text-greeting-lg`.
+- Підзаголовок головного екрана: `text-subtitle-sm md:text-lead lg:text-subtitle xl:text-subtitle-lg`.
+- Заголовки секцій головної: `text-title-sm md:text-title-md lg:text-title xl:text-title-lg`.
 - `text-accent-word`: слово-акцент від точки `md`. На телефоні `text-accent-word-sm`.
 
 **Відступи:** тільки 4, 8, 12, 16, 24, 32, 48, 64 px, тобто числа 1, 2, 3, 4, 6, 8, 12, 16 (`p-4`, `gap-6`). Ще є 0.
 
-**Ширина:** `max-w-content` (960 px) для контенту сторінки; центрується через `mx-auto`.
+**Ширина:** `max-w-content` (1152 px) для контенту сторінки; центрується через `mx-auto`.
 
-**Розкладка** (токени лише для розкладки сторінок, не для компонентів): `max-w-content` (ширина контенту, 960 px) і `gap-section` (відстань між секціями, 96 px, `--spacing-section`). Ширину контенту й відстань між секціями задавай тільки ними; бічні поля на вузьких екранах беруться з п'яти кроків відступів.
+**Розкладка** (токени лише для розкладки сторінок, не для компонентів): `max-w-content` (ширина контенту, 1152 px) і `gap-section` (відстань між секціями, 96 px, `--spacing-section`). Ширину контенту й відстань між секціями задавай тільки ними; бічні поля на вузьких екранах беруться з п'яти кроків відступів.
 
 **Радіуси:** `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-media` (ілюстрація), `rounded-pill` (перемикач мов).
 
@@ -72,10 +76,11 @@
 `src/components/Button.tsx`, у Storybook `Components/Button`.
 
 - Для дій: головна й другорядна кнопка. Не для меню, перемикача мов чи посилань у тексті.
-- `variant`: `primary` (за замовчуванням, одна головна дія в блоці) або `secondary` (без заливки, з межею).
+- `variant`: `primary` (за замовчуванням, одна головна дія в блоці) `secondary` (без заливки, з межею) або `text` (без заливки й межі, наприклад Download CV).
 - `size`: `md` (за замовчуванням) або `lg`.
 - `disabled`: через `aria-disabled`, кнопка лишається у фокусі. Завжди передавай разом із `disabledReason` (пояснення під кнопкою). У формі це не замінює перевірку полів.
 - `arrow`: стрілка після напису, за замовчуванням вимкнена.
+- `fullWidthMobile`: на телефоні кнопка на всю ширину.
 - `href`: робить із кнопки посилання; `download` завантажує файл. `type` (`button` або `submit`) діє без `href`.
 - `onClick`: передається тільки з клієнтського компонента.
 
@@ -208,4 +213,5 @@ import { CatYarn } from "@/components/CatYarn";
 
 ## Посилання
 
+- Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - План сайту: [План сайту-портфоліо (чернетка).md](<План сайту-портфоліо (чернетка).md>)

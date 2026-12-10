@@ -16,13 +16,14 @@ export function ContactSection({
 }) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
-    <div className="mx-auto grid w-full max-w-content items-start gap-8 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col gap-4">
-          <Heading id="contact-title" className="text-display-sm text-highlight md:text-display">
-            Get in touch
+    <div className="mx-auto flex w-full max-w-content flex-col gap-8 border-t border-line pt-8 lg:flex-row lg:items-start lg:gap-12 xl:gap-16">
+      <div className="flex max-w-prose flex-col gap-8 md:w-3/4 lg:w-5/12">
+        <div className="flex flex-col gap-3">
+          <p className="text-body font-medium text-ink-muted">Contact</p>
+          <Heading id="contact-title" className="text-title-sm md:text-title-md lg:text-title xl:text-title-lg">
+            Get in <span className="text-highlight">touch</span>
           </Heading>
-          <p className="max-w-prose text-lead text-ink-muted">
+          <p className="text-copy">
             Hiring for a UX/UI role or have a design project in mind? I’d love to hear from you.
           </p>
         </div>
@@ -30,7 +31,9 @@ export function ContactSection({
           <Image src={photo} alt="" sizes="(min-width: 1024px) 450px, 0px" className="hidden h-auto w-full lg:block" />
         )}
       </div>
-      <ContactForm />
+      <div className="flex w-full max-w-prose md:w-3/4 lg:w-auto lg:max-w-none lg:flex-1">
+        <ContactForm />
+      </div>
     </div>
   );
 }

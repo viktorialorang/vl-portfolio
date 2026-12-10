@@ -6,8 +6,8 @@ import { useId, type MouseEvent, type MouseEventHandler, type ReactNode } from "
 export type ButtonProps = {
   /** Напис. Стрілку не додавай у текст: для неї є `arrow`. */
   children: ReactNode;
-  /** `primary`: головна дія на кольорі accent. `secondary`: без заливки, з межею. */
-  variant?: "primary" | "secondary";
+  /** `primary`: головна дія на кольорі accent. `secondary`: без заливки, з межею. `text`: другорядна дія без заливки й межі. */
+  variant?: "primary" | "secondary" | "text";
   /** `md`: звичайний. `lg`: великий. */
   size?: "md" | "lg";
   /** Дія недоступна. Кнопка лишається у фокусі (`aria-disabled`), але не спрацьовує. */
@@ -16,6 +16,8 @@ export type ButtonProps = {
   disabledReason?: string;
   /** Стрілка після напису. */
   arrow?: boolean;
+  /** На телефоні (до `md`) кнопка на всю ширину. */
+  fullWidthMobile?: boolean;
   /** Куди веде. Якщо задано, це посилання, інакше кнопка. */
   href?: string;
   /** Завантажити файл за `href` замість переходу (наприклад, CV). */
@@ -37,11 +39,13 @@ const sizes = {
 const enabledStyles = {
   primary: "cursor-pointer border-accent bg-accent text-surface hover:border-accent-hover hover:bg-accent-hover",
   secondary: "cursor-pointer border-ink-muted text-accent hover:border-accent hover:bg-accent-soft",
+  text: "cursor-pointer border-transparent text-ink hover:bg-accent-soft",
 };
 
 const disabledStyles = {
   primary: "cursor-not-allowed border-accent-soft bg-accent-soft text-ink-muted",
   secondary: "cursor-not-allowed border-line text-ink-muted",
+  text: "cursor-not-allowed border-transparent text-ink-muted",
 };
 
 /** Кнопка або посилання, оформлене як кнопка. */
@@ -52,6 +56,7 @@ export function Button({
   disabled = false,
   disabledReason,
   arrow = false,
+  fullWidthMobile = false,
   href,
   download = false,
   type = "button",
@@ -106,7 +111,7 @@ export function Button({
 
   // Обгортка є завжди: коли disabled змінюється, кнопка не створюється заново й не губить фокус.
   return (
-    <span className="inline-flex flex-col items-start gap-2">
+    <span className={`flex-col gap-2 ${fullWidthMobile ? "flex w-full md:inline-flex md:w-auto md:items-start" : "inline-flex items-start"}`}>
       {control}
       {showReason && (
         <span id={reasonId} className="text-caption text-ink-muted">

@@ -11,7 +11,7 @@ export default function ContactPage() {
     <>
       <SiteHeader activeHref="/contact" />
 
-      <main className="px-4 py-12">
+      <main className="px-6 py-12 md:px-12 lg:px-16">
         <ContactSection headingLevel={1} showPhoto />
       </main>
     </>
