@@ -30,7 +30,6 @@ async function sendEmail(values: ContactValues) {
 
     const name = values.name.trim();
     const email = values.email.trim();
-    const company = values.company.trim();
     const message = values.message.trim();
 
     const resend = new Resend(apiKey);
@@ -43,7 +42,6 @@ async function sendEmail(values: ContactValues) {
       text: [
         `Імʼя: ${name}`,
         `Пошта: ${email}`,
-        ...(company ? [`Компанія: ${company}`] : []),
         "",
         "Повідомлення:",
         message,
@@ -69,13 +67,12 @@ export async function submitContact(_previous: ContactState, formData: FormData)
   const values: ContactValues = {
     name: text(formData, "name"),
     email: text(formData, "email"),
-    company: text(formData, "company"),
     message: text(formData, "message"),
   };
 
   // Пастка заповнена: відповідаємо як на успіх, але нічого не робимо.
   if (text(formData, trapName) !== "") {
-    return { status: "success", values: { name: "", email: "", company: "", message: "" }, errors: {} };
+    return { status: "success", values: { name: "", email: "", message: "" }, errors: {} };
   }
 
   const errors = validateContact(values);
@@ -87,5 +84,5 @@ export async function submitContact(_previous: ContactState, formData: FormData)
     return { status: "failed", values, errors: {} };
   }
 
-  return { status: "success", values: { name: "", email: "", company: "", message: "" }, errors: {} };
+  return { status: "success", values: { name: "", email: "", message: "" }, errors: {} };
 }

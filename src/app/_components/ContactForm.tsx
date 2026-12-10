@@ -6,16 +6,15 @@ import { FormField } from "@/components/FormField";
 import { submitContact } from "../_actions/contact";
 import { initialContactState, messageMaxLength, type ContactField } from "../_data/contact";
 
-const fieldOrder: ContactField[] = ["name", "email", "company", "message"];
+const fieldOrder: ContactField[] = ["name", "email", "message"];
 const labels: Record<ContactField, string> = {
-  name: "Your name",
+  name: "Name",
   email: "Email",
-  company: "Company",
-  message: "Tell me about the role",
+  message: "Message",
 };
 
 /**
- * Форма контакту на Server Action. Помилки з'являються після натискання Send request:
+ * Форма контакту на Server Action. Помилки з'являються після натискання Send message:
  * зведення над формою (фокус переходить на нього) і текст біля поля. Введене не зникає.
  * Лист надсилає дія на сервері; якщо не вийшло, показуємо повідомлення про збій.
  */
@@ -93,6 +92,7 @@ export function ContactForm() {
             id="contact-name"
             name="name"
             autoComplete="name"
+            placeholder="Your name"
             defaultValue={state.values.name}
             error={Boolean(state.errors.name)}
             errorText={state.errors.name}
@@ -103,16 +103,10 @@ export function ContactForm() {
             type="email"
             name="email"
             autoComplete="email"
+            placeholder="Your email"
             defaultValue={state.values.email}
             error={Boolean(state.errors.email)}
             errorText={state.errors.email}
-          />
-          <FormField
-            label={labels.company}
-            id="contact-company"
-            name="company"
-            autoComplete="organization"
-            defaultValue={state.values.company}
           />
           <FormField
             multiline
@@ -120,6 +114,7 @@ export function ContactForm() {
             label={labels.message}
             id="contact-message"
             name="message"
+            placeholder="Write your message here..."
             defaultValue={state.values.message}
             error={Boolean(state.errors.message)}
             errorText={state.errors.message}
@@ -139,9 +134,9 @@ export function ContactForm() {
 
           <div className="flex w-full flex-col items-start gap-2">
             <Button type="submit" fullWidthMobile disabled={pending}>
-              {pending ? "Sending…" : "Send request"}
+              {pending ? "Sending…" : "Send message"}
             </Button>
-            <p className="text-caption text-ink-muted">I’ll reply to the email address you enter.</p>
+            <p className="text-caption text-ink-muted">I usually reply within 24 hours.</p>
           </div>
         </form>
       )}

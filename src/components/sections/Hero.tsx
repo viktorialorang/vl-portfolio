@@ -15,9 +15,12 @@ export function Hero() {
             UX/UI designer based in Karlstad, Sweden.
           </p>
         </div>
-        <div className="flex w-full flex-col items-center gap-4 md:w-auto md:flex-row md:flex-wrap md:gap-6">
-          {/* «View my work» повернемо разом із секціями робіт, а ця кнопка знову стане текстовою. */}
-          <Button href="#contact" fullWidthMobile>
+        <div className="flex w-full flex-col items-center gap-4 md:w-auto md:flex-row md:flex-wrap md:items-start md:gap-6">
+          {/* Неактивна, доки на сторінці немає секцій робіт: тоді прибрати disabled і задати href="#work". */}
+          <Button disabled disabledReason="Work is coming soon." arrow fullWidthMobile>
+            View my work
+          </Button>
+          <Button href="#contact" variant="text" fullWidthMobile>
             Get in touch
           </Button>
         </div>

@@ -133,26 +133,28 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 
 ### 6. Contact — `contact`
 
-**Зміст:** мітка **Contact**; H2 **Are you hiring? Let’s talk.**  
-**I’m looking for a role as a UX/UI, product or web designer in Karlstad Municipality, on-site or hybrid. Remote also works. I can start 3 weeks after giving notice.**
+**Зміст:** мітка **Get in touch**; H2 **Are you hiring? Let’s talk.**  
+**I’m looking for a role as a UX/UI, product or web designer in Karlstad, on-site or hybrid. Remote also works. I can start 3 weeks after giving notice.**
 
 Під формою: **Other contacts: Email · LinkedIn**. LinkedIn → https://www.linkedin.com/in/viktoria-lorang-49057417a; Email → `mailto:viktoria.lorang@gmail.com`.
 
 | Поле або стан | Текст |
 |---|---|
-| Field 1 label | Your name |
+| Field 1 label | Name |
+| Field 1 placeholder | Your name |
 | Field 2 label | Email |
-| Field 3 label | Company |
-| Field 4 label (багаторядкове) | Tell me about the role |
-| Field 4 hint | Up to 1,000 characters. |
-| Submit button | Send request |
-| Note under button | I’ll reply to the email address you enter. |
+| Field 2 placeholder | Your email |
+| Field 3 label (багаторядкове) | Message |
+| Field 3 placeholder | Write your message here... |
+| Field 3 hint | Up to 1,000 characters. |
+| Submit button | Send message |
+| Note under button | I usually reply within 24 hours. |
 | Validation summary heading | Check the highlighted fields |
 | Missing name | Enter your name. |
 | Missing email | Enter your email address. |
 | Email format | Enter your email address in this format: name@example.com. |
 | Missing field 4 | Enter your message. |
-| Field 4 over limit | Keep your message to 1,000 characters or fewer. |
+| Field 3 over limit | Keep your message to 1,000 characters or fewer. |
 | Sending | Sending… |
 | Success | Thank you! Your message has been sent. |
 | Sending failed | Something went wrong. Please try again or email me. |
@@ -176,10 +178,19 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 
 ### 7. Footer
 
-**Зміст:** **Viktoria Lorang**; **UX/UI designer · Karlstad, Sweden**; **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a; **Work** → `/#work`, **About** → `/#about`, **Contact** → `/#contact`; **© Viktoria Lorang**. Без Back to top. **Behance** — після підтвердження адреси.
+Компонент: `src/components/sections/Footer.tsx`.
 
-- **375:** профіль під ім’ям; під лінією копірайт і навігація, яка переходить під копірайт, якщо не вміщується.
-- **768:** ім’я зліва, профіль справа; під лінією копірайт зліва, навігація справа.
+**Зміст:**
+
+- **Viktoria Lorang** (`text-heading`), під ним **UX/UI designer · Karlstad, Sweden**.
+- **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a.
+- Лінія `line`, під нею **© Viktoria Lorang** і навігація.
+- Навігація: **Work** (поки неактивний: приглушений, не натискається, з поясненням «coming soon» для екранних читачів), **About** → `/#about`, **Contact** → `/#contact`.
+
+Без Back to top. **Behance** додамо після підтвердження адреси.
+
+- **375:** ім’я, профіль і LinkedIn одне під одним зліва; під лінією копірайт і навігація, яка переходить під копірайт, якщо не вміщується.
+- **768:** ім’я з профілем зліва, LinkedIn справа; під лінією копірайт зліва, навігація справа.
 - **1024:** як на 768.
 - **1440:** як на 768, у межах ширини контенту.
 
@@ -187,7 +198,7 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 
 «Зроблено» означає зроблено в локальній робочій копії, а не опубліковано. Сайт онлайн старіший за цей документ.
 
-**Тимчасово прибрано зі сторінки:** секції UX/UI work і Graphic design, кнопка View my work. Пункт Work у меню та підвалі видно, але він неактивний. Поки їх немає, Get in touch — головна кнопка. Повернути разом із вмістом.
+**Тимчасово прибрано зі сторінки:** секції UX/UI work і Graphic design. Кнопка View my work у Hero та пункт Work у меню й підвалі видно, але вони неактивні. Повернути разом із вмістом.
 
 **Зроблено:** шапка з меню; перший екран із двома кнопками; About me; контакт-форма з перевіркою на сервері, збереженням введеного й пасткою для ботів; підвал із LinkedIn і посиланнями на секції. Горизонтального скролу немає на 320, 375, 600, 768, 900, 1024, 1440 і 1920 px (перевірено локально до цього оновлення).
 
@@ -216,7 +227,7 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 | План сайту, розділ 3 | меню шапки Work / About / Contact і попередній рядок у Contact |
 
 **Відкрите:**
-- Поле Company зроблено необов’язковим, а в заголовку виділено «talk»: підтвердити.
+- У заголовку виділено «talk»: підтвердити.
 - Підвал лишився з Work / About / Contact, а в меню шапки вже Home / Work / Contact me.
 - Підказка, примітка під кнопкою, тексти помилок і «Sending…» лишилися з попередньої версії.
 - У плані не названо шість проблем із аудиту A Kids Place, тому опис картки не пояснює, що саме заважало батькам.

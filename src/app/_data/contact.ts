@@ -2,8 +2,7 @@
 
 export const messageMaxLength = 1000;
 
-/** `company` необовʼязкове; `message` підписане на сайті як «Tell me about the role». */
-export type ContactField = "name" | "email" | "company" | "message";
+export type ContactField = "name" | "email" | "message";
 export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
@@ -26,7 +25,7 @@ export type ContactState = {
 
 export const initialContactState: ContactState = {
   status: "idle",
-  values: { name: "", email: "", company: "", message: "" },
+  values: { name: "", email: "", message: "" },
   errors: {},
 };
 

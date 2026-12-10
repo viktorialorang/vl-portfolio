@@ -25,13 +25,13 @@ export function ContactSection({
       <div className="flex max-w-prose flex-col gap-8 md:w-3/4 lg:w-5/12">
         {/* Відступ під міткою такий самий, як в About me: 24 px, від lg 32 px. */}
         <div className="flex flex-col gap-6 lg:gap-8">
-          <p className="text-body font-medium text-ink-muted">Contact</p>
+          <p className="text-body font-medium text-ink-muted">Get in touch</p>
           <div className="flex flex-col gap-3">
             <Heading id="contact-title" className="text-title-sm md:text-title-md lg:text-title xl:text-title-lg">
               Are you hiring? Let’s <span className="text-highlight">talk</span>.
             </Heading>
             <p className="text-copy">
-              I’m looking for a role as a UX/UI, product or web designer in Karlstad Municipality, on-site or hybrid.
+              I’m looking for a role as a UX/UI, product or web designer in Karlstad, on-site or hybrid.
               Remote also works. I can start 3 weeks after giving notice.
             </p>
           </div>
