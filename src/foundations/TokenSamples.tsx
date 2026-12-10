@@ -29,9 +29,7 @@ const textStyles = [
   { name: "text-heading", note: "назви в картках", className: "text-heading", sample: "Plan & Travel" },
   { name: "text-section", note: "заголовки секцій", className: "text-section text-highlight", sample: "Selected UX/UI work" },
   { name: "text-display-sm", note: "головний заголовок на телефоні", className: "text-display-sm", sample: "I start with the user’s problem" },
-  { name: "text-accent-word-sm", note: "слово-акцент на телефоні", className: "font-accent text-accent-word-sm text-highlight", sample: "explain" },
   { name: "text-display", note: "головний заголовок від точки md", className: "text-display", sample: "I start with the user’s problem" },
-  { name: "text-accent-word", note: "тільки слово-акцент", className: "font-accent text-accent-word text-highlight", sample: "explain" },
 ];
 
 export function TextStyleSamples() {

@@ -111,16 +111,6 @@
   --text-title-lg--line-height: 3.75rem;
   --text-title-lg--font-weight: 600;
 
-  --text-accent-word-sm: 3.5rem;
-  --text-accent-word-sm--line-height: 1.1;
-  --text-accent-word-sm--font-weight: 400;
-  --text-accent-word-sm--letter-spacing: 0;
-
-  --text-accent-word: 5.5rem;
-  --text-accent-word--line-height: 1.05;
-  --text-accent-word--font-weight: 400;
-  --text-accent-word--letter-spacing: 0;
-
   /* Відступи: 4, 8, 12, 16, 24, 32, 48, 64 px (0 лишається, щоб прибирати відступ) */
   --spacing-*: initial;
   --spacing-0: 0px;
@@ -166,11 +156,10 @@
   --aspect-cover-compact: 11 / 6;
 }
 
-/* Шрифти: змінні --font-geist і --font-script задає src/app/fonts.ts */
+/* Шрифти: змінну --font-geist задає src/app/fonts.ts */
 @theme static inline {
   --font-*: initial;
   --font-sans: var(--font-geist), sans-serif;
-  --font-accent: var(--font-script), cursive;
 }
 
 @layer base {

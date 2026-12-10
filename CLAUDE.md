@@ -36,7 +36,6 @@
 **Шрифти** (`src/app/fonts.ts`):
 
 - `font-sans` (Geist): увесь інтерфейс.
-- `font-accent` (Mrs Saint Delafield, рукописний, схожий на підпис у лого): зараз на сайті не використовується (за макетом акцент «next step» набраний `font-sans` з `text-highlight`). Кирилиці не має.
 
 **Жирності:** `font-normal`, `font-medium`, `font-semibold`; `font-bold` лише для привітання «Hi, I'm Viktoria.» на головному екрані. Інші вимкнені.
 
@@ -55,7 +54,6 @@
 - Привітання: `text-greeting-sm md:text-greeting-md lg:text-greeting xl:text-greeting-lg`.
 - Підзаголовок головного екрана: `text-subtitle-sm md:text-lead lg:text-subtitle xl:text-subtitle-lg`.
 - Заголовки секцій головної: `text-title-sm md:text-title-md lg:text-title xl:text-title-lg`.
-- `text-accent-word`: слово-акцент від точки `md`. На телефоні `text-accent-word-sm`.
 
 **Відступи:** тільки 4, 8, 12, 16, 24, 32, 48, 64 px, тобто числа 1, 2, 3, 4, 6, 8, 12, 16 (`p-4`, `gap-6`). Ще є 0.
 
