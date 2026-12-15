@@ -64,7 +64,7 @@
 - **Hi, I’m Viktoria.**
 - H1: **I design digital experiences that work for people and businesses.** «people and businesses» кольором `highlight`.
 - **UX/UI designer based in Karlstad, Sweden, combining usability, visual design and business needs.**
-- **View my work** (основна, поки неактивна: «Work is coming soon.») → `#work`; **Get in touch** → `#contact` (`Button`, `text`).
+- **View my work** (основна, поки неактивна: «Work is coming soon.») → `/work`; **Get in touch** → `/contact` (`Button`, `text`).
 - `ConnectingDots`: сітка точок, центр іде за мишкою або пальцем. Від 1024 px праворуч від тексту, на менших ширинах під кнопками по центру (4/5 ширини на 375).
 - `WireToUi` і `CatYarn` на головній не використовуються.
 
@@ -204,7 +204,7 @@ My approach combines user-centered thinking, visual communication and an underst
 | План сайту | у розділі 2 графічний дизайн «теж кейси», у розділі 3 «без окремих кейсів» |
 
 **Відкрите:**
-- Є фрейм планшета 220:852 (768): його ще не звірено, 768 виведено з наявних правил. Перемикач мов, який є у фреймах, прибрано до шведської версії; на телефоні меню стоїть в один ряд з іменем (без гамбургера, ім'я менше); у фреймі 220:566 там гамбургер.
+- Є фрейм планшета 220:852 (768): його ще не звірено, 768 виведено з наявних правил. Перемикач мов, який є у фреймах, прибрано до шведської версії; на телефоні в шапці кнопка меню (гамбургер), як у фреймі 220:566.
 - Розмір тексту на телефоні взято з найближчих токенів (H1 40 px замість 36, абзаци 16 px).
 - Фрейм показує порожні поля й примітку «I’ll reply to the email address you enter.»; на сайті лишено підказки в полях і «I usually reply within 24 hours.», бо їх було погоджено пізніше: підтвердити.
 - View my work у фреймі виглядає активною; на сайті вона неактивна, доки немає секцій робіт.

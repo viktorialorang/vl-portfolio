@@ -8,7 +8,7 @@ const description = `
 
 | Параметр | За замовчуванням | Що робить |
 | --- | --- | --- |
-| \`activeHref\` | немає | \`href\` пункту поточної сторінки |
+| \`activeHref\` | адреса сторінки | \`href\` пункту поточної сторінки; без нього береться з адреси |
 | \`items\` | Work, About, Contact | пункти меню: \`label\` і \`href\` |
 | \`collapsible\` | \`true\` | чи згортається меню в кнопку на вузькому екрані; \`false\` лишає пункти в один ряд, тісніше |
 | \`menuLabel\` | \`Menu\` | напис на кнопці меню (лише з \`collapsible\`); у шведській версії передай переклад |
@@ -47,7 +47,7 @@ const description = `
 
 ### Токени
 
-\`ink\`, \`accent\`,\`accent-soft\`, \`surface\`, \`line\` (рамка відкритого меню), \`text-body\`, \`text-control\` (кнопка меню), \`rounded-control\`, \`rounded-card\` (відкрите меню). Відступи: \`gap-2\`, \`p-2\`, \`mt-2\`, \`px-1\`, \`px-3\`, \`py-3\`, \`px-4\`, \`px-8\`; іконка \`size-6\`.
+\`ink\`, \`accent\`,\`accent-soft\`, \`surface\`, \`line\` (рамка відкритого меню), \`text-body\`, \`text-control\` (кнопка меню), \`rounded-control\`, \`rounded-card\` (відкрите меню). Відступи: \`gap-2\`, \`p-2\`, \`mt-2\`, \`px-1\`, \`px-3\`, \`py-3\`, \`px-4\`, \`px-6\`; іконка \`size-6\`.
 
 ### Коли використовувати
 
@@ -66,7 +66,7 @@ import { Navigation } from "@/components/Navigation";
 <Navigation activeHref="/work" />
 \`\`\`
 
-\`activeHref\` не визначається сам. Шапка сайту його не передає: вона стоїть у \`layout.tsx\` і поточної сторінки не знає.
+Без \`activeHref\` компонент бере поточну сторінку з адреси, тому шапка у \`layout.tsx\` підсвічує потрібний пункт сама.
 `;
 
 const meta = {

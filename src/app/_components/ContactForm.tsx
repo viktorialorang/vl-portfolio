@@ -43,8 +43,9 @@ export function ContactForm() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div role="status">
+    <div className="flex w-full flex-col">
+      {/* Відступ під повідомленням лише коли воно є: порожнє не зсуває форму вниз. */}
+      <div role="status" className={state.status === "success" ? "pb-4" : undefined}>
         {state.status === "success" && (
           <p className="text-body text-ink">Thank you! Your message has been sent.</p>
         )}

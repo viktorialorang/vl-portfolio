@@ -4,12 +4,12 @@ import portrait from "@/assets/portrait.webp";
 
 /**
  * Блок «Про мене»: пункт меню веде сюди. До 1024 px одна колонка: мітка, портрет, заголовок, абзаци, кнопка
- * (`contents` і `order-*` міняють лише порядок). Від lg портрет ліворуч, текст праворуч. Кнопка веде на /about.
+ * (`contents` і `order-*` міняють лише порядок). Від lg портрет ліворуч, текст праворуч, мітка «About me» на одному рівні з верхом фото. Кнопка веде на /about.
  */
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-6 px-6 md:px-12 lg:px-16">
-      <div className="mx-auto flex w-full max-w-content flex-col items-start gap-4 border-t border-line pt-8 lg:flex-row lg:items-center lg:gap-16 xl:pt-12">
+      <div className="mx-auto flex w-full max-w-content flex-col items-start gap-4 border-t border-line pt-8 lg:flex-row lg:items-start lg:gap-16 xl:pt-12">
         <div className="order-2 mb-2 w-4/5 self-center md:w-1/3 lg:order-none lg:mb-0 lg:w-5/12 lg:self-auto">
           <Image
             src={portrait}

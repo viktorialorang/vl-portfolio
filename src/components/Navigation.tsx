@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 export type NavigationItem = {
@@ -13,7 +14,7 @@ export type NavigationItem = {
 export type NavigationProps = {
   /** Пункти меню по порядку. */
   items?: NavigationItem[];
-  /** `href` пункту поточної сторінки. */
+  /** `href` пункту поточної сторінки. Без нього береться з адреси сторінки. */
   activeHref?: string;
   /**
    * Чи згортається меню в кнопку на вузькому екрані. За замовчуванням так.
@@ -29,9 +30,9 @@ export type NavigationProps = {
 };
 
 const defaultItems: NavigationItem[] = [
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const focusRing =
@@ -52,7 +53,7 @@ const listStyles = {
 const linkStyles = {
   base: "block rounded-control px-3 py-3 text-body font-medium transition-colors hover:bg-accent-soft hover:text-accent",
   // Згортається в панель: на вузькому екрані пункти ширші.
-  panel: "max-md:px-8",
+  panel: "max-md:px-6",
   // Не згортається: на вузькому екрані пункти тісніші, щоб усе стояло в один ряд з іменем.
   inline: "max-md:px-1",
   idle: "text-ink",
@@ -87,6 +88,8 @@ export function Navigation({
   ariaLabel = "Main",
   disabledLabel = "coming soon",
 }: NavigationProps) {
+  const pathname = usePathname();
+  const current = activeHref ?? pathname;
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -165,7 +168,7 @@ export function Navigation({
         }
       >
         {items.map((item) => {
-          const active = item.href === activeHref;
+          const active = item.href === current;
           if (item.disabled) {
             return (
               <li key={item.href}>

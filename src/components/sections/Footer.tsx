@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Sparkle } from "@/app/_components/Sparkle";
 
 // Work неактивний, доки на сторінці немає секцій робіт: тоді прибрати disabled.
 const sections = [
-  { label: "Work", href: "/#work", disabled: true },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/work", disabled: true },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const linkStyles =
@@ -45,9 +46,9 @@ export function Footer() {
                       <span className="sr-only"> (coming soon)</span>
                     </span>
                   ) : (
-                    <a href={section.href} className={linkStyles}>
+                    <Link href={section.href} className={linkStyles}>
                       {section.label}
-                    </a>
+                    </Link>
                   )}
                 </li>
               ))}

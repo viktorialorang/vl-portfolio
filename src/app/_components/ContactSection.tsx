@@ -1,5 +1,3 @@
-import Image from "next/image";
-import photo from "@/assets/photo.png";
 import { ContactForm } from "./ContactForm";
 import { Sparkle } from "./Sparkle";
 
@@ -9,19 +7,19 @@ const linkStyles =
 /**
  * Блок контакту. До 1024 px одна колонка: заголовок і вступ, форма, «Other ways to connect» (`contents` і `order-*`
  * міняють лише порядок). Від 1024 px дві: текст і «Other ways to connect» зліва, форма справа, вгорі вирівняні;
- * зірочка в куті, від lg між колонками. На сторінці контакту фото під текстом (`showPhoto`).
- * На головній `headingLevel` 2, на сторінці контакту 1.
+ * зірочка в куті, від lg між колонками.
+ * `headingLevel`: рівень заголовка, на головній 2. `pageTop`: окрема сторінка контакту, під лінією 48 px замість 32 від 1024 px.
  */
 export function ContactSection({
   headingLevel = 2,
-  showPhoto = false,
+  pageTop = false,
 }: {
   headingLevel?: 1 | 2;
-  showPhoto?: boolean;
+  pageTop?: boolean;
 }) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
-    <div className="relative mx-auto flex w-full max-w-content flex-col gap-8 border-t border-line pt-8 lg:flex-row lg:items-start lg:gap-12 xl:gap-16">
+    <div className={`relative mx-auto flex w-full max-w-content flex-col gap-8 border-t border-line lg:flex-row lg:items-start lg:gap-12 xl:gap-16 ${pageTop ? "pt-8 xl:pt-12" : "pt-8"}`}>
       <div className="contents lg:flex lg:w-5/12 lg:max-w-prose lg:flex-col lg:gap-8">
         {/* Відступ під міткою такий самий, як в About me: 24 px, від lg 32 px. */}
         <div className="order-1 flex max-w-prose flex-col gap-6 md:w-3/4 lg:order-none lg:w-auto lg:gap-8">
@@ -48,19 +46,13 @@ export function ContactSection({
             Connect on LinkedIn <span aria-hidden="true">&nbsp;↗</span>
           </a>
         </div>
-        {showPhoto && (
-          <Image
-            src={photo}
-            alt=""
-            sizes="(min-width: 1024px) 450px, 0px"
-            className="order-4 hidden h-auto w-full lg:order-none lg:block"
-          />
-        )}
       </div>
       <div className="order-2 flex w-full max-w-prose flex-col gap-6 md:w-3/4 lg:order-none lg:w-auto lg:max-w-none lg:flex-1">
         <ContactForm />
       </div>
-      <Sparkle className="absolute top-4 right-0 size-6 lg:top-8 lg:right-auto lg:left-5/12" />
+      <Sparkle
+        className={`absolute top-4 right-0 size-6 lg:right-auto lg:left-5/12 ${pageTop ? "lg:top-8 xl:top-12" : "lg:top-8"}`}
+      />
     </div>
   );
 }

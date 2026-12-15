@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactSection } from "../_components/ContactSection";
+import { ContactPageSection } from "@/components/sections/ContactPageSection";
 
 export const metadata: Metadata = {
   title: "Contact · Viktoria Lorang",
@@ -8,8 +8,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <main className="px-6 py-12 md:px-12 lg:px-16">
-        <ContactSection headingLevel={1} showPhoto />
+      {/* Шапка й футер у layout.tsx. */}
+      <main>
+        <ContactPageSection />
       </main>
     </>
   );
