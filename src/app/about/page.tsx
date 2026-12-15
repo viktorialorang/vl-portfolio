@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { AboutAi } from "@/components/sections/AboutAi";
+import { AboutBeyond } from "@/components/sections/AboutBeyond";
+import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutIntro } from "@/components/sections/AboutIntro";
-import { AboutNext } from "@/components/sections/AboutNext";
-import { AboutStory } from "@/components/sections/AboutStory";
+import { AboutJourney } from "@/components/sections/AboutJourney";
 
 export const metadata: Metadata = {
   title: "About · Viktoria Lorang",
@@ -14,8 +16,10 @@ export default function AboutPage() {
       {/* Відстань між секціями: тільки gap-section. Шапка й футер у layout.tsx. */}
       <main className="flex flex-col gap-section">
         <AboutIntro />
-        <AboutStory />
-        <AboutNext />
+        <AboutJourney />
+        <AboutAi />
+        <AboutBeyond />
+        <AboutCta />
       </main>
     </>
   );

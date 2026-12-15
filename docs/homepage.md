@@ -197,8 +197,8 @@ My approach combines user-centered thinking, visual communication and an underst
 | План сайту | у контактах також CV |
 | План сайту, розділ 2 | меню Home / Work / Contact me; у коді Work / About / Contact, а Home це ім'я в шапці |
 | План сайту, розділ 2 | перемикач EN \| SV і описи обома мовами; зараз лише англійська, перемикач прибрано до шведської версії |
-| План сайту, розділ 2 | «Про мене» не окрема сторінка; у проєкті є `/about` зі старим текстом, на яку веде More about me |
-| План сайту, розділ 3 | About me: кнопки Contact me і Download CV, досвід в IKEA; на головній лише More about me |
+| План сайту, розділ 2 | «Про мене» не окрема сторінка; у проєкті є `/about`, зібрана за фреймом 233:657, на яку веде More about me |
+| План сайту, розділ 3 | About me: кнопки Contact me і Download CV; на `/about` за фреймом одна кнопка Get in touch (→ `/contact`), Download CV немає; досвід в IKEA є в блоці «A little about my journey» |
 | План сайту, розділ 3 і питання 10 | рядок «I’m open to full-time UX/UI roles and design projects.» і робота на місці в Карлстаді; на сайті «UX/UI, product and web design opportunities in Karlstad and beyond» |
 | План сайту, питання 16 | відповіді про процес роботи немає, блок «Як я працюю» не робимо |
 | План сайту | у розділі 2 графічний дизайн «теж кейси», у розділі 3 «без окремих кейсів» |
@@ -208,7 +208,7 @@ My approach combines user-centered thinking, visual communication and an underst
 - Розмір тексту на телефоні взято з найближчих токенів (H1 40 px замість 36, абзаци 16 px).
 - Фрейм показує порожні поля й примітку «I’ll reply to the email address you enter.»; на сайті лишено підказки в полях і «I usually reply within 24 hours.», бо їх було погоджено пізніше: підтвердити.
 - View my work у фреймі виглядає активною; на сайті вона неактивна, доки немає секцій робіт.
-- Кнопка More about me веде на `/about`, а текст тієї сторінки старий і не збігається з новим About me.
+- Сторінка `/about` зібрана за фреймом 233:657 (десктоп): вступ із фото, «A little about my journey», «Exploring design with AI», «Away from the screen» із карткою «Currently exploring», заклик «Now, tell me about you.» з кнопкою Get in touch → `/contact`. Мобільного й планшетного фреймів немає, ці ширини виведено з наявних правил. Відстань між секціями 96 px (`gap-section`), у фреймі 48–62 px. Заголовок H1 той самий, що й в About me на головній.
 - «Send me a message» зроблено посиланням на пошту; шар у фреймі зветься «Contact form shortcut»: підтвердити, чи має воно вести до форми.
 - Behance ↗ у підвалі неактивний, доки немає адреси профілю.
 - Підказка, примітка під кнопкою, тексти помилок і «Sending…» лишилися з попередньої версії.
