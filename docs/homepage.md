@@ -4,6 +4,8 @@
 **Обсяг:** головна сторінка для GoIT ДЗ4. Репозиторій ДЗ3, `main`, адреса деплою й дизайн-система лишаються. Інші сторінки й повні кейси описує [план сайту](<../План сайту-портфоліо (чернетка).md>).  
 **Аудиторія:** рекрутери й дизайн-команди, які шукають UX/UI-дизайнера в районі Карлстада. Основна мова англійська. Порожні маршрути, мертві посилання й неперекладені заглушки не публікуються.
 
+Інші сторінки описані окремо: [Про мене](about.md), [Контакти](contact.md); шапка й футер у [layout.md](layout.md).
+
 Тексти сайту наведено англійською й дослівно. Якщо старий план, `CLAUDE.md` або Figma суперечать цьому документу, діє документ.
 
 ## 1. Секції
@@ -125,38 +127,7 @@ My approach combines user-centered thinking, visual communication and an underst
 
 Під вступом, після лінії: **Other ways to connect** — **Send me a message** → `mailto:viktoria.lorang@gmail.com`; **Connect on LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a. Між колонками від 1024 px анімована зірочка.
 
-| Поле або стан | Текст |
-|---|---|
-| Field 1 label | Name |
-| Field 1 placeholder | Your name |
-| Field 2 label | Email |
-| Field 2 placeholder | Your email |
-| Field 3 label (багаторядкове) | Message |
-| Field 3 placeholder | Write your message here... |
-| Field 3 hint | Up to 1,000 characters. |
-| Submit button | Send message |
-| Note under button | I usually reply within 24 hours. |
-| Validation summary heading | Check the highlighted fields |
-| Missing name | Enter your name. |
-| Missing email | Enter your email address. |
-| Email format | Enter your email address in this format: name@example.com. |
-| Missing field 4 | Enter your message. |
-| Field 3 over limit | Keep your message to 1,000 characters or fewer. |
-| Sending | Sending… |
-| Success | Thank you! Your message has been sent. |
-| Sending failed | Something went wrong. Please try again or email me. |
-
-**Поведінка форми**
-- Server action з `useActionState`; `noValidate`, без атрибутів `required`, без помилок під час набору.
-- Поля в одну колонку на всіх ширинах. Зведення помилок над формою отримує фокус і веде до кожного поля; помилка стоїть під своїм полем. Підказка повідомлення ховається, поки в полі помилка.
-- Сервер повторює перевірки й ігнорує пробіли з країв.
-- Пастка для ботів прихована від зору, Tab і скрінрідерів; якщо заповнена, відповідь як на успіх, але нічого не надсилається.
-- Під час надсилання кнопка показує **Sending…**, повторне надсилання заблоковане.
-- Для звичайної заявки успіх лише після підтвердженого надсилання. При збої введений текст зберігається.
-
-**To do**
-- Відправлення через Resend із server action уже в коді (адреса відвідувача як Reply-To); доставку листів перевірено локально (лист приходить); перед публікацією `RESEND_API_KEY` має бути й у Vercel (чи додано, не підтверджено). Ключ тільки на сервері: не в Git, не на скриншотах, не в змінних, доступних браузеру.
-- Під кнопкою стоїть «I usually reply within 24 hours.» (слово «usually», щоб це не було жорсткою обіцянкою).
+Форма: поля, усі тексти й помилки, поведінка й відправлення через Resend описані в [contact.md](contact.md), розділ 4. Це та сама форма, що на сторінці `/contact`; тут її не дублюємо.
 
 - **375:** вступ над формою; поля й кнопка на всю ширину.
 - **768:** вступ і форма до ¾ контейнера; кнопка за шириною тексту.

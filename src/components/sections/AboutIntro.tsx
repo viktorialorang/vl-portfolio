@@ -9,7 +9,7 @@ import portrait from "@/assets/portrait.webp";
  */
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-page-title" className="px-6 pt-8 md:px-12 md:pt-12 lg:px-16 lg:pt-16">
+    <section id="about-intro" aria-labelledby="about-page-title" className="px-6 pt-8 md:px-12 md:pt-12 lg:px-16 lg:pt-16">
       <div className="relative mx-auto flex w-full max-w-content flex-col items-start gap-6 md:flex-row md:items-start lg:items-center lg:gap-16">
         <div className="order-3 w-4/5 self-start md:order-none md:w-1/3 lg:w-5/12">
           <Image

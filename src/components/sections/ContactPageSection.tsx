@@ -8,6 +8,7 @@ import { ContactSection } from "@/app/_components/ContactSection";
 export function ContactPageSection() {
   return (
     <section
+      id="contact-page"
       aria-labelledby="contact-title"
       className="px-6 pt-12 md:px-12 md:pt-16 lg:px-16"
     >

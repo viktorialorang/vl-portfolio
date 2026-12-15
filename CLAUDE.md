@@ -239,4 +239,6 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (шапка, футер): [docs/layout.md](docs/layout.md)
+- Сторінка «Про мене» (`/about`): [docs/about.md](docs/about.md)
+- Сторінка «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - План сайту: [План сайту-портфоліо (чернетка).md](<План сайту-портфоліо (чернетка).md>)

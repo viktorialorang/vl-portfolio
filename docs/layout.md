@@ -55,3 +55,9 @@
 ## Правило
 
 Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють. Нова сторінка має починатися з `<main>`.
+
+## Сторінки
+
+- Головна: [homepage.md](homepage.md).
+- Про мене (`/about`): [about.md](about.md).
+- Контакти (`/contact`): [contact.md](contact.md).

@@ -6,7 +6,7 @@ import { Sparkle } from "@/app/_components/Sparkle";
  */
 export function AboutBeyond() {
   return (
-    <section aria-labelledby="about-beyond-title" className="px-6 md:px-12 lg:px-16">
+    <section id="about-beyond" aria-labelledby="about-beyond-title" className="px-6 md:px-12 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-col gap-6 border-t border-line pt-6 md:flex-row lg:gap-16 lg:pt-8">
         <div className="flex max-w-prose flex-col gap-4 md:w-5/12 md:max-w-none lg:gap-6">
           <h2 id="about-beyond-title" className="text-title-sm lg:text-title-md">
