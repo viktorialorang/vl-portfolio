@@ -2,15 +2,16 @@ import Image from "next/image";
 import portrait from "@/assets/portrait.webp";
 
 /**
- * Початок сторінки «Про мене»: мітка, H1, два абзаци й фото. До 1024 px одна колонка: мітка, фото, заголовок, абзаци.
- * Від lg фото ліворуч, текст праворуч, а мітка стоїть на одному рівні з верхом фото (як у макеті 233:657).
+ * Початок сторінки «Про мене».
+ * 375 px (`contents` + `order-*` лише міняють порядок): мітка, заголовок, фото, два абзаци.
+ * 768 px: фото ліворуч, праворуч колонка з міткою, заголовком і абзацами; мітка на одному рівні з верхом фото.
+ * Від 1024 px текст по центру фото, а мітка стоїть над лівим верхнім кутом фото (макети 243:774, 243:687, 233:657).
  */
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-page-title" className="px-6 pt-12 md:px-12 md:pt-16 lg:px-16">
-      <div className="relative mx-auto flex w-full max-w-content flex-col items-start gap-6 lg:flex-row lg:items-center lg:gap-16">
-        <p className="text-body font-medium text-ink-muted lg:absolute lg:top-0 lg:left-0 lg:z-10">About me</p>
-        <div className="w-4/5 self-center md:w-1/3 lg:w-5/12 lg:self-start">
+    <section aria-labelledby="about-page-title" className="px-6 pt-8 md:px-12 md:pt-12 lg:px-16 lg:pt-16">
+      <div className="relative mx-auto flex w-full max-w-content flex-col items-start gap-6 md:flex-row md:items-start lg:items-center lg:gap-16">
+        <div className="order-3 w-4/5 self-start md:order-none md:w-1/3 lg:w-5/12">
           <Image
             src={portrait}
             alt="Viktoria Lorang"
@@ -19,20 +20,24 @@ export function AboutIntro() {
             className="h-auto w-full rounded-media"
           />
         </div>
-        <div className="flex max-w-prose flex-col items-start gap-6 lg:max-w-none lg:flex-1 lg:self-center">
-          <h1 id="about-page-title" className="text-title-sm md:text-title-md lg:text-title xl:text-title-lg">
+        <div className="contents md:flex md:flex-1 md:flex-col md:items-start md:gap-4 md:self-start lg:gap-6 lg:self-center">
+          <p className="order-1 text-body font-medium text-ink-muted md:order-none lg:absolute lg:top-0 lg:left-0 lg:z-10">
+            About me
+          </p>
+          <h1
+            id="about-page-title"
+            className="order-2 text-title-sm md:order-none md:text-display-sm lg:text-title xl:text-title-lg"
+          >
             I start with what people need, then design what they <span className="text-highlight">see</span>.
           </h1>
-          <div className="flex flex-col gap-4 text-copy text-ink-muted md:text-lead">
-            <p>
-              Hi, I’m Viktoria, based in Karlstad, Sweden. I design websites and apps that help people find what they
-              need and get things done.
-            </p>
-            <p>
-              I enjoy finding out where people get stuck and why. I turn those insights into user flows, wireframes,
-              prototypes and clear, consistent interfaces.
-            </p>
-          </div>
+          <p className="order-4 text-lead text-ink-muted md:order-none">
+            Hi, I’m Viktoria, based in Karlstad, Sweden. I design websites and apps that help people find what they
+            need and get things done.
+          </p>
+          <p className="order-4 text-copy text-ink-muted md:order-none lg:text-lead">
+            I enjoy finding out where people get stuck and why. I turn those insights into user flows, wireframes,
+            prototypes and clear, consistent interfaces.
+          </p>
         </div>
       </div>
     </section>

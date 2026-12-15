@@ -13,18 +13,21 @@ const steps = [
   },
 ];
 
-/** «A little about my journey»: заголовок ліворуч, три етапи праворуч (від lg), між етапами тонкі лінії. До 1024 px одна колонка. */
+/** «A little about my journey»: до 768 px одна колонка; від 768 px заголовок ліворуч, три етапи праворуч, між етапами тонкі лінії. */
 export function AboutJourney() {
   return (
     <section aria-labelledby="about-journey-title" className="px-6 md:px-12 lg:px-16">
-      <div className="mx-auto flex w-full max-w-content flex-col gap-8 border-t border-line pt-8 lg:flex-row xl:pt-12">
-        <h2 id="about-journey-title" className="text-title-sm md:text-title-md lg:w-5/12 lg:text-title">
+      <div className="mx-auto flex w-full max-w-content flex-col gap-6 border-t border-line pt-6 md:flex-row lg:gap-8 lg:pt-8">
+        <h2 id="about-journey-title" className="text-title-sm md:w-1/3 lg:w-5/12 lg:text-title">
           A little about <span className="block text-highlight">my journey.</span>
         </h2>
-        <ul className="flex max-w-prose flex-col gap-8 lg:max-w-none lg:flex-1">
+        <ul className="flex max-w-prose flex-col gap-4 md:max-w-none md:flex-1 lg:gap-8">
           {steps.map((step) => (
-            <li key={step.title} className="flex flex-col gap-2 border-t border-line pt-3 first:border-t-0 first:pt-0">
-              <h3 className="text-heading">{step.title}</h3>
+            <li
+              key={step.title}
+              className="flex flex-col gap-2 border-t border-line pt-6 first:border-t-0 first:pt-0 lg:pt-3"
+            >
+              <h3 className="text-lead font-semibold">{step.title}</h3>
               <p className="text-copy text-ink-muted">{step.text}</p>
             </li>
           ))}

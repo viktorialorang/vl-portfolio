@@ -13,8 +13,8 @@ export default function AboutPage() {
   return (
     <>
       {/* Блок «Як я працюю» (4–5 кроків) додамо після відповіді на питання 16 у плані. */}
-      {/* Відстань між секціями: тільки gap-section. Шапка й футер у layout.tsx. */}
-      <main className="flex flex-col gap-section">
+      {/* Відстань між секціями за макетами сторінки: 32 px на 375, 48 px від 768 (а не gap-section: у фреймах 36 і 48). Шапка й футер у layout.tsx. */}
+      <main className="flex flex-col gap-8 md:gap-12">
         <AboutIntro />
         <AboutJourney />
         <AboutAi />
