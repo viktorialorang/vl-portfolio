@@ -1,6 +1,6 @@
 # Головна сторінка — Viktoria Lorang (ДЗ4)
 
-**Оновлено:** 10 грудня 2026, за рішеннями заняття 7; тексти меню, Hero, About me і Contact оновлено пізніше того ж дня.  
+**Оновлено:** 15 грудня 2026: Header, Hero, About me, Contact і Footer приведено до десктопного фрейма [Figma 216:534](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=216-534). Раніше: рішення заняття 7 (10 грудня).  
 **Обсяг:** головна сторінка для GoIT ДЗ4. Репозиторій ДЗ3, `main`, адреса деплою й дизайн-система лишаються. Інші сторінки й повні кейси описує [план сайту](<../План сайту-портфоліо (чернетка).md>).  
 **Аудиторія:** рекрутери й дизайн-команди, які шукають UX/UI-дизайнера в районі Карлстада. Основна мова англійська. Порожні маршрути, мертві посилання й неперекладені заглушки не публікуються.
 
@@ -56,7 +56,7 @@
 
 ### 1. Header
 
-**Зміст:** Viktoria Lorang → `/` з анімованою зірочкою після імені; меню **Home** → `/`, **Work** → `/#work`, **Contact me** → `/#contact`; перемикач **EN / SV**. Шапка не липка. На телефоні EN / SV стоїть у меню, від 768 px — у шапці справа. SV не натискається, доки немає шведської версії.
+**Зміст:** Viktoria Lorang → `/` з анімованою зірочкою після імені (клік відкриває головну наново); меню **Work** (поки неактивний) → `/#work`, **About** → `/#about`, **Contact** → `/#contact`. Перемикача мов EN / SV поки немає: його прибрано до шведської версії (компонент `LanguageSwitch` лишається в системі). Шапка не липка.
 
 - **375:** ім’я та кнопка **Menu**. Меню відкривається під шапкою й зсуває Hero; закривається кнопкою, вибором пункту, кліком поза ним та Escape.
 - **768:** ім’я зліва, меню справа в рядок.
@@ -67,16 +67,16 @@
 
 **Зміст:**
 - **Hi, I’m Viktoria.**
-- H1: **I design websites and apps with a clear next step.** «clear» кольором `highlight`; «next step» не розривається.
-- **UX/UI designer based in Karlstad, Sweden.**
-- **View my work →** → `#work` (основна); **Get in touch** → `#contact` (`Button`, `text`).
+- H1: **I design digital experiences that work for people and businesses.** «people and businesses» кольором `highlight`.
+- **UX/UI designer based in Karlstad, Sweden, combining usability, visual design and business needs.**
+- **View my work** (основна, поки неактивна: «Work is coming soon.») → `#work`; **Get in touch** → `#contact` (`Button`, `text`).
+- `ConnectingDots`: сітка точок, центр іде за мишкою або пальцем. Від 1024 px праворуч від тексту, на менших ширинах під кнопками по центру (4/5 ширини на 375).
+- `WireToUi` і `CatYarn` на головній не використовуються.
 
-`WireToUi` і `CatYarn` не входять у цей етап.
-
-- **375:** `text-display-sm`; якщо кнопки не стають у ряд, вони одна під одною, основна на всю ширину.
-- **768:** `text-display-md`; перенесення H1 після «apps».
-- **1024:** `text-display`; перенесення те саме; на 1024 × 768 видно початок секції робіт.
-- **1440:** `text-display-lg`; перенесення те саме; на 1440 × 900 видно початок секції робіт.
+- **375:** `text-display-sm`; кнопки в ряд (між ними 16 px), під ними сітка точок.
+- **768:** `text-display-md`; кнопки в ряд, між ними 32 px; сітка точок під ними.
+- **1024:** `text-display`; текст 7/12, сітка точок 5/12.
+- **1440:** те саме, у межах ширини контенту.
 
 ### 3. UX/UI work — `work`
 
@@ -110,33 +110,25 @@
 
 ### 5. About me — `about`
 
-**Зміст:** мітка **About me**; H2 **I start with what people need, then design what they see.** («see» кольором `highlight`); декоративний завиток; портрет `src/assets/portrait.png`, alt **Viktoria Lorang**.
+**Зміст:** мітка **About me**; H2 **I start with what people need, then design what they see.** («see» кольором `highlight`); портрет `src/assets/portrait.webp`, alt **Viktoria Lorang**.
 
-I design websites and apps, and redesign existing ones. Before deciding how a screen should look, I want to know what someone came there to do. I study the audience and competitors, then move through user flows and wireframes to interactive prototypes in Figma.
+I’m a UX/UI designer based in Karlstad, Sweden, with over eight years of experience in graphic design and a background in IT.
 
-Behind that are over eight years in graphic design, from packaging and brand identities to vehicle graphics. At PentoPak I also led the design department. At NIKO I made marketing materials for digital and print, and at IKEA graphic materials in line with the brand.
+My approach combines user-centered thinking, visual communication and an understanding of real business needs.
 
-Designing kitchens at IKEA taught me to turn a customer’s wishes into a layout that suits their space and budget.
+Портрет стоїть перед заголовком і кнопкою на всіх ширинах. Кнопка **More about me** (`Button`, `primary`) → `/about`. Кнопок Contact me і Download CV на головній більше немає: CV поки не публікуємо (див. розділ 4).
 
-I use AI to draft and refine website copy, and I make the final decisions myself.
-
-Кнопки:
-- **Contact me** (`Button`, `primary`) → `#contact`.
-- **Download CV** (`Button`, `secondary`): запланована. CV поки не публікуємо: ні кнопка, ні сам файл не потрапляють на сайт, доки PDF не виправлено й не перевірено, які особисті дані лишати публічними.
-
-Колонка портрета: 1/2 на телефоні, 1/4 від 768, 3/16 від 1024; фото займає 7/8 колонки. Розміри фото нижче — заміри, а не фіксовані значення.
-
-- **375:** одна колонка: мітка й заголовок, завиток, портрет, біографія, кнопки; фото ≈143 px.
-- **768:** той самий порядок; фото ≈147 px.
-- **1024:** три колонки: заголовок із завитком і кнопками під ним, портрет, біографія; фото ≈147 px.
-- **1440:** як на 1024; фото ≈189 px.
+- **375:** одна колонка за мобільним фреймом Figma 220:566: мітка, портрет (4/5 ширини, по центру), заголовок, абзаци, кнопка.
+- **768:** те саме, портрет 1/3 ширини.
+- **1024:** дві колонки: портрет 5/12 ліворуч, текст праворуч, вирівняні по центру.
+- **1440:** як на 1024, у межах ширини контенту.
 
 ### 6. Contact — `contact`
 
-**Зміст:** мітка **Get in touch**; H2 **Are you hiring? Let’s talk.**  
-**I’m looking for a role as a UX/UI, product or web designer in Karlstad, on-site or hybrid. Remote also works. I can start 3 weeks after giving notice.**
+**Зміст:** мітка **Get in touch**; H2 **Let’s create something meaningful.** («meaningful» кольором `highlight`).  
+**I’m open to UX/UI, product and web design opportunities in Karlstad and beyond. Whether you’re hiring or have a project in mind, I’d love to hear from you.**
 
-Під формою: **Other contacts: Email · LinkedIn**. LinkedIn → https://www.linkedin.com/in/viktoria-lorang-49057417a; Email → `mailto:viktoria.lorang@gmail.com`.
+Під вступом, після лінії: **Other ways to connect** — **Send me a message** → `mailto:viktoria.lorang@gmail.com`; **Connect on LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a. Між колонками від 1024 px анімована зірочка.
 
 | Поле або стан | Текст |
 |---|---|
@@ -182,12 +174,12 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 
 **Зміст:**
 
-- **Viktoria Lorang** (`text-heading`), під ним **UX/UI designer · Karlstad, Sweden**.
-- **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a.
+- **Viktoria Lorang** (`text-heading`) із зірочкою, під ним **UX/UI designer · Karlstad, Sweden**.
+- **LinkedIn ↗** → https://www.linkedin.com/in/viktoria-lorang-49057417a; **Behance ↗** (поки неактивний, адреси профілю немає).
 - Лінія `line`, під нею **© Viktoria Lorang** і навігація.
 - Навігація: **Work** (поки неактивний: приглушений, не натискається, з поясненням «coming soon» для екранних читачів), **About** → `/#about`, **Contact** → `/#contact`.
 
-Без Back to top. **Behance** додамо після підтвердження адреси.
+Без Back to top. Behance стане посиланням після підтвердження адреси.
 
 - **375:** ім’я, профіль і LinkedIn одне під одним зліва; під лінією копірайт і навігація, яка переходить під копірайт, якщо не вміщується.
 - **768:** ім’я з профілем зліва, LinkedIn справа; під лінією копірайт зліва, навігація справа.
@@ -200,7 +192,7 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 
 **Тимчасово прибрано зі сторінки:** секції UX/UI work і Graphic design. Кнопка View my work у Hero та пункт Work у меню й підвалі видно, але вони неактивні. Повернути разом із вмістом.
 
-**Зроблено:** шапка з меню; перший екран із двома кнопками; About me; контакт-форма з перевіркою на сервері, збереженням введеного й пасткою для ботів; підвал із LinkedIn і посиланнями на секції. Горизонтального скролу немає на 320, 375, 600, 768, 900, 1024, 1440 і 1920 px (перевірено локально до цього оновлення).
+**Зроблено за фреймами 216:534 (десктоп) і 220:566 (мобільний 375):** шапка (перемикач мов EN / SV поки прибраний), Hero із сіткою точок, About me з кнопкою More about me, Contact із блоком «Other ways to connect», підвал із Behance. Нижче перелічено й раніше зроблене: шапка з меню; перший екран із двома кнопками; About me; контакт-форма з перевіркою на сервері, збереженням введеного й пасткою для ботів; підвал із LinkedIn і посиланнями на секції. Горизонтального скролу немає на 320, 375, 600, 768, 900, 1024, 1440 і 1920 px (перевірено локально до цього оновлення).
 
 **Виправити:**
 1. Основна кнопка Hero не стає на всю ширину, коли кнопки одна під одною.
@@ -227,7 +219,13 @@ I use AI to draft and refine website copy, and I make the final decisions myself
 | План сайту, розділ 3 | меню шапки Work / About / Contact і попередній рядок у Contact |
 
 **Відкрите:**
-- У заголовку виділено «talk»: підтвердити.
+- Є фрейм планшета 220:852 (768): його ще не звірено, 768 виведено з наявних правил. Перемикач мов, який є у фреймах, прибрано до шведської версії; мобільне меню зроблено іконкою-гамбургером.
+- Розмір тексту на телефоні взято з найближчих токенів (H1 40 px замість 36, абзаци 16 px).
+- Фрейм показує порожні поля й примітку «I’ll reply to the email address you enter.»; на сайті лишено підказки в полях і «I usually reply within 24 hours.», бо їх було погоджено пізніше: підтвердити.
+- View my work у фреймі виглядає активною; на сайті вона неактивна, доки немає секцій робіт.
+- Кнопка More about me веде на `/about`, а текст тієї сторінки старий і не збігається з новим About me.
+- «Send me a message» зроблено посиланням на пошту; шар у фреймі зветься «Contact form shortcut»: підтвердити, чи має воно вести до форми.
+- Behance ↗ у підвалі неактивний, доки немає адреси профілю.
 - Підвал лишився з Work / About / Contact, а в меню шапки вже Home / Work / Contact me.
 - Підказка, примітка під кнопкою, тексти помилок і «Sending…» лишилися з попередньої версії.
 - У плані не названо шість проблем із аудиту A Kids Place, тому опис картки не пояснює, що саме заважало батькам.

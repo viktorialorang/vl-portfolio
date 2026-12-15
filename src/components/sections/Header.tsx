@@ -2,8 +2,8 @@ import { Sparkle } from "@/app/_components/Sparkle";
 import { Navigation } from "@/components/Navigation";
 
 /**
- * Шапка сайту: імʼя із зірочкою й меню. Перемикач мов (`LanguageSwitch`) прихований, доки немає шведської версії:
- * див. docs/homepage.md.
+ * Шапка сайту: імʼя із зірочкою й меню. Перемикач мов (`LanguageSwitch`) поки прибраний: додати поруч із `Navigation`,
+ * коли буде шведська версія (див. docs/homepage.md).
  */
 // Work неактивний, доки на сторінці немає секцій робіт: тоді прибрати disabled.
 const menu = [

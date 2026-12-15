@@ -203,6 +203,20 @@ import { CatYarn } from "@/components/CatYarn";
 <CatYarn />
 ```
 
+### ConnectingDots
+
+`src/components/ConnectingDots.tsx`, у Storybook `Components/ConnectingDots`.
+
+- Декоративна сітка точок «Connecting the dots» у правій колонці головного екрана (від 1024 px): біля центра точки стають `highlight`-зірочками (дрібними, прозорими) і сполучаються з ним лініями (центр позначає більша фірмова зірочка); коли мишка поруч, центр іде за нею. Один раз на сайті; не кнопка.
+- `className`: лише розташування й розмір у макеті.
+- Для екранних читачів прихована; за вимкненого руху показується стан спокою.
+
+```tsx
+import { ConnectingDots } from "@/components/ConnectingDots";
+
+<ConnectingDots />
+```
+
 ## Правила
 
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
