@@ -26,5 +26,5 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const project = findProject((await params).slug);
   if (!project) notFound();
 
-  return <ComingSoon title={project.title} activeHref="/work" />;
+  return <ComingSoon title={project.title} />;
 }

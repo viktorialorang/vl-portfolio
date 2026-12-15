@@ -63,7 +63,7 @@ import { Navigation } from "@/components/Navigation";
 <Navigation activeHref="/work" />
 \`\`\`
 
-\`activeHref\` не визначається сам: шапка сайту передає адресу поточної сторінки.
+\`activeHref\` не визначається сам. Шапка сайту його не передає: вона стоїть у \`layout.tsx\` і поточної сторінки не знає.
 `;
 
 const meta = {

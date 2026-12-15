@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  return <ComingSoon title="Work" activeHref="/work" />;
+  return <ComingSoon title="Work" />;
 }

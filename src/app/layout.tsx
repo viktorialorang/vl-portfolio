@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/sections/Header";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -10,7 +12,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      {/* Шапка й футер тут, на кожній сторінці. Сторінки їх не повторюють: docs/layout.md. */}
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

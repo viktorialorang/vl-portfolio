@@ -2,7 +2,7 @@ import { Sparkle } from "@/app/_components/Sparkle";
 import { Navigation } from "@/components/Navigation";
 
 /**
- * Шапка сайту: імʼя із зірочкою й меню. Перемикач мов (`LanguageSwitch`) поки прибраний: додати поруч із `Navigation`,
+ * Шапка сайту: імʼя із зірочкою й меню. Стоїть у `src/app/layout.tsx`, тому поточної сторінки не знає й пункт не підсвічує. Перемикач мов (`LanguageSwitch`) поки прибраний: додати поруч із `Navigation`,
  * коли буде шведська версія (див. docs/homepage.md).
  */
 // Work неактивний, доки на сторінці немає секцій робіт: тоді прибрати disabled.
@@ -12,7 +12,7 @@ const menu = [
   { label: "Contact", href: "/#contact" },
 ];
 
-export function Header({ activeHref }: { activeHref: string }) {
+export function Header() {
   return (
     <header className="border-b border-line px-6 py-2 md:px-12 md:py-4 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-wrap items-start justify-between gap-4 md:items-center">
@@ -29,7 +29,7 @@ export function Header({ activeHref }: { activeHref: string }) {
         </a>
         {/* На телефоні відкрите меню робить шапку вищою, тому імʼя й кнопка вирівняні по верху. */}
         <div className="ml-auto flex items-center gap-4 md:gap-6">
-          <Navigation items={menu} activeHref={activeHref} />
+          <Navigation items={menu} />
         </div>
       </div>
     </header>

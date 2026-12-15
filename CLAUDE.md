@@ -221,6 +221,7 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Секції сторінок лежать у `src/components/sections/`, кожна секція — окремий компонент. Вони не компоненти системи, історій у Storybook не потребують.
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 Заповнимо далі.
 
@@ -236,4 +237,5 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 ## Посилання
 
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (шапка, футер): [docs/layout.md](docs/layout.md)
 - План сайту: [План сайту-портфоліо (чернетка).md](<План сайту-портфоліо (чернетка).md>)
