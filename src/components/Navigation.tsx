@@ -15,6 +15,11 @@ export type NavigationProps = {
   items?: NavigationItem[];
   /** `href` пункту поточної сторінки. */
   activeHref?: string;
+  /**
+   * Чи згортається меню в кнопку на вузькому екрані. За замовчуванням так.
+   * З `false` пункти завжди стоять в один ряд, трохи тісніше на вузькому екрані.
+   */
+  collapsible?: boolean;
   /** Напис на кнопці меню на вузькому екрані. */
   menuLabel?: string;
   /** Назва навігації для екранних читачів. */
@@ -29,7 +34,8 @@ const defaultItems: NavigationItem[] = [
   { label: "Contact", href: "/#contact" },
 ];
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const toggleStyles =
   "inline-flex cursor-pointer items-center rounded-control p-3 text-ink transition-colors hover:bg-accent-soft md:hidden";
@@ -37,17 +43,24 @@ const toggleStyles =
 // Класи max-md: діють лише на вузькому екрані: там список стає панеллю під кнопкою.
 // Панель стоїть у потоці сторінки, тому зсуває вміст під шапкою, а не лягає поверх нього.
 const listStyles = {
+  // Не згортається: завжди один ряд.
+  inline: "flex gap-1 md:gap-2",
   base: "flex gap-2 max-md:mt-2 max-md:w-max max-md:flex-col max-md:rounded-card max-md:border max-md:border-line max-md:bg-surface max-md:p-2",
   closed: "max-md:hidden",
 };
 
 const linkStyles = {
-  base: "block rounded-control px-3 py-3 text-body font-medium transition-colors hover:bg-accent-soft hover:text-accent max-md:px-8",
+  base: "block rounded-control px-3 py-3 text-body font-medium transition-colors hover:bg-accent-soft hover:text-accent",
+  // Згортається в панель: на вузькому екрані пункти ширші.
+  panel: "max-md:px-8",
+  // Не згортається: на вузькому екрані пункти тісніші, щоб усе стояло в один ряд з іменем.
+  inline: "max-md:px-1",
   idle: "text-ink",
   active: "text-accent underline decoration-2 underline-offset-8",
 };
 
-const disabledStyles = "block cursor-default px-3 py-3 text-body font-medium text-ink-muted max-md:px-8";
+const disabledStyles =
+  "block cursor-default px-3 py-3 text-body font-medium text-ink-muted";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -69,6 +82,7 @@ function MenuIcon({ open }: { open: boolean }) {
 export function Navigation({
   items = defaultItems,
   activeHref,
+  collapsible = true,
   menuLabel = "Menu",
   ariaLabel = "Main",
   disabledLabel = "coming soon",
@@ -117,31 +131,48 @@ export function Navigation({
     <nav
       ref={navRef}
       aria-label={ariaLabel}
-      className="flex justify-end max-md:flex-col max-md:items-end"
+      className={`flex justify-end ${collapsible ? "max-md:flex-col max-md:items-end" : ""}`}
       onBlur={(event) => {
         // Фокус із клавіатури пішов далі по сторінці: меню закривається.
         // Для миші й дотику це робить обробник натискання вище.
-        if (!pointerRef.current && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        if (
+          !pointerRef.current &&
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setOpen(false);
       }}
     >
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-label={menuLabel}
-        className={`${toggleStyles} ${focusRing}`}
-        onClick={() => setOpen((value) => !value)}
+      {collapsible && (
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-label={menuLabel}
+          className={`${toggleStyles} ${focusRing}`}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <MenuIcon open={open} />
+        </button>
+      )}
+      <ul
+        id={listId}
+        className={
+          collapsible
+            ? `${listStyles.base} ${open ? "" : listStyles.closed}`
+            : listStyles.inline
+        }
       >
-        <MenuIcon open={open} />
-      </button>
-      <ul id={listId} className={`${listStyles.base} ${open ? "" : listStyles.closed}`}>
         {items.map((item) => {
           const active = item.href === activeHref;
           if (item.disabled) {
             return (
               <li key={item.href}>
-                <span title={disabledLabel} className={disabledStyles}>
+                <span
+                  title={disabledLabel}
+                  className={`${disabledStyles} ${collapsible ? linkStyles.panel : linkStyles.inline}`}
+                >
                   {item.label}
                   <span className="sr-only"> ({disabledLabel})</span>
                 </span>
@@ -155,7 +186,7 @@ export function Navigation({
               <Tag
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`${linkStyles.base} ${active ? linkStyles.active : linkStyles.idle} ${focusRing}`}
+                className={`${linkStyles.base} ${collapsible ? linkStyles.panel : linkStyles.inline} ${active ? linkStyles.active : linkStyles.idle} ${focusRing}`}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
