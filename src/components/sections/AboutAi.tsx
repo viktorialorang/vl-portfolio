@@ -3,7 +3,7 @@ export function AboutAi() {
   return (
     <section id="about-ai" aria-labelledby="about-ai-title" className="px-6 md:px-12 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-col gap-6 border-t border-line pt-6 md:flex-row lg:gap-8 lg:pt-8">
-        <h2 id="about-ai-title" className="text-title-sm md:w-1/3 lg:w-5/12 lg:text-title">
+        <h2 id="about-ai-title" className="text-title-xs md:w-1/3 md:text-title-xs-md lg:w-5/12 lg:text-title">
           Exploring design <span className="block">with <span className="text-highlight">AI</span>.</span>
         </h2>
         <div className="flex max-w-prose flex-col gap-4 text-copy text-ink-muted md:max-w-none md:flex-1 lg:gap-6 lg:text-lead">

@@ -6,7 +6,7 @@ export function AboutCta() {
     <section id="about-cta" aria-labelledby="about-cta-title" className="px-6 md:px-12 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6 border-t border-line pt-6 md:flex-row md:items-center md:justify-between lg:gap-16 lg:pt-8">
         <div className="flex max-w-prose flex-col gap-3 md:max-w-none lg:gap-4">
-          <h2 id="about-cta-title" className="text-title-sm lg:text-title">
+          <h2 id="about-cta-title" className="text-title-xs md:text-title-sm lg:text-title">
             Now, tell me about <span className="text-highlight">you</span>.
           </h2>
           <p className="text-copy text-ink-muted lg:text-lead">

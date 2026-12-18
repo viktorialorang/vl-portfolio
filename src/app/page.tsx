@@ -7,7 +7,7 @@ export default function Home() {
     <>
       {/* UX/UI work і Graphic design тимчасово прибрані: компоненти UxCases та GraphicDesign чекають вмісту. */}
       {/* Відстань між секціями: тільки gap-section. Порядок за планом сайту. */}
-      <main className="flex flex-col gap-section">
+      <main className="mb-section flex flex-col gap-section">
         <Hero />
         <About />
         <Contact />

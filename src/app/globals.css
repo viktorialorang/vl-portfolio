@@ -98,6 +98,14 @@
   --text-subtitle-lg--font-weight: 400;
 
   /* Заголовки секцій головної */
+  --text-title-xs: 1.875rem;
+  --text-title-xs--line-height: 2.1rem;
+  --text-title-xs--font-weight: 600;
+  --text-title-xs--letter-spacing: -0.03em;
+  --text-title-xs-md: 2.125rem;
+  --text-title-xs-md--line-height: 2.375rem;
+  --text-title-xs-md--font-weight: 600;
+  --text-title-xs-md--letter-spacing: -0.03em;
   --text-title-sm: 2.25rem;
   --text-title-sm--line-height: 2.5rem;
   --text-title-sm--font-weight: 600;

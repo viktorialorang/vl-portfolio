@@ -9,12 +9,12 @@ export function AboutBeyond() {
     <section id="about-beyond" aria-labelledby="about-beyond-title" className="px-6 md:px-12 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-col gap-6 border-t border-line pt-6 md:flex-row lg:gap-16 lg:pt-8">
         <div className="flex max-w-prose flex-col gap-4 md:w-5/12 md:max-w-none lg:gap-6">
-          <h2 id="about-beyond-title" className="text-title-sm lg:text-title-md">
+          <h2 id="about-beyond-title" className="text-title-xs md:text-title-xs-md lg:text-title-md">
             Away from the <span className="text-highlight">screen</span>.
           </h2>
-          <div className="flex flex-col gap-4 text-copy text-ink-muted lg:text-lead">
+          <div className="flex flex-col gap-6 text-copy text-ink-muted lg:text-lead">
             <p>A few things about me:</p>
-            <ul className="flex list-disc flex-col gap-1 pl-6">
+            <ul className="list-inside list-disc">
               <li>I enjoy discovering new places and planning trips.</li>
               <li>I’m always exploring new design tools.</li>
               <li>I speak Ukrainian, Swedish, Russian and English.</li>

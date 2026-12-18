@@ -4,7 +4,7 @@ import { Button } from "@/components/Button";
 export function ComingSoon({ title }: { title: string }) {
   return (
     <>
-      <main className="px-4 py-12">
+      <main className="mb-section px-4 py-12">
         <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6">
           <h1 className="text-section text-ink">{title}</h1>
           <p className="text-lead text-ink-muted">This page is in progress. Please check back soon.</p>

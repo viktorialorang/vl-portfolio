@@ -54,6 +54,7 @@
 - Привітання: `text-greeting-sm md:text-greeting-md lg:text-greeting xl:text-greeting-lg`.
 - Підзаголовок головного екрана: `text-subtitle-sm md:text-lead lg:text-subtitle xl:text-subtitle-lg`.
 - Заголовки секцій головної: `text-title-sm md:text-title-md lg:text-title xl:text-title-lg`.
+- Заголовки секцій сторінки «Про мене»: `text-title-xs md:text-title-xs-md lg:text-title` (`text-title-xs`: 30 px для телефона, `text-title-xs-md`: 34 px для планшета, за фреймами Figma; обидва з трекінгом −0,03 em).
 
 **Відступи:** тільки 4, 8, 12, 16, 24, 32, 48, 64 px, тобто числа 1, 2, 3, 4, 6, 8, 12, 16 (`p-4`, `gap-6`). Ще є 0.
 

@@ -13,8 +13,8 @@ export default function AboutPage() {
   return (
     <>
       {/* Блок «Як я працюю» (4–5 кроків) додамо після відповіді на питання 16 у плані. */}
-      {/* Відстань між секціями за макетами сторінки: 32 px на 375, 48 px від 768 (а не gap-section: у фреймах 36 і 48). Шапка й футер у layout.tsx. */}
-      <main className="flex flex-col gap-8 md:gap-12">
+      {/* Відстань між секціями за макетами сторінки: 32 px на 375, 48 px від 768 (а не gap-section: у фреймах 36 і 48). Відступ до футера 32 px на 375 і 48 px від 768 (у фреймах 40 і 48), а не 96 px, як на інших сторінках. Шапка й футер у layout.tsx. */}
+      <main className="mb-8 flex flex-col gap-8 md:mb-12 md:gap-12">
         <AboutIntro />
         <AboutJourney />
         <AboutAi />

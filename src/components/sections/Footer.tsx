@@ -14,7 +14,7 @@ const linkStyles =
 /** Підвал сайту. Behance поки неактивний: посилання додамо, коли підтвердиться адреса профілю. */
 export function Footer() {
   return (
-    <footer className="mt-section border-t border-line px-6 pt-8 pb-4 md:px-12 lg:px-16">
+    <footer className="border-t border-line px-6 pt-8 pb-4 md:px-12 lg:px-16">
       <div className="mx-auto flex w-full max-w-content flex-col gap-4">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-1">

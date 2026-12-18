@@ -9,7 +9,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Шапка й футер у layout.tsx. */}
-      <main>
+      <main className="mb-section">
         <ContactPageSection />
       </main>
     </>
