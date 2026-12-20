@@ -9,8 +9,8 @@ export type WorkCardProps = {
   description: string;
   /** Мітки роботи одним рядком, наприклад «UX/UI · Mobile app». */
   tags?: string;
-  /** Імпортована картинка обкладинки. Поки її немає, показується світла заглушка. */
-  cover?: StaticImageData;
+  /** Картинка обкладинки: імпортована або адреса з `public/` (кейси Keystatic). Поки її немає, показується світла заглушка. */
+  cover?: StaticImageData | string;
   /** `default`: пропорція `aspect-cover`. `compact`: `aspect-cover-compact` для вузьких карток. */
   coverSize?: "default" | "compact";
   /** Опис обкладинки. Лишай порожнім, якщо вона лише прикрашає й нічого не додає до назви. */
@@ -64,6 +64,8 @@ export function WorkCard({
           <Image
             src={cover}
             alt={coverAlt}
+            // Для адреси з public/ Next.js не знає розмірів картинки. Пропорцію все одно задає клас.
+            {...(typeof cover === "string" && { width: 768, height: 480 })}
             sizes="(min-width: 768px) 33vw, 100vw"
             className={`${coverStyles.base} ${coverSizes[coverSize]}`}
           />

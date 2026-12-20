@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Sparkle } from "@/app/_components/Sparkle";
 
-// Work неактивний, доки на сторінці немає секцій робіт: тоді прибрати disabled.
 const sections = [
-  { label: "Work", href: "/work", disabled: true },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -40,16 +39,9 @@ export function Footer() {
             <ul className="flex gap-6">
               {sections.map((section) => (
                 <li key={section.href}>
-                  {section.disabled ? (
-                    <span title="coming soon" className="inline-flex cursor-default items-center py-3 text-body font-medium text-ink-muted">
-                      {section.label}
-                      <span className="sr-only"> (coming soon)</span>
-                    </span>
-                  ) : (
-                    <Link href={section.href} className={linkStyles}>
-                      {section.label}
-                    </Link>
-                  )}
+                  <Link href={section.href} className={linkStyles}>
+                    {section.label}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "../../_components/ComingSoon";
+import { CaseGrid } from "../../_components/CaseGrid";
+import { listCaseCards } from "../../_data/cases";
 
-// Тимчасова сторінка: пошуковим системам її не показуємо.
 export const metadata: Metadata = {
   title: "Work · Viktoria Lorang",
-  robots: { index: false },
+  description: "UX/UI case studies and graphic design work by Viktoria Lorang.",
 };
 
-export default function WorkPage() {
-  return <ComingSoon title="Work" />;
+export const instant = false;
+
+export default async function WorkPage() {
+  const cases = await listCaseCards();
+
+  return (
+    <main className="mb-section px-6 pt-12 md:px-12 md:pt-16 lg:px-16">
+      <div className="mx-auto flex w-full max-w-content flex-col gap-6 lg:gap-8">
+        <h1 className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg">Work</h1>
+        <CaseGrid cases={cases} headingLevel={2} />
+      </div>
+    </main>
+  );
 }

@@ -15,6 +15,25 @@ export async function listCaseSlugs() {
     .map(({ slug }) => slug);
 }
 
+/** Опубліковані кейси для карток, у порядку з поля Order. */
+export async function listCaseCards() {
+  "use cache";
+  if (process.env.NODE_ENV === "development") cacheLife("seconds");
+
+  const cases = await reader.collections.work.all();
+  return cases
+    .filter(({ entry }) => !entry.draft)
+    .sort((a, b) => a.entry.order - b.entry.order)
+    .map(({ slug, entry }) => ({
+      slug,
+      title: entry.title,
+      summary: entry.summary,
+      tags: [...entry.tags],
+      cover: entry.cover,
+      coverAlt: entry.coverAlt,
+    }));
+}
+
 /** Кейс за адресою або null (немає чи чернетка). `body` — готове дерево Markdoc, порожній текст дає `hasBody: false`. */
 export async function readCase(slug: string) {
   "use cache";

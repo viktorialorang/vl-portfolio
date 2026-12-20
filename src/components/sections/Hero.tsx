@@ -17,10 +17,7 @@ export function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap items-start gap-x-4 gap-y-4 md:gap-x-8">
-            {/* Неактивна, доки на сторінці немає секцій робіт: тоді прибрати disabled і задати href="/work". */}
-            <Button disabled disabledReason="Work is coming soon.">
-              View my work
-            </Button>
+            <Button href="/work">View my work</Button>
             <Button href="/contact" variant="text">
               Get in touch
             </Button>
