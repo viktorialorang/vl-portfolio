@@ -247,6 +247,7 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 - `/work` показує всі опубліковані кейси, головна — перші три з міткою `UX/UI`; порядок задає Order.
 - Адмінка `/keystatic` на опублікованому сайті працює в GitHub-режимі: кожне збереження — коміт у репозиторій `viktorialorang/vl-portfolio`. Працюємо в `main`, окремих гілок в адмінці не створюємо.
 - Локально (`npm run dev`) режим локальний: правки лишаються у файлах, щоб вони зʼявилися на сайті, їх треба закомітити й запушити. GitHub-режим локально вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` при запуску dev.
+- Превʼю чернеток: кнопка Preview біля кейсу в адмінці (`previewUrl` у `keystatic.config.ts`) веде на `/api/preview?slug=...`. Маршрут пускає лише того, хто увійшов в адмінку й має доступ на запис до репозиторію (перевіряє токен із cookie `keystatic-gh-access-token`), вмикає Draft Mode і відкриває кейс. У превʼю кейс читається з GitHub (`src/app/_data/preview.ts`), тож чернетки й свіжі правки видно до деплою; нагорі плашка з кнопкою Exit preview (`src/app/_components/PreviewBanner.tsx`). Без превʼю чернеток ніде не видно. Превʼю є лише для сторінки кейсу, не для списків.
 - Змінні для GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (для сайту — в налаштуваннях Vercel). Без них збірка проходить, а API адмінки на сайті відповідає 503.
 
 ## Посилання

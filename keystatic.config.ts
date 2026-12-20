@@ -5,12 +5,15 @@ const images = { directory: "public/images/work", publicPath: "/images/work/" };
 
 // GitHub-режим на опублікованому сайті (кожне збереження — коміт у репозиторій). Локально правки
 // записуються у файли на диску, якщо dev не запущено з NEXT_PUBLIC_KEYSTATIC_GITHUB=1.
+// Репозиторій із вмістом: його ж читає превʼю чернеток (src/app/_data/preview.ts).
+export const githubRepo = { owner: "viktorialorang", name: "vl-portfolio" };
+
 const useGitHub =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
 export default config({
   storage: useGitHub
-    ? { kind: "github", repo: { owner: "viktorialorang", name: "vl-portfolio" } }
+    ? { kind: "github", repo: githubRepo }
     : { kind: "local" },
   locale: "en-US",
   collections: {
@@ -18,6 +21,8 @@ export default config({
       label: "Work",
       slugField: "slug",
       path: "content/cases/*",
+      // Кнопка «Preview» в адмінці відкриває кейс, зокрема чернетку, у режимі превʼю: src/app/api/preview/route.ts.
+      previewUrl: "/api/preview?slug={slug}",
       format: { contentField: "content" },
       entryLayout: "content",
       columns: ["title", "order", "draft"],
