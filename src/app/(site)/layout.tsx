@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { fontVariables } from "./fonts";
-import "./globals.css";
+import { fontVariables } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Viktoria Lorang",
@@ -14,7 +15,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables}>
       {/* Шапка й футер тут, на кожній сторінці. Сторінки їх не повторюють: docs/layout.md. */}
       <body>
-        <Header />
+        {/* Suspense: на адресах, невідомих наперед, меню читає адресу вже в браузері. */}
+        <Suspense>
+          <Header />
+        </Suspense>
         {children}
         <Footer />
       </body>

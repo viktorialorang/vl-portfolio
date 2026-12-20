@@ -2,7 +2,7 @@ import { Sparkle } from "@/app/_components/Sparkle";
 import { Navigation } from "@/components/Navigation";
 
 /**
- * Шапка сайту: імʼя із зірочкою й меню. Стоїть у `src/app/layout.tsx`, тому поточної сторінки не знає й пункт не підсвічує. Перемикач мов (`LanguageSwitch`) поки прибраний: додати поруч із `Navigation`,
+ * Шапка сайту: імʼя із зірочкою й меню. Стоїть у `src/app/(site)/layout.tsx`, тому поточної сторінки не знає й пункт не підсвічує. Перемикач мов (`LanguageSwitch`) поки прибраний: додати поруч із `Navigation`,
  * коли буде шведська версія (див. docs/homepage.md).
  */
 // Work неактивний, доки на сторінці немає секцій робіт: тоді прибрати disabled.

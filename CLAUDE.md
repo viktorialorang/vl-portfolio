@@ -139,7 +139,7 @@ import { Navigation } from "@/components/Navigation";
 - `coverSize`: `default` (`aspect-cover`) або `compact` (`aspect-cover-compact`, вузькі картки). На головній обидва ряди мають по три картки з `default`.
 - `coverAlt`: за замовчуванням порожній; заповнюй, якщо картинка щось додає до назви.
 - `headingLevel`: `3` (за замовчуванням) або `2`, залежно від місця на сторінці.
-- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` і підключаються в `src/app/_data/projects.ts`. Зараз обкладинок на сайті немає: усі картки показують заглушки. `src/assets/hero-illustration.jpg` — колишня ілюстрація головного екрана; тепер потрібна лише для прикладу в історії картки.
+- Обкладинки робіт називаються `src/assets/cover-<slug>.jpg` (картки поки не беруть обкладинку з кейсів Keystatic). Зараз обкладинок на сайті немає: усі картки показують заглушки. `src/assets/hero-illustration.jpg` — колишня ілюстрація головного екрана; тепер потрібна лише для прикладу в історії картки.
 
 ```tsx
 import cover from "@/assets/hero-illustration.jpg";
@@ -223,7 +223,8 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Секції сторінок лежать у `src/components/sections/`, кожна секція — окремий компонент. Вони не компоненти системи, історій у Storybook не потребують.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
+- Кореневих layout два: сайт `src/app/(site)/layout.tsx` і адмінка `src/app/(keystatic)/layout.tsx`. Нові сторінки сайту клади в `src/app/(site)/`. 404 для невідомих адрес: `src/app/global-not-found.tsx`.
 
 Заповнимо далі.
 
@@ -235,6 +236,17 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 - Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, для сайту в налаштуваннях проєкту на Vercel. У код і в Git його не записуємо.
 - Файли `.env*` не відкриваємо й не читаємо.
 - Відправник `onboarding@resend.dev` тестовий: листи доходять лише на пошту, на яку зареєстровано Resend.
+
+## Кейси (Keystatic)
+
+- Конфіг і схема колекції «Work»: `keystatic.config.ts`.
+- Кейси: файли `content/cases/*.mdoc`; імʼя файлу — це slug (адреса `/work/<slug>`).
+- Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/`, теку з slug Keystatic додає сам.
+- Читання кейсів: `src/app/_data/cases.ts`; сторінка кейсу `src/app/(site)/work/[slug]/page.tsx`. Чернетки на сайті не показуються.
+- Поле Order має бути унікальним: Keystatic цього не перевіряє.
+- Адмінка `/keystatic` на опублікованому сайті працює в GitHub-режимі: кожне збереження — коміт у репозиторій `viktorialorang/vl-portfolio`. Працюємо в `main`, окремих гілок в адмінці не створюємо.
+- Локально (`npm run dev`) режим локальний: правки лишаються у файлах, щоб вони зʼявилися на сайті, їх треба закомітити й запушити. GitHub-режим локально вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` при запуску dev.
+- Змінні для GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (для сайту — в налаштуваннях Vercel). Без них збірка проходить, а API адмінки на сайті відповідає 503.
 
 ## Посилання
 

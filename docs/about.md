@@ -1,10 +1,10 @@
 # Сторінка «Про мене» — Viktoria Lorang
 
-**Адреса:** `/about`. **Файли:** `src/app/about/page.tsx` (збирає сторінку) і п'ять секцій у `src/components/sections/` (`AboutIntro`, `AboutJourney`, `AboutAi`, `AboutBeyond`, `AboutCta`).  
+**Адреса:** `/about`. **Файли:** `src/app/(site)/about/page.tsx` (збирає сторінку) і п'ять секцій у `src/components/sections/` (`AboutIntro`, `AboutJourney`, `AboutAi`, `AboutBeyond`, `AboutCta`).  
 **Оновлено:** 15 грудня 2026: сторінку зібрано за фреймами Figma [233:657](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=233-657) (десктоп 1440), [243:687](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=243-687) (планшет 768) і [243:774](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=243-774) (мобільний 375).  
 **Призначення:** за хвилину розповісти, хто я, як я прийшла в UX/UI і чим займаюся поза екраном, і привести до контакту.
 
-Шапка й футер стоять у `src/app/layout.tsx` і описані в [layout.md](layout.md), на цій сторінці їх немає. Тексти наведено англійською й дослівно з фреймів. Значення токенів задані тільки в `@theme` у `src/app/globals.css`. Якщо Figma або старий план суперечать цьому документу, діє документ.
+Шапка й футер стоять у `src/app/(site)/layout.tsx` і описані в [layout.md](layout.md), на цій сторінці їх немає. Тексти наведено англійською й дослівно з фреймів. Значення токенів задані тільки в `@theme` у `src/app/globals.css`. Якщо Figma або старий план суперечать цьому документу, діє документ.
 
 ## 1. Секції
 

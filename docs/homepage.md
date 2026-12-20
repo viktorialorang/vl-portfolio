@@ -54,11 +54,11 @@
 
 ## 3. Опис секцій
 
-Шапка й футер лежать у `src/app/layout.tsx`, а не в `page.tsx`; їхній опис у [docs/layout.md](layout.md).
+Шапка й футер лежать у `src/app/(site)/layout.tsx`, а не в `page.tsx`; їхній опис у [docs/layout.md](layout.md).
 
 ### 1. Header
 
-Навігація (шапка) і футер описані в [docs/layout.md](layout.md): вони стоять у `src/app/layout.tsx` і є на кожній сторінці.
+Навігація (шапка) і футер описані в [docs/layout.md](layout.md): вони стоять у `src/app/(site)/layout.tsx` і є на кожній сторінці.
 
 ### 2. Hero — `hero`
 
@@ -136,7 +136,7 @@ My approach combines user-centered thinking, visual communication and an underst
 
 ### 7. Footer
 
-Навігація (шапка) і футер описані в [docs/layout.md](layout.md): вони стоять у `src/app/layout.tsx` і є на кожній сторінці.
+Навігація (шапка) і футер описані в [docs/layout.md](layout.md): вони стоять у `src/app/(site)/layout.tsx` і є на кожній сторінці.
 
 ## 4. Стан реалізації
 
@@ -162,7 +162,7 @@ My approach combines user-centered thinking, visual communication and an underst
 | `CLAUDE.md` | на головному екрані `WireToUi` і `CatYarn` |
 | `CLAUDE.md` | обкладинка 5:2; `WorkCard` завжди посилання |
 | `CLAUDE.md` | на головній обидва ряди по три картки `WorkCard` |
-| `src/app/_data/projects.ts` | інші описи, «Workout booking» замість «FitGroup Booking», мітка «Redesign» |
+| `content/cases/*.mdoc` (раніше `projects.ts`) | інші описи, «Workout booking» замість «FitGroup Booking», мітка «Redesign» |
 | `Navigation`, `CLAUDE.md` | меню Work / About / Contact замість Home / Work / Contact me |
 | План сайту | графічний дизайн — кейси на сторінці Work |
 | План сайту | у контактах також CV |

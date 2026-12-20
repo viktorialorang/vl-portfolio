@@ -1,10 +1,10 @@
 # Сторінка «Контакти» — Viktoria Lorang
 
-**Адреса:** `/contact`. **Файли:** `src/app/contact/page.tsx` (збирає сторінку), секція `src/components/sections/ContactPageSection.tsx`, блок контакту `src/app/_components/ContactSection.tsx` (спільний із головною), форма `src/app/_components/ContactForm.tsx`, тексти й перевірка полів `src/app/_data/contact.ts`, серверна дія `src/app/_actions/contact.ts`.  
+**Адреса:** `/contact`. **Файли:** `src/app/(site)/contact/page.tsx` (збирає сторінку), секція `src/components/sections/ContactPageSection.tsx`, блок контакту `src/app/_components/ContactSection.tsx` (спільний із головною), форма `src/app/_components/ContactForm.tsx`, тексти й перевірка полів `src/app/_data/contact.ts`, серверна дія `src/app/_actions/contact.ts`.  
 **Оновлено:** 15 грудня 2026: сторінку зібрано за десктопним фреймом Figma [239:1208](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=239-1208). Мобільного й планшетного фреймів для контактів немає: ці ширини виведено з наявних правил.  
 **Призначення:** щоб рекрутер або дизайн-команда могли написати мені одним кроком: через форму, пошту чи LinkedIn.
 
-Шапка й футер стоять у `src/app/layout.tsx` і описані в [layout.md](layout.md), на цій сторінці їх немає. Тексти наведено англійською й дослівно. Значення токенів задані тільки в `@theme` у `src/app/globals.css`. Якщо Figma або старий план суперечать цьому документу, діє документ.
+Шапка й футер стоять у `src/app/(site)/layout.tsx` і описані в [layout.md](layout.md), на цій сторінці їх немає. Тексти наведено англійською й дослівно. Значення токенів задані тільки в `@theme` у `src/app/globals.css`. Якщо Figma або старий план суперечать цьому документу, діє документ.
 
 ## 1. Секції
 

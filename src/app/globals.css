@@ -354,3 +354,34 @@
     opacity: 1;
   }
 }
+
+/* Текст кейсу з Keystatic (/work/[slug]): HTML приходить із Markdoc, тож стилі задаємо тут. */
+@layer components {
+  .case-body {
+    @apply flex max-w-prose flex-col gap-4 text-copy text-ink;
+  }
+  .case-body article {
+    @apply flex flex-col gap-4;
+  }
+  .case-body h2 {
+    @apply pt-4 text-section;
+  }
+  .case-body h3 {
+    @apply pt-2 text-heading;
+  }
+  .case-body ul {
+    @apply list-disc pl-6;
+  }
+  .case-body ol {
+    @apply list-decimal pl-6;
+  }
+  .case-body a {
+    @apply text-accent underline;
+  }
+  .case-body strong {
+    @apply font-semibold;
+  }
+  .case-body img {
+    @apply h-auto w-full rounded-media;
+  }
+}
