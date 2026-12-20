@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | Header | не потрібен | у `layout.tsx`, див. [layout.md](layout.md) | — |
 | 2 | Hero | `hero` | `Button` (`primary`, `text`) | повної ширини лише тоді, коли кнопки не стають у ряд |
-| 3 | UX/UI work | `work` | `WorkCard` | неклікабельного стану, пропорції 16:10 |
+| 3 | UX/UI work | `work` | `WorkCard` | нічого |
 | 4 | Graphic design | `graphic-design` | готового немає | прев’ю роботи без посилання, пропорції 4:3 |
 | 5 | About me | `about` | `Button` | нічого |
 | 6 | Contact | `contact` | `FormField`, `Button` | зведення помилок і повідомлень про результат як компонентів |
@@ -150,7 +150,7 @@ My approach combines user-centered thinking, visual communication and an underst
 1. CV: кнопка Download CV вимкнена («CV is coming soon.»), PDF лежить локально в `private/` (Git ігнорує). Перед публікацією прибрати адресу й телефон та виправити «commingsoom» біля Plan & Travel.
 
 **Не реалізовано:**
-- пропорція обкладинки 16:10 і самі обкладинки кейсів;
+- обкладинки кейсів (є лише в Plan & Travel); пропорція 16:10 вже в токені `aspect-cover`;
 - вступ, роботи й сітка Graphic design (є лише заголовок), токен 4:3, зображення робіт;
 - підтвердження ключа Resend у Vercel і тест форми на опублікованому сайті;
 - шведська версія з перемикачем мов, посилання на Behance.
@@ -160,7 +160,7 @@ My approach combines user-centered thinking, visual communication and an underst
 | Джерело | Розбіжність |
 |---|---|
 | `CLAUDE.md` | на головному екрані `WireToUi` і `CatYarn` |
-| `CLAUDE.md` | обкладинка 5:2; `WorkCard` завжди посилання |
+| `CLAUDE.md` | `WorkCard` завжди посилання |
 | `CLAUDE.md` | на головній обидва ряди по три картки `WorkCard` |
 | `content/cases/*.mdoc` (раніше `projects.ts`) | інші описи, «Workout booking» замість «FitGroup Booking», мітка «Redesign» |
 | `Navigation`, `CLAUDE.md` | меню Work / About / Contact замість Home / Work / Contact me |

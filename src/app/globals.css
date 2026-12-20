@@ -160,7 +160,7 @@
   /* Пропорції картинок */
   --aspect-*: initial;
   --aspect-portrait: 4 / 5;
-  --aspect-cover: 5 / 2;
+  --aspect-cover: 16 / 10;
   --aspect-cover-compact: 11 / 6;
 }
 
