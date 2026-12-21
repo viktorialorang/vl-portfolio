@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import * as React from "react";
 import { AboutCta } from "@/components/sections/AboutCta";
+import { MoreWork } from "@/components/sections/MoreWork";
 import { ComingSoon } from "../../../_components/ComingSoon";
 import { listCaseSlugs, readCase } from "../../../_data/cases";
 import { readCasePreview } from "../../../_data/preview";
@@ -46,6 +47,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   if (!entry.hasBody && !preview) {
     return (
       <ComingSoon title={entry.title}>
+        <MoreWork current={slug} />
         <AboutCta />
       </ComingSoon>
     );
@@ -79,6 +81,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </div>
         </article>
       </div>
+      <MoreWork current={slug} />
       {/* Заклик до зв'язку в кінці кожної роботи: той самий блок, що на сторінці «Про мене». */}
       <AboutCta />
     </main>
