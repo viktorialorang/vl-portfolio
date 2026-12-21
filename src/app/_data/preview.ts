@@ -19,9 +19,12 @@ const rawImage = (src: string) =>
 function rewriteImages(node: unknown): void {
   if (Array.isArray(node)) return node.forEach(rewriteImages);
   if (!node || typeof node !== "object") return;
-  const tag = node as { name?: unknown; attributes?: { src?: unknown }; children?: unknown };
+  const tag = node as { name?: unknown; attributes?: { src?: unknown; srcSet?: unknown }; children?: unknown };
   if (tag.name === "img" && typeof tag.attributes?.src === "string") {
     tag.attributes.src = rawImage(tag.attributes.src);
+  }
+  if (tag.name === "source" && typeof tag.attributes?.srcSet === "string") {
+    tag.attributes.srcSet = rawImage(tag.attributes.srcSet);
   }
   rewriteImages(tag.children);
 }
