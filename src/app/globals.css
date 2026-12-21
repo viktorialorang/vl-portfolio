@@ -358,10 +358,17 @@
 /* Текст кейсу з Keystatic (/work/[slug]): HTML приходить із Markdoc, тож стилі задаємо тут. */
 @layer components {
   .case-body {
-    @apply flex max-w-prose flex-col gap-4 text-copy text-ink;
+    @apply flex flex-col gap-4 text-copy text-ink;
   }
   .case-body article {
     @apply flex flex-col gap-4;
+  }
+  /* Текст і звичайні картинки тримаються ширини рядка; картинка з «-wide» в назві файлу займає всю ширину сторінки. */
+  .case-body article > * {
+    @apply w-full max-w-prose;
+  }
+  .case-body article > p:has(img[src*="-wide."]) {
+    @apply max-w-none;
   }
   .case-body h2 {
     @apply pt-4 text-section;

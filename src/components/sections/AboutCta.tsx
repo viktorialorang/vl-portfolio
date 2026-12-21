@@ -7,10 +7,10 @@ export function AboutCta() {
       <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6 border-t border-line pt-6 md:flex-row md:items-center md:justify-between lg:gap-16 lg:pt-8">
         <div className="flex max-w-prose flex-col gap-3 md:max-w-none lg:gap-4">
           <h2 id="about-cta-title" className="text-title-xs md:text-title-sm lg:text-title">
-            Now, tell me about <span className="text-highlight">you</span>.
+            Let’s create something <span className="text-highlight">meaningful</span>.
           </h2>
           <p className="text-copy text-ink-muted lg:text-lead">
-            I’d love to hear about your team, your ideas or the problem you’re trying to solve.
+            I’m open to UX/UI, product and web design opportunities in Karlstad and beyond. Whether you’re hiring or have a project in mind, I’d love to hear from you.
           </p>
         </div>
         <div className="shrink-0">

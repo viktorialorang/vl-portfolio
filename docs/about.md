@@ -114,8 +114,8 @@ For this portfolio, I’m exploring AI-assisted development to connect Figma des
 
 ### 5. Contact CTA — `about-cta`
 
-**Зміст:** H2 **Now, tell me about you.** («you» кольором `highlight`).  
-**I’d love to hear about your team, your ideas or the problem you’re trying to solve.**  
+**Зміст:** H2 **Let’s create something meaningful.** («meaningful» кольором `highlight`).  
+**I’m open to UX/UI, product and web design opportunities in Karlstad and beyond. Whether you’re hiring or have a project in mind, I’d love to hear from you.**  
 Кнопка **Get in touch** (`Button`, `primary`) → `/contact`.
 
 - **375:** одна колонка: заголовок, текст, кнопка під ними (`gap-6`).
