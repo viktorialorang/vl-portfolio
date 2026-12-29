@@ -9,6 +9,7 @@
 - Next.js (App Router)
 - TypeScript
 - Tailwind CSS
+- GSAP (анімації)
 
 ## Робота з Git
 
@@ -218,6 +219,16 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 
 <ConnectingDots />
 ```
+
+## Анімації
+
+- Для анімацій на сайті (поява блоків при скролі, послідовна поява карток тощо) використовуємо GSAP (`gsap`, `@gsap/react`); інших бібліотек анімацій не додаємо.
+- Код анімацій лежить у `src/app/_animations/`. Секції, сторінки й компоненти лише обгортають ним свій вміст.
+- `gsap`, `ScrollTrigger` і `useGSAP` імпортуй із `src/app/_animations/gsap.ts`: плагіни реєструються тільки там.
+- Анімації працюють лише в клієнтських компонентах (`"use client"`), через `useGSAP` зі `scope`. Секції й сторінки лишаються серверними.
+- За увімкненого зменшення руху (`prefers-reduced-motion`) нічого не рухається, вміст видно одразу (`gsap.matchMedia()`).
+- Наявні CSS-переходи й анімації (`wire-to-ui-*`, наведення на картки) лишаються в CSS, на GSAP їх не переписуємо.
+- Перед роботою з GSAP переглянь скіли `gsap-react` і `gsap-scrolltrigger`.
 
 ## Правила
 
