@@ -1,3 +1,4 @@
+import { Intro } from "@/app/_animations/Intro";
 import { Button } from "@/components/Button";
 
 /** Тимчасова сторінка, поки справжнього вмісту немає. */
@@ -14,13 +15,21 @@ export function ComingSoon({
   return (
     <>
       <main className="mb-section flex flex-col gap-16 py-12">
-        <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6 px-4">
-          <h1 className="text-section text-ink">{title}</h1>
-          <p className="text-lead text-ink-muted">{text}</p>
-          <Button variant="secondary" href="/">
-            Back to home
-          </Button>
-        </div>
+        <Intro>
+          <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6 px-4">
+            <h1 data-intro="title" className="text-section text-ink">
+              {title}
+            </h1>
+            <p data-intro="text" className="text-lead text-ink-muted">
+              {text}
+            </p>
+            <div data-intro="action">
+              <Button variant="secondary" href="/">
+                Back to home
+              </Button>
+            </div>
+          </div>
+        </Intro>
         {children}
       </main>
     </>

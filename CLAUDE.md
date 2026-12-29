@@ -227,6 +227,7 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 - `gsap`, `ScrollTrigger` і `useGSAP` імпортуй із `src/app/_animations/gsap.ts`: плагіни реєструються тільки там.
 - Анімації працюють лише в клієнтських компонентах (`"use client"`), через `useGSAP` зі `scope`. Секції й сторінки лишаються серверними.
 - За увімкненого зменшення руху (`prefers-reduced-motion`) нічого не рухається, вміст видно одразу (`gsap.matchMedia()`).
+- Вихід першого екрана: обгортка `Intro` (`src/app/_animations/Intro.tsx`) і атрибути `data-intro` (`label`, `title`, `text`, `action`, `card`, `media`); увесь вихід до 1,5 с. Приховування до старту задане в `globals.css`. `data-intro` став лише всередині `Intro`.
 - Наявні CSS-переходи й анімації (`wire-to-ui-*`, наведення на картки) лишаються в CSS, на GSAP їх не переписуємо.
 - Перед роботою з GSAP переглянь скіли `gsap-react` і `gsap-scrolltrigger`.
 

@@ -7,6 +7,7 @@ import { cache } from "react";
 import * as React from "react";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { MoreWork } from "@/components/sections/MoreWork";
+import { Intro } from "../../../_animations/Intro";
 import { ComingSoon } from "../../../_components/ComingSoon";
 import { listCaseSlugs, readCase } from "../../../_data/cases";
 import { readCasePreview } from "../../../_data/preview";
@@ -46,7 +47,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   if (!entry) notFound();
   if (!entry.hasBody && !preview) {
     return (
-      <ComingSoon title={entry.title}>
+      <ComingSoon key={slug} title={entry.title}>
         <MoreWork current={slug} />
         <AboutCta />
       </ComingSoon>
@@ -57,29 +58,42 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   return (
     <main className="mb-section flex flex-col gap-16 pt-12 md:pt-16">
       <div className="px-6 md:px-12 lg:px-16">
-        <article className="mx-auto flex w-full max-w-content flex-col gap-8">
-          <header className="flex max-w-prose flex-col gap-4">
-            {facts && <p className="text-caption text-ink-muted">{facts}</p>}
-            <h1 className="text-title-xs md:text-title-xs-md lg:text-title">{entry.title}</h1>
-            {entry.summary && <p className="text-lead text-ink-muted">{entry.summary}</p>}
-          </header>
-          {entry.cover && (
-            <div className="relative aspect-cover overflow-hidden rounded-media">
-              <Image
-                src={entry.cover}
-                alt={entry.coverAlt}
-                fill
-                sizes="(min-width: 1280px) 1152px, 100vw"
-                className="object-cover"
-                // У превʼю картинка ще не задеплоєна й лежить на GitHub: оптимізатор сайту її не бачить.
-                unoptimized={entry.cover.startsWith("http")}
-              />
+        {/* key: інший кейс отримує нову розмітку, а не підправлену після поділу заголовка на слова. */}
+        <Intro key={slug}>
+          <article className="mx-auto flex w-full max-w-content flex-col gap-8">
+            <header className="flex max-w-prose flex-col gap-4">
+              {facts && (
+                <p data-intro="label" className="text-caption text-ink-muted">
+                  {facts}
+                </p>
+              )}
+              <h1 data-intro="title" className="text-title-xs md:text-title-xs-md lg:text-title">
+                {entry.title}
+              </h1>
+              {entry.summary && (
+                <p data-intro="text" className="text-lead text-ink-muted">
+                  {entry.summary}
+                </p>
+              )}
+            </header>
+            {entry.cover && (
+              <div data-intro="media" className="relative aspect-cover overflow-hidden rounded-media">
+                <Image
+                  src={entry.cover}
+                  alt={entry.coverAlt}
+                  fill
+                  sizes="(min-width: 1280px) 1152px, 100vw"
+                  className="object-cover"
+                  // У превʼю картинка ще не задеплоєна й лежить на GitHub: оптимізатор сайту її не бачить.
+                  unoptimized={entry.cover.startsWith("http")}
+                />
+              </div>
+            )}
+            <div className="case-body">
+              {Markdoc.renderers.react(entry.body, React)}
             </div>
-          )}
-          <div className="case-body">
-            {Markdoc.renderers.react(entry.body, React)}
-          </div>
-        </article>
+          </article>
+        </Intro>
       </div>
       <MoreWork current={slug} />
       {/* Заклик до зв'язку в кінці кожної роботи: той самий блок, що на сторінці «Про мене». */}

@@ -355,6 +355,23 @@
   }
 }
 
+/*
+  Вихід першого екрана (src/app/_animations/Intro.tsx): елементи з data-intro сховані ще до запуску скрипту.
+  Якщо скрипт так і не запустився, через 4 секунди вони зʼявляються самі.
+*/
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro]:not([data-intro-run]) {
+    opacity: 0;
+    animation: intro-fallback 0s 4s forwards;
+  }
+}
+
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
 /* Текст кейсу з Keystatic (/work/[slug]): HTML приходить із Markdoc, тож стилі задаємо тут. */
 @layer components {
   .case-body {

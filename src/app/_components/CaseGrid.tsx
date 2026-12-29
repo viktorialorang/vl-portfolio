@@ -5,14 +5,17 @@ import type { listCaseCards } from "../_data/cases";
 export function CaseGrid({
   cases,
   headingLevel,
+  intro = false,
 }: {
   cases: Awaited<ReturnType<typeof listCaseCards>>;
   headingLevel: 2 | 3;
+  /** Картки входять у вихід першого екрана (лише всередині `Intro`). */
+  intro?: boolean;
 }) {
   return (
     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:gap-8">
       {cases.map((entry) => (
-        <li key={entry.slug}>
+        <li key={entry.slug} data-intro={intro ? "card" : undefined}>
           <WorkCard
             title={entry.title}
             description={entry.summary}

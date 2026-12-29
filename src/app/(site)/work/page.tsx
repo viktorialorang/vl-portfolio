@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Intro } from "../../_animations/Intro";
 import { CaseGrid } from "../../_components/CaseGrid";
 import { listCaseCards } from "../../_data/cases";
 
@@ -14,10 +15,14 @@ export default async function WorkPage() {
 
   return (
     <main className="mb-section px-6 pt-12 md:px-12 md:pt-16 lg:px-16">
-      <div className="mx-auto flex w-full max-w-content flex-col gap-6 lg:gap-8">
-        <h1 className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg">Work</h1>
-        <CaseGrid cases={cases} headingLevel={2} />
-      </div>
+      <Intro>
+        <div className="mx-auto flex w-full max-w-content flex-col gap-6 lg:gap-8">
+          <h1 data-intro="title" className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg">
+            Work
+          </h1>
+          <CaseGrid cases={cases} headingLevel={2} intro />
+        </div>
+      </Intro>
     </main>
   );
 }
