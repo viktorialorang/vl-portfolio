@@ -137,7 +137,6 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
       width = canvas?.clientWidth ?? 0;
       height = width * ratio;
       if (!canvas || !context || width === 0) return;
-      canvas.style.height = `${height}px`;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -186,5 +185,13 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`block w-full ${className}`} />;
+  // Пропорція задана одразу, щоб місце під малюнок було ще до скрипта і сторінка не стрибала.
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`block w-full ${className}`}
+      style={{ aspectRatio: 1 / ratio }}
+    />
+  );
 }
