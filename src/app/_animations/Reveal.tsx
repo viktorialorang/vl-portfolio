@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, SplitText, useGSAP } from "./gsap";
+import { gsap, ScrollTrigger, useGSAP } from "./gsap";
 
 const STAGGER = 0.12; // пауза між сусідніми елементами, що зʼявляються разом
 const CARD_STAGGER = 0.25; // картки кейсів: більша пауза, щоб було видно, що вони виходять одна за одною
 
 /**
  * Поява при скролі. Елементи всередині позначаються атрибутом `data-reveal`:
- * "title" (по словах), "item" (виїжджає знизу), "card" (так само, але з більшою паузою між картками), "list" (рядки по черзі), "line" (малюється зліва направо)
+ * "title" і "item" (виїжджають знизу цілим блоком), "card" (так само, але з більшою паузою між картками), "list" (рядки по черзі), "line" (малюється зліва направо)
  * і "photo" (розкривається згори вниз). Текст кейсу (`.case-body`) позначати не треба.
  * `data-parallax` на обгортці фото трохи зсуває його за скролом (батьківський блок має `overflow-hidden`).
  * Кожен елемент зʼявляється один раз: показаний не ховається, навіть коли повертаєшся на сторінку.
@@ -51,25 +51,7 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
           const done = () => el.setAttribute("data-reveal-done", "");
           const kind = el.dataset.reveal;
 
-          if (kind === "title") {
-            const split = SplitText.create(el, { type: "words" });
-            gsap.fromTo(
-              split.words,
-              { opacity: 0, ...(!reduce && { y: 32 }) },
-              {
-                opacity: 1,
-                ...(!reduce && { y: 0 }),
-                duration: 0.55,
-                delay: wait,
-                stagger: { amount: 0.25 },
-                ease: "power2.out",
-                onComplete: () => {
-                  split.revert();
-                  done();
-                },
-              },
-            );
-          } else if (reduce && (kind === "line" || kind === "photo")) {
+          if (reduce && (kind === "line" || kind === "photo")) {
             // Замість малювання лінії й розкриття фото згори вниз — звичайне проявлення.
             gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8, delay: wait, clearProps: "opacity", onComplete: done });
           } else if (kind === "line") {

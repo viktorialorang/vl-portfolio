@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, SplitText, useGSAP } from "./gsap";
+import { gsap, useGSAP } from "./gsap";
 
 /**
  * Вихід першого екрана. Елементи всередині позначаються атрибутом `data-intro`:
- * "label" (мітка), "title" (заголовок, по словах), "text", "action" (кнопки, форма),
+ * "label" (мітка), "title" (заголовок, цілим блоком), "text", "action" (кнопки, форма),
  * і "media" (фото, розкривається згори вниз). Усе нижче першого екрана позначається для `Reveal`.
  * До запуску їх ховає CSS у globals.css, тож екран не блимає. Увесь вихід триває до 1,5 с.
  */
@@ -31,13 +31,10 @@ export function Intro({ children }: { children: React.ReactNode }) {
         let done = false;
 
         const pick = (kind: string) => all.filter((el) => el.dataset.intro === kind);
-        const splits = pick("title").map((el) => SplitText.create(el, { type: "words" }));
         const timeline = gsap.timeline({
           defaults: { duration: 0.5, ease: "power2.out" },
-          // Після виходу повертаємо заголовку звичайну розмітку.
           onComplete: () => {
             done = true;
-            splits.forEach((split) => split.revert());
           },
         });
 
@@ -53,18 +50,8 @@ export function Intro({ children }: { children: React.ReactNode }) {
         };
 
         rise(pick("label"), 0);
-        const words = splits.flatMap((split) => split.words);
-        if (words.length) {
-          // Safari: кожне слово тримаємо на власному шарі до кінця всього виходу, а не повертаємо по одному.
-          // Інакше літери «клацають» слово за словом. Стилі прибирає `split.revert()` разом із самими словами.
-          if (!reduce) gsap.set(words, { willChange: "transform, opacity" });
-          timeline.fromTo(
-            words,
-            { opacity: 0, ...(!reduce && { y: 32 }) },
-            { opacity: 1, ...(!reduce && { y: 0, force3D: true }), stagger: { amount: 0.35 } },
-            0.1,
-          );
-        }
+        // Заголовок не ділимо на слова: у Safari під час такої анімації шрифт виглядав більшим, ніж після неї.
+        rise(pick("title"), 0.1);
         rise(pick("text"), 0.55, 0.1);
         rise(pick("action"), 0.75, 0.15);
 
