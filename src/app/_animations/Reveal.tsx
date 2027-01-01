@@ -21,7 +21,9 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+      // Обидві настройки руху: за зменшення руху лишається тільки проявлення, без зсувів, масштабу й паралаксу.
+      mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const reduce = Boolean(context.conditions?.reduce);
         const area = root.current;
         if (!area) return;
 
@@ -53,10 +55,10 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
             const split = SplitText.create(el, { type: "words" });
             gsap.fromTo(
               split.words,
-              { opacity: 0, y: 32 },
+              { opacity: 0, ...(!reduce && { y: 32 }) },
               {
                 opacity: 1,
-                y: 0,
+                ...(!reduce && { y: 0 }),
                 duration: 0.55,
                 delay: wait,
                 stagger: { amount: 0.25 },
@@ -67,6 +69,9 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
                 },
               },
             );
+          } else if (reduce && (kind === "line" || kind === "photo")) {
+            // Замість малювання лінії й розкриття фото згори вниз — звичайне проявлення.
+            gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8, delay: wait, clearProps: "opacity", onComplete: done });
           } else if (kind === "line") {
             gsap.fromTo(
               el,
@@ -89,15 +94,15 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
           } else {
             gsap.fromTo(
               kind === "list" ? Array.from(el.children) : el,
-              { opacity: 0, y: 40 },
+              { opacity: 0, ...(!reduce && { y: 40 }) },
               {
                 opacity: 1,
-                y: 0,
+                ...(!reduce && { y: 0 }),
                 duration: 0.65,
                 delay: wait,
                 stagger: STAGGER,
                 ease: "power2.out",
-                clearProps: "opacity,transform",
+                clearProps: reduce ? "opacity" : "opacity,transform",
                 onComplete: done,
               },
             );
@@ -142,7 +147,8 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
           end: "bottom top",
           scrub: true,
         });
-        gsap.utils.toArray<HTMLElement>("[data-parallax]", area).forEach((el) => {
+        // Паралакс — це рух за скролом: за зменшення руху його немає.
+        gsap.utils.toArray<HTMLElement>(reduce ? [] : "[data-parallax]", area).forEach((el) => {
           // "top": портрет. Угорі майже немає поля, тож лише наближаємо від верхнього краю, щоб не зрізати голову.
           if (el.dataset.parallax === "top") {
             gsap.fromTo(
@@ -160,7 +166,7 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
           );
         });
         // Картинки в тексті кейсу не обрізаємо: лише зсуваємо.
-        gsap.utils.toArray<HTMLElement>(".case-body img", area).forEach((el) => {
+        gsap.utils.toArray<HTMLElement>(reduce ? [] : ".case-body img", area).forEach((el) => {
           gsap.fromTo(el, { y: 16 }, { y: -16, ease: "none", scrollTrigger: scrub(el) });
         });
 

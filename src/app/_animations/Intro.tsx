@@ -16,7 +16,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Обидві настройки руху: за зменшення руху лишається тільки проявлення, без зсувів і розкриття.
+      mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const reduce = Boolean(context.conditions?.reduce);
         const all = gsap.utils.toArray<HTMLElement>("[data-intro]", root.current);
         const show = () => all.forEach((el) => el.setAttribute("data-intro-run", ""));
         const hide = () => all.forEach((el) => el.removeAttribute("data-intro-run"));
@@ -44,8 +46,8 @@ export function Intro({ children }: { children: React.ReactNode }) {
           if (!targets.length) return;
           timeline.fromTo(
             targets,
-            { opacity: 0, y: 32 },
-            { opacity: 1, y: 0, stagger: { amount }, clearProps: "opacity,transform" },
+            { opacity: 0, ...(!reduce && { y: 32 }) },
+            { opacity: 1, ...(!reduce && { y: 0 }), stagger: { amount }, clearProps: reduce ? "opacity" : "opacity,transform" },
             at,
           );
         };
@@ -56,7 +58,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
         rise(pick("action"), 0.75, 0.15);
 
         const media = pick("media");
-        if (media.length) {
+        if (reduce) {
+          rise(media, 0.7);
+        } else if (media.length) {
           timeline.fromTo(
             media,
             { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" },

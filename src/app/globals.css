@@ -359,7 +359,7 @@
   Вихід першого екрана (src/app/_animations/Intro.tsx): елементи з data-intro сховані ще до запуску скрипту.
   Якщо скрипт так і не запустився, через 4 секунди вони зʼявляються самі.
 */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) {
   [data-intro]:not([data-intro-run]) {
     opacity: 0;
     animation: intro-fallback 0s 4s forwards;
@@ -376,7 +376,7 @@
   Поява при скролі (src/app/_animations/Reveal.tsx). Так само: приховано до запуску скрипту.
   `data-reveal-ready` ставить скрипт і цим вимикає запасну появу, `data-reveal-run` знімає приховування назавжди.
 */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media screen and (scripting: enabled) {
   :is([data-reveal], .case-body article > *):not([data-reveal-run]) {
     opacity: 0;
   }
@@ -387,7 +387,8 @@
 }
 
 /*
-  Перехід між сторінками (ViewTransition у layout сайту): лише перетікання, без руху й масштабу.
+  Перехід між сторінками (ViewTransition у layout сайту): лише перетікання, без руху й масштабу,
+  тому лишається й за зменшення руху.
   Браузери без View Transitions просто перемикають сторінку, як раніше.
 */
 ::view-transition {
@@ -401,17 +402,6 @@
 ::view-transition-old(*),
 ::view-transition-new(*) {
   animation-duration: 250ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
-  }
-
-  ::view-transition-old(*) {
-    display: none;
-  }
 }
 
 /* Текст кейсу з Keystatic (/work/[slug]): HTML приходить із Markdoc, тож стилі задаємо тут. */
