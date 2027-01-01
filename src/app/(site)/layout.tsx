@@ -20,10 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <PreviewBanner />
         </Suspense>
-        {/* Suspense: на адресах, невідомих наперед, меню читає адресу вже в браузері. */}
-        <Suspense>
-          <Header />
-        </Suspense>
+        <Header />
         {/* Перехід між сторінками: легке перетікання старого вмісту в новий (стилі в globals.css). */}
         <ViewTransition default="page-fade">{children}</ViewTransition>
         <Footer />

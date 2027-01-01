@@ -1,4 +1,5 @@
-import { Sparkle } from "@/app/_components/Sparkle";
+import { Suspense } from "react";
+import { Sparkle }from "@/app/_components/Sparkle";
 import { Navigation } from "@/components/Navigation";
 
 /**
@@ -28,7 +29,11 @@ export function Header() {
         </a>
         {/* На телефоні кнопка меню: Work, About, Contact відкриваються під шапкою й зсувають вміст. Тому імʼя й кнопка вирівняні по верху. */}
         <div className="ml-auto flex items-center gap-4 md:gap-6">
-          <Navigation items={menu} />
+          {/* Suspense лише для меню: на адресах, невідомих наперед, воно читає адресу вже в браузері.
+              Заглушка тієї самої висоти, що й меню (кнопка 48 px, від md рядок посилань), щоб вміст не стрибав. */}
+          <Suspense fallback={<div aria-hidden="true" className="h-12 text-body md:h-auto md:py-3">&nbsp;</div>}>
+            <Navigation items={menu} />
+          </Suspense>
         </div>
       </div>
     </header>
