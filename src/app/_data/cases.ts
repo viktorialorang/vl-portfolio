@@ -38,12 +38,16 @@ export async function listCaseCards() {
 
 // Версії широких картинок для телефона лежать окремо, у public/images/work-mobile/: теку public/images/work/<slug>/
 // веде Keystatic і при збереженні кейсу може прибрати з неї файли, яких немає в тексті.
-function addPhoneImages(node: unknown): unknown {
-  if (Array.isArray(node)) return node.map(addPhoneImages);
+// Усі картинки тексту отримують `loading="lazy"`: інакше браузер тягне їх уже з головної, коли наперед підвантажує кейс.
+function prepareImages(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(prepareImages);
   if (!node || typeof node !== "object") return node;
   const tag = node as { name?: string; attributes?: { src?: unknown }; children?: unknown };
+  if (tag.name !== "img") return tag.children ? { ...tag, children: prepareImages(tag.children) } : tag;
+
+  const img = { ...tag, attributes: { ...tag.attributes, loading: "lazy" } };
   const src = tag.attributes?.src;
-  if (tag.name === "img" && typeof src === "string" && src.startsWith("/images/work/") && src.includes("-wide.")) {
+  if (typeof src === "string" && src.startsWith("/images/work/") && src.includes("-wide.")) {
     const file = src.slice("/images/work/".length);
     if (existsSync(join(process.cwd(), "public", "images", "work-mobile", file))) {
       const source = {
@@ -52,10 +56,10 @@ function addPhoneImages(node: unknown): unknown {
         attributes: { media: "(max-width: 47.99rem)", srcSet: `/images/work-mobile/${file}` },
         children: [],
       };
-      return { $$mdtype: "Tag", name: "picture", attributes: {}, children: [source, tag] };
+      return { $$mdtype: "Tag", name: "picture", attributes: {}, children: [source, img] };
     }
   }
-  return tag.children ? { ...tag, children: addPhoneImages(tag.children) } : tag;
+  return img;
 }
 
 /** Звідки читати кейси: з файлів на диску або (у превʼю) з GitHub. */
@@ -81,7 +85,7 @@ export async function loadCase(source: CaseReader, slug: string, { includeDraft 
     ogImage: entry.ogImage,
     hasBody: node.children.length > 0,
     // Кеш приймає лише прості обʼєкти, а Markdoc повертає класи.
-    body: addPhoneImages(JSON.parse(JSON.stringify(Markdoc.transform(node)))) as ReturnType<typeof Markdoc.transform>,
+    body: prepareImages(JSON.parse(JSON.stringify(Markdoc.transform(node)))) as ReturnType<typeof Markdoc.transform>,
   };
 }
 
