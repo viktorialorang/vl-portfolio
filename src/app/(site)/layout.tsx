@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { PreviewBanner } from "@/app/_components/PreviewBanner";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
@@ -24,7 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <Header />
         </Suspense>
-        {children}
+        {/* Перехід між сторінками: легке перетікання старого вмісту в новий (стилі в globals.css). */}
+        <ViewTransition default="page-fade">{children}</ViewTransition>
         <Footer />
       </body>
     </html>

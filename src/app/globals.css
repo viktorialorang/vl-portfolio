@@ -386,6 +386,34 @@
   }
 }
 
+/*
+  Перехід між сторінками (ViewTransition у layout сайту): лише перетікання, без руху й масштабу.
+  Браузери без View Transitions просто перемикають сторінку, як раніше.
+*/
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation: none;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  ::view-transition-old(*) {
+    display: none;
+  }
+}
+
 /* Текст кейсу з Keystatic (/work/[slug]): HTML приходить із Markdoc, тож стилі задаємо тут. */
 @layer components {
   .case-body {
