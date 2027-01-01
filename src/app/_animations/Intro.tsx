@@ -53,7 +53,18 @@ export function Intro({ children }: { children: React.ReactNode }) {
         };
 
         rise(pick("label"), 0);
-        rise(splits.flatMap((split) => split.words), 0.1, 0.35);
+        const words = splits.flatMap((split) => split.words);
+        if (words.length) {
+          // Safari: кожне слово тримаємо на власному шарі до кінця всього виходу, а не повертаємо по одному.
+          // Інакше літери «клацають» слово за словом. Стилі прибирає `split.revert()` разом із самими словами.
+          if (!reduce) gsap.set(words, { willChange: "transform, opacity" });
+          timeline.fromTo(
+            words,
+            { opacity: 0, ...(!reduce && { y: 32 }) },
+            { opacity: 1, ...(!reduce && { y: 0, force3D: true }), stagger: { amount: 0.35 } },
+            0.1,
+          );
+        }
         rise(pick("text"), 0.55, 0.1);
         rise(pick("action"), 0.75, 0.15);
 
