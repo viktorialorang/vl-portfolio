@@ -28,8 +28,12 @@ export type ButtonProps = {
   onClick?: MouseEventHandler<HTMLElement>;
 };
 
+// Контур фокусу завжди є з шириною 0, тому зʼявляється плавно, а не стрибком.
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control border text-control transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-control border text-control outline-0 outline-offset-2 outline-accent transition-[color,background-color,border-color,outline-width,opacity,translate,scale] duration-200 focus-visible:outline-2";
+
+// Наведення піднімає на 1 px, натискання трохи стискає (не за зменшення руху) і приглушує (завжди).
+const interactive = "cursor-pointer active:opacity-80 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-97";
 
 const sizes = {
   md: "px-6 py-3",
@@ -37,9 +41,9 @@ const sizes = {
 };
 
 const enabledStyles = {
-  primary: "cursor-pointer border-accent bg-accent text-surface hover:border-accent-hover hover:bg-accent-hover",
-  secondary: "cursor-pointer border-ink-muted text-accent hover:border-accent hover:bg-accent-soft",
-  text: "cursor-pointer border-transparent text-ink hover:bg-accent-soft",
+  primary: "border-accent bg-accent text-surface hover:border-accent-hover hover:bg-accent-hover",
+  secondary: "border-ink-muted text-accent hover:border-accent hover:bg-accent-soft active:border-accent active:bg-accent-soft",
+  text: "border-transparent text-ink hover:bg-accent-soft active:bg-accent-soft",
 };
 
 const disabledStyles = {
@@ -64,7 +68,7 @@ export function Button({
 }: ButtonProps) {
   const reasonId = useId();
   const showReason = disabled && Boolean(disabledReason);
-  const className = `${base} ${sizes[size]} ${disabled ? disabledStyles[variant] : enabledStyles[variant]}`;
+  const className = `${base} ${sizes[size]} ${disabled ? disabledStyles[variant] : `${interactive} ${enabledStyles[variant]}`}`;
   const content = (
     <>
       {children}

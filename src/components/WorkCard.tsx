@@ -23,7 +23,7 @@ export type WorkCardProps = {
 
 // Контур малюємо на всій картці, коли у фокусі посилання всередині неї.
 const cardStyles = {
-  base: "group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
+  base: "group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface outline-0 outline-offset-2 outline-accent transition-[color,background-color,border-color,outline-width,translate,scale] duration-200 hover:border-accent has-focus-visible:border-accent has-focus-visible:outline-2 active:border-accent active:bg-accent-soft motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-safe:active:scale-98",
 };
 
 // after: растягує клікабельну ділянку посилання на всю картку.
@@ -78,7 +78,7 @@ export function WorkCard({
       )}
       <div className="flex flex-col gap-2 p-4">
         {tags && <p className="text-caption text-accent">{tags}</p>}
-        <Heading className="text-heading text-ink transition-colors group-hover:text-accent">
+        <Heading className="text-heading text-ink transition-colors duration-200 group-hover:text-accent group-has-focus-visible:text-accent">
           {/* Назва посилання: назва роботи. Опис екранний читач читає після неї. */}
           <Link href={href} aria-describedby={descriptionId} className={linkStyles.base}>
             {title}

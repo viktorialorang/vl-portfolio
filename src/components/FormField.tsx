@@ -23,7 +23,7 @@ export type FormFieldProps = Omit<ComponentPropsWithoutRef<"input">, "className"
 
 // text-control дає 16 px: з меншим шрифтом iPhone збільшує сторінку, коли поле отримує фокус.
 const inputBase =
-  "w-full rounded-control border bg-surface px-4 py-3 text-control font-normal text-ink transition-colors placeholder:text-ink-muted focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-accent-soft disabled:text-ink-muted";
+  "w-full rounded-control border bg-surface px-4 py-3 text-control font-normal text-ink outline-0 outline-offset-0 outline-accent transition-[color,background-color,border-color,outline-width] duration-200 placeholder:text-ink-muted focus-visible:outline-1 enabled:active:bg-accent-soft disabled:cursor-not-allowed disabled:bg-accent-soft disabled:text-ink-muted";
 
 // Фокус: межа 1 px і контур 1 px впритул виглядають як одна лінія 2 px, а поле не зсувається.
 const inputStates = {
