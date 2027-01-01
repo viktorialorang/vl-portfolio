@@ -1,6 +1,6 @@
 # Сторінка «Про мене» — Viktoria Lorang
 
-**Адреса:** `/about`. **Файли:** `src/app/(site)/about/page.tsx` (збирає сторінку) і п'ять секцій у `src/components/sections/` (`AboutIntro`, `AboutJourney`, `AboutAi`, `AboutBeyond`, `AboutCta`).  
+**Адреса:** `/about`. **Файли:** `src/app/(site)/about/page.tsx` (збирає сторінку) і шість секцій у `src/components/sections/` (`AboutIntro`, `AboutJourney`, `AboutAi`, `AboutTools`, `AboutBeyond`, `AboutCta`).  
 **Оновлено:** 15 грудня 2026: сторінку зібрано за фреймами Figma [233:657](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=233-657) (десктоп 1440), [243:687](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=243-687) (планшет 768) і [243:774](https://www.figma.com/design/7ENyyvgA5k5g5ssayN8h3j/Portfolio?node-id=243-774) (мобільний 375).  
 **Призначення:** за хвилину розповісти, хто я, як я прийшла в UX/UI і чим займаюся поза екраном, і привести до контакту.
 
@@ -15,8 +15,9 @@
 | 1 | Introduction | `about-intro` | `about-page-title` | H1 | `AboutIntro` | немає (`next/image`) |
 | 2 | Professional journey | `about-journey` | `about-journey-title` | H2 | `AboutJourney` | немає |
 | 3 | AI-assisted design | `about-ai` | `about-ai-title` | H2 | `AboutAi` | немає |
-| 4 | Beyond design | `about-beyond` | `about-beyond-title` | H2 | `AboutBeyond` | немає (зірочка `Sparkle` з `src/app/_components/`) |
-| 5 | Contact CTA | `about-cta` | `about-cta-title` | H2 | `AboutCta` | `Button` |
+| 4 | Tools | `about-tools` | `about-tools-title` | H2 | `AboutTools` | немає |
+| 5 | Beyond design | `about-beyond` | `about-beyond-title` | H2 | `AboutBeyond` | немає (зірочка `Sparkle` з `src/app/_components/`) |
+| 6 | Contact CTA | `about-cta` | `about-cta-title` | H2 | `AboutCta` | `Button` |
 
 Один H1 на сторінці. Назви секцій у таблиці збігаються з назвами шарів у Figma. Секція «About me» на головній має `id="about"` і заголовок `about-title`; це інший блок, його описує [homepage.md](homepage.md), тому `id` з префіксом `about-` із ним не перетинаються.
 
@@ -28,12 +29,12 @@
 | Відстань між секціями (`main`) | 32 px (`gap-8`) | 48 px (`gap-12`) | 48 px | 48 px |
 | Верхній відступ першої секції | 32 px (`pt-8`) | 48 px (`pt-12`) | 64 px (`pt-16`) | 64 px |
 | Відступ від останньої секції до футера (`mb-*` на `main`) | 32 px (`mb-8`) | 48 px (`mb-12`) | 48 px | 48 px |
-| Лінія зверху секції 2–5 й відступ під нею | `pt-6` (24 px) | `pt-6` | `pt-8` (32 px) | `pt-8` |
+| Лінія зверху секції 2–6 й відступ під нею | `pt-6` (24 px) | `pt-6` | `pt-8` (32 px) | `pt-8` |
 
 - Ширина контенту до 1152 px (`max-w-content`).
 - Відстань між секціями тут **не** `gap-section` (96 px): у фреймах вона 36 px на 375 і 48 px від 768, тому взято найближчі кроки 32 і 48 px. Рішення стосується лише цієї сторінки.
 - Відступ до футера на цій сторінці 32 px на 375 і 48 px від 768 (у фреймах 40 і 48); на інших сторінках 96 px (`mb-section` на `main`).
-- Секції 2–5 відкриваються тонкою лінією `border-line`; секція 1 лінії не має.
+- Секції 2–6 відкриваються тонкою лінією `border-line`; секція 1 лінії не має.
 
 **Стилі тексту** (токени)
 
@@ -43,9 +44,9 @@
 | H1 | `text-title-sm` | `text-display-sm` | `text-title` | `text-title-lg` |
 | Перший абзац вступу | `text-lead` | `text-lead` | `text-lead` | `text-lead` |
 | Другий абзац вступу | `text-copy` | `text-copy` | `text-lead` | `text-lead` |
-| H2 секцій 2 і 3 | `text-title-xs` | `text-title-xs-md` | `text-title` | `text-title` |
-| H2 секції 5 | `text-title-xs` | `text-title-sm` | `text-title` | `text-title` |
-| H2 секції 4 | `text-title-xs` | `text-title-xs-md` | `text-title-md` | `text-title-md` |
+| H2 секцій 2–4 | `text-title-xs` | `text-title-xs-md` | `text-title` | `text-title` |
+| H2 секції 6 | `text-title-xs` | `text-title-sm` | `text-title` | `text-title` |
+| H2 секції 5 | `text-title-xs` | `text-title-xs-md` | `text-title-md` | `text-title-md` |
 | Назва етапу (H3) | `text-lead` `font-semibold` | те саме | те саме | те саме |
 | Опис етапу | `text-copy` | `text-copy` | `text-copy` | `text-copy` |
 | Абзаци AI, список, текст заклику | `text-copy` | `text-copy` | `text-lead` | `text-lead` |
@@ -96,7 +97,24 @@ For this portfolio, I’m exploring AI-assisted development to connect Figma des
 - **768:** заголовок ліворуч (1/3), абзаци праворуч.
 - **1024 і 1440:** заголовок 5/12, абзаци праворуч, `gap-6`.
 
-### 4. Beyond design — `about-beyond`
+### 4. Tools — `about-tools`
+
+Блоку немає у фреймах Figma: розкладка повторює секції 2 і 3.
+
+**Зміст:** H2 **Tools I work with.** («work with.» кольором `highlight`, окремим рядком); список, у кожному рядку H3 і короткий опис:
+
+- **Figma** — Wireframes, interfaces, components and prototypes.
+- **Adobe Illustrator** — Vector graphics and illustrations.
+- **Adobe Photoshop** — Photo editing and image preparation.
+- **Claude** — AI-assisted development, from Figma designs to a live website.
+
+Між рядками тонка лінія `RevealLine` (перший рядок без лінії).
+
+- **375:** одна колонка: заголовок, список; `gap-6`, між рядками `gap-4` і `pt-4` під лінією.
+- **768:** заголовок ліворуч (1/3), список праворуч.
+- **1024 і 1440:** заголовок 5/12, список праворуч, між колонками `gap-8`.
+
+### 5. Beyond design — `about-beyond`
 
 **Зміст:** H2 **Away from the screen.** («screen» кольором `highlight`); **A few things about me:** і список:
 
@@ -112,7 +130,7 @@ For this portfolio, I’m exploring AI-assisted development to connect Figma des
 - **768:** текст і список ліворуч (5/12), картка праворуч (`gap-6` між колонками).
 - **1024 і 1440:** колонки 5/12 і решта, `gap-16`; картка `p-8`, `gap-6`, зірочка `size-8` у куті (`top-8 right-8`).
 
-### 5. Contact CTA — `about-cta`
+### 6. Contact CTA — `about-cta`
 
 **Зміст:** H2 **Let’s create something meaningful.** («meaningful» кольором `highlight`).  
 **I’m open to UX/UI, product and web design opportunities in Karlstad and beyond. Whether you’re hiring or have a project in mind, I’d love to hear from you.**  
@@ -124,7 +142,7 @@ For this portfolio, I’m exploring AI-assisted development to connect Figma des
 
 ## 4. Стан реалізації
 
-**Зроблено:** усі п'ять секцій на чотирьох ширинах. Перевірено в превʼю на 375, 768, 1024 і 1440 px: горизонтального скролу немає, один H1; кнопка Get in touch веде на `/contact`.
+**Зроблено:** п'ять секцій за фреймами на чотирьох ширинах і шоста, Tools. Перевірено в превʼю на 375, 768, 1024 і 1440 px: горизонтального скролу немає, один H1; кнопка Get in touch веде на `/contact`.
 
 **Розбіжності з фреймами** (через токени проєкту)
 - H2 на 375 мають 30 px (токен `text-title-xs`), на 768 34 px (`text-title-xs-md`), як у фреймах; CTA на 375 у фреймі 32 px (у нас 30), на 768 36 px (`title-sm`). Назви етапів 19 px (у фреймі 19–20), але з висотою рядка 1,5 замість 1,25 (токена висоти рядка немає), тому кожна на 5 px вища. Десктопні абзаци 19 px (у фреймі 17–21).

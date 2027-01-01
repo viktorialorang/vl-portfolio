@@ -4,6 +4,7 @@ import { AboutBeyond } from "@/components/sections/AboutBeyond";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { AboutJourney } from "@/components/sections/AboutJourney";
+import { AboutTools } from "@/components/sections/AboutTools";
 
 export const metadata: Metadata = {
   title: "About · Viktoria Lorang",
@@ -18,6 +19,7 @@ export default function AboutPage() {
         <AboutIntro />
         <AboutJourney />
         <AboutAi />
+        <AboutTools />
         <AboutBeyond />
         <AboutCta />
       </main>
