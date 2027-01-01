@@ -3,11 +3,15 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "./gsap";
 
+// Сторінки, чий вступ уже показували. Живе до повного перезавантаження сайту.
+const seen = new Set<string>();
+
 /**
  * Вихід першого екрана. Елементи всередині позначаються атрибутом `data-intro`:
  * "label" (мітка), "title" (заголовок, цілим блоком), "text", "action" (кнопки, форма),
  * і "media" (фото, розкривається згори вниз). Усе нижче першого екрана позначається для `Reveal`.
  * До запуску їх ховає CSS у globals.css, тож екран не блимає. Увесь вихід триває до 1,5 с.
+ * При поверненні на вже бачену сторінку елементи лише проявляються по черзі: без виїзду й розкриття фото.
  */
 export function Intro({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -18,7 +22,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
 
       // Обидві настройки руху: за зменшення руху лишається тільки проявлення, без зсувів і розкриття.
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
-        const reduce = Boolean(context.conditions?.reduce);
+        const path = window.location.pathname;
+        // Тільки проявлення: за зменшення руху та при поверненні (виїзд після кожного кліку виглядав як смикання).
+        const soft = Boolean(context.conditions?.reduce) || seen.has(path);
         const all = gsap.utils.toArray<HTMLElement>("[data-intro]", root.current);
         const show = () => all.forEach((el) => el.setAttribute("data-intro-run", ""));
         const hide = () => all.forEach((el) => el.removeAttribute("data-intro-run"));
@@ -38,8 +44,8 @@ export function Intro({ children }: { children: React.ReactNode }) {
           if (!targets.length) return;
           timeline.fromTo(
             targets,
-            { opacity: 0, ...(!reduce && { y: 32 }) },
-            { opacity: 1, ...(!reduce && { y: 0 }), stagger: { amount }, clearProps: reduce ? "opacity" : "opacity,transform" },
+            { opacity: 0, ...(!soft && { y: 32 }) },
+            { opacity: 1, ...(!soft && { y: 0 }), stagger: { amount }, clearProps: soft ? "opacity" : "opacity,transform" },
             at,
           );
         };
@@ -51,7 +57,7 @@ export function Intro({ children }: { children: React.ReactNode }) {
         rise(pick("action"), 0.75, 0.15);
 
         const media = pick("media");
-        if (reduce) {
+        if (soft) {
           rise(media, 0.7);
         } else if (media.length) {
           timeline.fromTo(
@@ -61,6 +67,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
             0.7,
           );
         }
+
+        // Сторінку вважаємо баченою, коли вступ уже помітно почався.
+        timeline.call(() => void seen.add(path), [], 0.3);
 
         // Початковий стан уже задано, тож CSS-приховування можна зняти.
         show();
