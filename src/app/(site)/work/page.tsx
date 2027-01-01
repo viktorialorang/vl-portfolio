@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Intro } from "../../_animations/Intro";
+import { Reveal } from "../../_animations/Reveal";
 import { CaseGrid } from "../../_components/CaseGrid";
 import { listCaseCards } from "../../_data/cases";
 
@@ -20,7 +21,10 @@ export default async function WorkPage() {
           <h1 data-intro="title" className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg">
             Work
           </h1>
-          <CaseGrid cases={cases} headingLevel={2} intro />
+          {/* Пауза: спершу зʼявляється заголовок, потім картки. */}
+          <Reveal delay={0.5}>
+            <CaseGrid cases={cases} headingLevel={2} />
+          </Reveal>
         </div>
       </Intro>
     </main>

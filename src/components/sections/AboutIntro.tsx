@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Intro } from "@/app/_animations/Intro";
+import { Reveal } from "@/app/_animations/Reveal";
 import portrait from "@/assets/portrait.webp";
 
 /**
@@ -11,16 +12,22 @@ import portrait from "@/assets/portrait.webp";
 export function AboutIntro() {
   return (
     <Intro>
+      {/* Reveal тут лише рухає фото за скролом; вихід робить Intro. */}
+      <Reveal>
       <section id="about-intro" aria-labelledby="about-page-title" className="px-6 pt-8 md:px-12 md:pt-12 lg:px-16 lg:pt-16">
         <div className="relative mx-auto flex w-full max-w-content flex-col items-start gap-6 md:flex-row md:items-start lg:items-center lg:gap-16">
           <div data-intro="media" className="order-3 w-4/5 self-start md:order-none md:w-1/3 lg:w-5/12">
-            <Image
-              src={portrait}
-              alt="Viktoria Lorang"
-              priority
-              sizes="(min-width: 1024px) 440px, (min-width: 768px) 33vw, 80vw"
-              className="h-auto w-full rounded-media"
-            />
+            <div className="overflow-hidden rounded-media">
+              <div data-parallax="top">
+                <Image
+                  src={portrait}
+                  alt="Viktoria Lorang"
+                  priority
+                  sizes="(min-width: 1024px) 440px, (min-width: 768px) 33vw, 80vw"
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
           </div>
           <div className="contents md:flex md:flex-1 md:flex-col md:items-start md:gap-4 md:self-start lg:gap-6 lg:self-center">
             <p
@@ -47,6 +54,7 @@ export function AboutIntro() {
           </div>
         </div>
       </section>
+      </Reveal>
     </Intro>
   );
 }

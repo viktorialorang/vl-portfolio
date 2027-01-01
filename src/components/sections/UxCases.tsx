@@ -1,3 +1,4 @@
+import { Reveal } from "@/app/_animations/Reveal";
 import { CaseGrid } from "@/app/_components/CaseGrid";
 import { listCaseCards } from "@/app/_data/cases";
 import { TextLink } from "@/components/TextLink";
@@ -9,15 +10,23 @@ export async function UxCases() {
 
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-6 px-6 md:px-12 lg:px-16">
-      <div className="mx-auto flex w-full max-w-content flex-col gap-6 lg:gap-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="work-title" className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg">
-            UX/UI work
-          </h2>
-          <TextLink href="/work">All work</TextLink>
+      <Reveal>
+        <div className="mx-auto flex w-full max-w-content flex-col gap-6 lg:gap-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2
+              id="work-title"
+              data-reveal="title"
+              className="text-title-sm text-highlight md:text-title-md lg:text-title xl:text-title-lg"
+            >
+              UX/UI work
+            </h2>
+            <div data-reveal="item">
+              <TextLink href="/work">All work</TextLink>
+            </div>
+          </div>
+          <CaseGrid cases={cases} headingLevel={3} />
         </div>
-        <CaseGrid cases={cases} headingLevel={3} />
-      </div>
+      </Reveal>
     </section>
   );
 }

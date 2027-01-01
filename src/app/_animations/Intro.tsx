@@ -6,7 +6,7 @@ import { gsap, SplitText, useGSAP } from "./gsap";
 /**
  * Вихід першого екрана. Елементи всередині позначаються атрибутом `data-intro`:
  * "label" (мітка), "title" (заголовок, по словах), "text", "action" (кнопки, форма),
- * "card" (картки) і "media" (фото, розкривається згори вниз).
+ * і "media" (фото, розкривається згори вниз). Усе нижче першого екрана позначається для `Reveal`.
  * До запуску їх ховає CSS у globals.css, тож екран не блимає. Увесь вихід триває до 1,5 с.
  */
 export function Intro({ children }: { children: React.ReactNode }) {
@@ -21,18 +21,22 @@ export function Intro({ children }: { children: React.ReactNode }) {
         const show = () => all.forEach((el) => el.setAttribute("data-intro-run", ""));
         const hide = () => all.forEach((el) => el.removeAttribute("data-intro-run"));
 
-        // Елементи вже видно (скрипт завантажився запізно або браузер старий): не ховаємо їх удруге.
+        // Елементи вже видно (повернення на сторінку, запізнілий скрипт або старий браузер): не ховаємо їх удруге.
         if (all.some((el) => getComputedStyle(el).opacity !== "0")) {
           show();
-          return hide;
+          return;
         }
+        let done = false;
 
         const pick = (kind: string) => all.filter((el) => el.dataset.intro === kind);
         const splits = pick("title").map((el) => SplitText.create(el, { type: "words" }));
         const timeline = gsap.timeline({
-          defaults: { duration: 0.45, ease: "power2.out" },
+          defaults: { duration: 0.5, ease: "power2.out" },
           // Після виходу повертаємо заголовку звичайну розмітку.
-          onComplete: () => splits.forEach((split) => split.revert()),
+          onComplete: () => {
+            done = true;
+            splits.forEach((split) => split.revert());
+          },
         });
 
         // Початок кожної групи фіксований, `amount` ділиться між елементами: загальний час не залежить від їх кількості.
@@ -40,7 +44,7 @@ export function Intro({ children }: { children: React.ReactNode }) {
           if (!targets.length) return;
           timeline.fromTo(
             targets,
-            { opacity: 0, y: 16 },
+            { opacity: 0, y: 32 },
             { opacity: 1, y: 0, stagger: { amount }, clearProps: "opacity,transform" },
             at,
           );
@@ -49,7 +53,6 @@ export function Intro({ children }: { children: React.ReactNode }) {
         rise(pick("label"), 0);
         rise(splits.flatMap((split) => split.words), 0.1, 0.35);
         rise(pick("text"), 0.55, 0.1);
-        rise(pick("card"), 0.6, 0.4);
         rise(pick("action"), 0.75, 0.15);
 
         const media = pick("media");
@@ -64,7 +67,10 @@ export function Intro({ children }: { children: React.ReactNode }) {
 
         // Початковий стан уже задано, тож CSS-приховування можна зняти.
         show();
-        return hide;
+        // Перерваний вихід зіграє знову; догралий лишається видимим.
+        return () => {
+          if (!done) hide();
+        };
       });
     },
     { scope: root },

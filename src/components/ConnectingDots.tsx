@@ -17,8 +17,14 @@ const starRadius = 16;
 const starScale = 1;
 /** Нахил зірочки, як у макеті (−12°). */
 const starTilt = -Math.PI / 15;
-/** Наскільки швидко центр наздоганяє мишку (частка шляху за кадр). */
-const follow = 0.18;
+/** Інерція центра, мс: що більше, то повільніше й мʼякше він іде за мишкою. */
+const smoothing = 140;
+
+/** Плавний перехід від 0 до 1, поки `value` росте від `from` до `to`. */
+function fade(from: number, to: number, value: number) {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+}
 
 export type ConnectingDotsProps = {
   /** Лише розташування й розмір у макеті. */
@@ -51,6 +57,15 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
     let frame = 0;
     let center: Point = { x: 0, y: 0 };
     let target: Point = { x: 0, y: 0 };
+    // Проміжна точка між мишкою й центром: з нею рух плавно і починається, і гальмує.
+    let lead: Point = { x: 0, y: 0 };
+    let previousTime = 0;
+    // Без мишки (телефон, планшет) центр сам повільно кружляє, поки сітку видно й пальця на ній немає.
+    const noHover = window.matchMedia("(hover: none)");
+    let visible = false;
+    let touched = false;
+
+    const drifting = () => noHover.matches && visible && !touched && !reducedMotion.matches;
 
     function draw() {
       if (!context) return;
@@ -73,8 +88,9 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
       context.lineWidth = 1;
       context.strokeStyle = activeColor;
       for (const dot of dots) {
-        if (dot.weight < 0.2) continue;
-        context.globalAlpha = Math.min(1, dot.weight * 1.2);
+        const alpha = Math.min(1, dot.weight * 1.2) * fade(0.08, 0.35, dot.weight);
+        if (alpha === 0) continue;
+        context.globalAlpha = alpha;
         context.beginPath();
         context.moveTo(center.x, center.y);
         context.lineTo(dot.x, dot.y);
@@ -82,10 +98,19 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
       }
 
       for (const dot of dots) {
-        if (dot.weight > 0.12) {
+        // Крапка поступово переходить у зірочку: одна гасне, друга проступає.
+        const mix = fade(0.04, 0.24, dot.weight);
+        if (mix < 1) {
+          context.globalAlpha = 0.35 * (1 - mix);
+          context.fillStyle = restColor;
+          context.beginPath();
+          context.arc(dot.x, dot.y, 2.1 + dot.weight * 3.9, 0, Math.PI * 2);
+          context.fill();
+        }
+        if (mix > 0) {
           // Активні точки: менші зірочки, світліші й прозоріші за центральну.
           const size = (3.5 + dot.weight * 5.5) / starRadius;
-          context.globalAlpha = 0.45 + dot.weight * 0.3;
+          context.globalAlpha = (0.45 + dot.weight * 0.3) * mix;
           context.fillStyle = activeColor;
           context.save();
           context.translate(dot.x, dot.y);
@@ -93,12 +118,6 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
           context.scale(size, size);
           context.fill(star);
           context.restore();
-        } else {
-          context.globalAlpha = 0.35;
-          context.fillStyle = restColor;
-          context.beginPath();
-          context.arc(dot.x, dot.y, 2.1 + dot.weight * 3.9, 0, Math.PI * 2);
-          context.fill();
         }
       }
 
@@ -114,14 +133,28 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
     }
 
     // Центр ідучи до цілі; кадри крутимо, лише поки він рухається.
-    function step() {
+    function step(time: number) {
       frame = 0;
-      const dx = target.x - center.x;
-      const dy = target.y - center.y;
-      if (reducedMotion.matches || Math.hypot(dx, dy) < 0.2) {
+      // Крок залежить від часу, а не від кількості кадрів: на 60 і 120 Гц рух однаковий.
+      const elapsed = previousTime ? Math.min(time - previousTime, 50) : 16;
+      const share = 1 - Math.exp(-elapsed / smoothing);
+      const drift = drifting();
+      // Два різні періоди: шлях не повторюється по тому самому колу.
+      if (drift) {
+        target = {
+          x: (restCenter.x + 0.2 * Math.sin(time / 2300)) * width,
+          y: (restCenter.y + 0.16 * Math.sin(time / 3100)) * height,
+        };
+      }
+      lead = { x: lead.x + (target.x - lead.x) * share, y: lead.y + (target.y - lead.y) * share };
+      center = { x: center.x + (lead.x - center.x) * share, y: center.y + (lead.y - center.y) * share };
+      const left = Math.hypot(target.x - center.x, target.y - center.y) + Math.hypot(target.x - lead.x, target.y - lead.y);
+      if (reducedMotion.matches || (!drift && left < 0.4)) {
         center = { ...target };
+        lead = { ...target };
+        previousTime = 0;
       } else {
-        center = { x: center.x + dx * follow, y: center.y + dy * follow };
+        previousTime = time;
         frame = requestAnimationFrame(step);
       }
       draw();
@@ -142,6 +175,7 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       target = { x: restCenter.x * width, y: restCenter.y * height };
       center = { ...target };
+      lead = { ...target };
       draw();
     }
 
@@ -155,6 +189,7 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
         event.clientX <= box.right + margin &&
         event.clientY >= box.top - margin &&
         event.clientY <= box.bottom + margin;
+      touched = near && event.pointerType !== "mouse";
       if (near) {
         moveTo({
           x: Math.min(Math.max(event.clientX - box.left, 0), width),
@@ -166,17 +201,28 @@ export function ConnectingDots({ className = "" }: ConnectingDotsProps) {
     }
 
     function onPointerRest() {
+      touched = false;
       moveTo({ x: restCenter.x * width, y: restCenter.y * height });
     }
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    // За межами екрана кадрів не крутимо.
+    const viewport = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (drifting() && !frame) {
+        previousTime = 0;
+        frame = requestAnimationFrame(step);
+      }
+    });
+    viewport.observe(canvas);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerRest);
     window.addEventListener("pointercancel", onPointerRest);
     document.documentElement.addEventListener("pointerleave", onPointerRest);
     return () => {
       observer.disconnect();
+      viewport.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerRest);
       window.removeEventListener("pointercancel", onPointerRest);

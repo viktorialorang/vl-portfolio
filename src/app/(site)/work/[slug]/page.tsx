@@ -8,6 +8,7 @@ import * as React from "react";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { MoreWork } from "@/components/sections/MoreWork";
 import { Intro } from "../../../_animations/Intro";
+import { Reveal } from "../../../_animations/Reveal";
 import { ComingSoon } from "../../../_components/ComingSoon";
 import { listCaseSlugs, readCase } from "../../../_data/cases";
 import { readCasePreview } from "../../../_data/preview";
@@ -60,6 +61,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       <div className="px-6 md:px-12 lg:px-16">
         {/* key: інший кейс отримує нову розмітку, а не підправлену після поділу заголовка на слова. */}
         <Intro key={slug}>
+          <Reveal delay={0.8}>
           <article className="mx-auto flex w-full max-w-content flex-col gap-8">
             <header className="flex max-w-prose flex-col gap-4">
               {facts && (
@@ -78,21 +80,24 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </header>
             {entry.cover && (
               <div data-intro="media" className="relative aspect-cover overflow-hidden rounded-media">
-                <Image
-                  src={entry.cover}
-                  alt={entry.coverAlt}
-                  fill
-                  sizes="(min-width: 1280px) 1152px, 100vw"
-                  className="object-cover"
-                  // У превʼю картинка ще не задеплоєна й лежить на GitHub: оптимізатор сайту її не бачить.
-                  unoptimized={entry.cover.startsWith("http")}
-                />
+                <div data-parallax className="absolute inset-0">
+                  <Image
+                    src={entry.cover}
+                    alt={entry.coverAlt}
+                    fill
+                    sizes="(min-width: 1280px) 1152px, 100vw"
+                    className="object-cover"
+                    // У превʼю картинка ще не задеплоєна й лежить на GitHub: оптимізатор сайту її не бачить.
+                    unoptimized={entry.cover.startsWith("http")}
+                  />
+                </div>
               </div>
             )}
             <div className="case-body">
               {Markdoc.renderers.react(entry.body, React)}
             </div>
           </article>
+          </Reveal>
         </Intro>
       </div>
       <MoreWork current={slug} />

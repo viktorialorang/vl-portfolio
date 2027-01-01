@@ -61,14 +61,17 @@ export function WorkCard({
       {cover ? (
         // Рамка обрізає збільшену картинку, щоб вона не заходила на текст.
         <div className="overflow-hidden">
-          <Image
-            src={cover}
-            alt={coverAlt}
-            // Для адреси з public/ Next.js не знає розмірів картинки. Пропорцію все одно задає клас.
-            {...(typeof cover === "string" && { width: 768, height: 480 })}
-            sizes="(min-width: 768px) 33vw, 100vw"
-            className={`${coverStyles.base} ${coverSizes[coverSize]}`}
-          />
+          {/* data-parallax: на сайті обкладинка трохи рухається за скролом (усередині `Reveal`). */}
+          <div data-parallax>
+            <Image
+              src={cover}
+              alt={coverAlt}
+              // Для адреси з public/ Next.js не знає розмірів картинки. Пропорцію все одно задає клас.
+              {...(typeof cover === "string" && { width: 768, height: 480 })}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              className={`${coverStyles.base} ${coverSizes[coverSize]}`}
+            />
+          </div>
         </div>
       ) : (
         <div aria-hidden="true" className={`w-full bg-accent-soft ${coverSizes[coverSize]}`} />
