@@ -12,7 +12,7 @@ export function CaseGrid({
   return (
     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:gap-8">
       {cases.map((entry) => (
-        <li key={entry.slug} data-reveal="item">
+        <li key={entry.slug} data-reveal="card">
           <WorkCard
             title={entry.title}
             description={entry.summary}

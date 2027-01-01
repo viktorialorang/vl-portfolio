@@ -4,10 +4,11 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "./gsap";
 
 const STAGGER = 0.12; // пауза між сусідніми елементами, що зʼявляються разом
+const CARD_STAGGER = 0.25; // картки кейсів: більша пауза, щоб було видно, що вони виходять одна за одною
 
 /**
  * Поява при скролі. Елементи всередині позначаються атрибутом `data-reveal`:
- * "title" (по словах), "item" (виїжджає знизу), "list" (рядки по черзі), "line" (малюється зліва направо)
+ * "title" (по словах), "item" (виїжджає знизу), "card" (так само, але з більшою паузою між картками), "list" (рядки по черзі), "line" (малюється зліва направо)
  * і "photo" (розкривається згори вниз). Текст кейсу (`.case-body`) позначати не треба.
  * `data-parallax` на обгортці фото трохи зсуває його за скролом (батьківський блок має `overflow-hidden`).
  * Кожен елемент зʼявляється один раз: показаний не ховається, навіть коли повертаєшся на сторінку.
@@ -107,11 +108,15 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
 
         let first = true;
         const enter = (batch: Element[]) => {
-          const base = first ? delay : 0;
+          let wait = first ? delay : 0;
           first = false;
           batch
             .filter((el) => !el.hasAttribute("data-reveal-run"))
-            .forEach((el, index) => context.play(el, base + Math.min(index, 6) * STAGGER));
+            .forEach((el, index) => {
+              context.play(el, wait);
+              // Після шостого елемента паузу не нарощуємо, щоб не чекати задовго.
+              if (index < 6) wait += (el as HTMLElement).dataset.reveal === "card" ? CARD_STAGGER : STAGGER;
+            });
         };
         if (pending.length) {
           // `end: "max"` і `onLeave`: елемент, повз який прогорнули одним стрибком, теж зʼявляється.
