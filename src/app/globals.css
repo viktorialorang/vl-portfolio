@@ -172,7 +172,8 @@
 
 @layer base {
   body {
-    @apply bg-canvas font-sans text-body text-ink;
+    /* antialiased: на Mac текст однакової товщини під час анімації і після неї, інакше він помітно «тоншає». */
+    @apply bg-canvas font-sans text-body text-ink antialiased;
   }
 }
 
