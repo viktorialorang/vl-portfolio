@@ -233,7 +233,8 @@ import { ConnectingDots } from "@/components/ConnectingDots";
 - Перехід між сторінками: перетікання 250 мс через `<ViewTransition>` з React у layout сайту, стилі `::view-transition-*` у `globals.css`; без GSAP. Адмінку не зачіпає.
 - Шлейф за курсором: `CursorTrail` (`src/app/_animations/CursorTrail.tsx`), лише на першому екрані головної. Дрібні елементи дизайну в кольорах сайту, з відстанню й паузою між ними, щоб не відволікали; лише для мишки, під вмістом. `data-trail-off` вимикає його над блоком.
 - Наявні CSS-переходи й анімації (`wire-to-ui-*`, наведення на картки) лишаються в CSS, на GSAP їх не переписуємо.
-- Перед роботою з GSAP переглянь скіли `gsap-react` і `gsap-scrolltrigger`.
+- Перед будь-якою зміною руху на сайті переглянь скіл `vl-animations` (`.claude/skills/vl-animations/SKILL.md`): там повні правила й перевірка. Для самого GSAP — скіли `gsap-react` і `gsap-scrolltrigger`.
+- Після переходу на іншу сторінку й повернення назад усі блоки мають бути видно: анімація не може лишати їх прозорими.
 
 ## Правила
 
