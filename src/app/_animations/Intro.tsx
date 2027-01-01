@@ -23,20 +23,15 @@ export function Intro({ children }: { children: React.ReactNode }) {
         const show = () => all.forEach((el) => el.setAttribute("data-intro-run", ""));
         const hide = () => all.forEach((el) => el.removeAttribute("data-intro-run"));
 
-        // Елементи вже видно (повернення на сторінку, запізнілий скрипт або старий браузер): не ховаємо їх удруге.
+        // Елементи вже видно (запізнілий скрипт або старий браузер): не ховаємо їх удруге.
+        // Коли зі сторінки підуть, сховаємо, щоб при поверненні вступ зіграв.
         if (all.some((el) => getComputedStyle(el).opacity !== "0")) {
           show();
-          return;
+          return hide;
         }
-        let done = false;
 
         const pick = (kind: string) => all.filter((el) => el.dataset.intro === kind);
-        const timeline = gsap.timeline({
-          defaults: { duration: 0.5, ease: "power2.out" },
-          onComplete: () => {
-            done = true;
-          },
-        });
+        const timeline = gsap.timeline({ defaults: { duration: 0.5, ease: "power2.out" } });
 
         // Початок кожної групи фіксований, `amount` ділиться між елементами: загальний час не залежить від їх кількості.
         const rise = (targets: Element[], at: number, amount = 0) => {
@@ -69,10 +64,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
 
         // Початковий стан уже задано, тож CSS-приховування можна зняти.
         show();
-        // Перерваний вихід зіграє знову; догралий лишається видимим.
-        return () => {
-          if (!done) hide();
-        };
+        // Відхід зі сторінки: ховаємо, щоб при кожному поверненні вступ зіграв знову.
+        // Видимими елементи зробить повторний запуск, а якщо його не буде — запасна поява з CSS.
+        return hide;
       });
     },
     { scope: root },
