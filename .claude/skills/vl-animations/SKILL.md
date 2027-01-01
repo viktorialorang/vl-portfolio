@@ -73,7 +73,7 @@ description: Правила руху саме цього сайту-портфо
 ## Перехід між сторінками
 
 - `<ViewTransition default="page-fade">` у `src/app/(site)/layout.tsx`; стилі `::view-transition-*` у `globals.css`.
-- Лише перетікання: `::view-transition-group(*)` має `animation: none`, тож нічого не їде й не масштабується.
+- Лише перетікання: `::view-transition-group(*)` має `animation-name: none`, тож нічого не їде й не масштабується. Не пиши там `animation: none`: це скидає `animation-fill-mode`, і стара сторінка спалахує в кінці переходу.
 - GSAP перехід не чіпає: не анімуй `main` чи всю сторінку на вихід і не перехоплюй кліки по посиланнях.
 - Адмінку `/keystatic` не чіпаємо.
 

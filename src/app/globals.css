@@ -396,8 +396,12 @@
   pointer-events: none;
 }
 
+/*
+  Лише `animation-name`: скорочення `animation` скинуло б і `animation-fill-mode`, який старий і новий знімки успадковують.
+  Тоді згасла стара сторінка на мить зʼявлялася знову перед кінцем переходу.
+*/
 ::view-transition-group(*) {
-  animation: none;
+  animation-name: none;
 }
 
 ::view-transition-old(*),
